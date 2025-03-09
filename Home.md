@@ -34,6 +34,10 @@ We welcome contributions from the community! The best way to contribute right no
 
 For more details, see our [Contribution Guidelines](https://github.com/estebanrfp/gdb/wiki/Contributing).
 
+Additionally, if you have questions or want to discuss ideas before contributing:
+- Join our [GitHub Discussions](https://github.com/estebanrfp/gdb/discussions) for structured conversations.
+- For real-time chat, join us on [Gitter](https://app.gitter.im/#/room/#graphdb:gitter.im).
+
 ---
 
 ## Documentation Overview
@@ -56,6 +60,7 @@ Below is a list of available documentation pages:
 If you have any questions, feedback, or need clarification, feel free to:
 - Open an issue on the [GitHub repository](https://github.com/estebanrfp/gdb/issues).
 - Start a discussion in the [Discussions tab](https://github.com/estebanrfp/gdb/discussions).
+- For quick, informal chats, join us on [Gitter](https://app.gitter.im/#/room/#graphdb:gitter.im).
 - Reach out directly to the maintainers (if contact information is available).
 
 ---
