@@ -74,3 +74,19 @@ Some examples include:
 - Querying nodes by ID or value.
 - Setting up peer-to-peer synchronization across devices.
 - Defining custom roles and permissions for secure access.
+
+# RBAC API Reference
+
+This section provides a detailed reference for the Role-Based Access Control (RBAC) API.
+
+| Method                     | Description                                                                                                   |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `setCustomRoles(roles)`    | Defines custom roles and their associated permissions.                                                        |
+| `executeWithPermission(actionFunction)` | Executes a function after verifying the user's permissions via Metamask.                                      |
+| `assignRole(userAddress, role, expiration)` | Assigns a specific role to a user with an optional expiration time.                                           |
+### **Events and Synchronization**
+
+| Method/Event    | Description                                                                          |
+| --------------- | ------------------------------------------------------------------------------------ |
+| `on(callback)`  | Registers a listener for custom events (e.g., changes in the graph).                 |
+| `off(callback)` | Unregisters a specific listener or all listeners.                                    |
