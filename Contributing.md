@@ -6,7 +6,7 @@ We appreciate your interest in contributing to this project! At this stage, the 
 
 ### How to Contribute Examples
 
-1. **Explore the Library**: Familiarize yourself with the library's features and API by reviewing the [documentation](#rbac-api-reference).
+1. **Explore the Library**: Familiarize yourself with the library's features and API by reviewing the [documentation](https://github.com/estebanrfp/gdb/wiki/).
 2. **Identify a Use Case**: Think of a practical scenario or functionality that could serve as a helpful example for other users.
 3. **Create the Example**: Write clean, well-documented code that demonstrates the use case. Ensure it is easy to follow and reusable.
 4. **Submit a Pull Request**: Add your example to the `examples` folder and submit a PR. In the description, explain the purpose of the example and how it works.
