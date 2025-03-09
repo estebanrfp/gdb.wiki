@@ -29,6 +29,15 @@ git checkout -b feature/AmazingFeature
 Examples of branch names:
 
 feature/AddAuthentication
+
 fix/ResolveSyncIssue
+
 docs/UpdateContributingGuide
+
+## Notas Adicionales
+
+Asegúrate de que tus cambios pasen todas las pruebas antes de enviar un PR.
+Si estás resolviendo un problema específico, menciona el número del issue relacionado en la descripción del PR.
+Para grandes cambios, abre un issue primero para discutir lo que te gustaría implementar.
+¡Gracias por contribuir! 🚀
 
