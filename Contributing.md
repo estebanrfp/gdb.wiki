@@ -1,43 +1,23 @@
-# Contribution Guidelines
+## Contributing
 
-We appreciate your interest in contributing to this project! Your contributions help improve the project and make it more valuable for everyone. Below are the steps to follow when contributing:
-
----
-
-## 1. Fork the Repository
-
-Click the "Fork" button in the upper-right corner of this repository to create a copy in your GitHub account. This will allow you to make changes without affecting the original project.
+We appreciate your interest in contributing to this project! At this stage, the best way to contribute is by creating practical examples that can be added to the [examples](https://github.com/estebanrfp/gdb/tree/main/examples) folder. These examples help users better understand how to use the library and its features.
 
 ---
 
-## 2. Clone the Repository
+### How to Contribute Examples
 
-Clone your forked repository to your local machine using the following command:
+1. **Explore the Library**: Familiarize yourself with the library's features and API by reviewing the [documentation](#rbac-api-reference).
+2. **Identify a Use Case**: Think of a practical scenario or functionality that could serve as a helpful example for other users.
+3. **Create the Example**: Write clean, well-documented code that demonstrates the use case. Ensure it is easy to follow and reusable.
+4. **Submit a Pull Request**: Add your example to the `examples` folder and submit a PR. In the description, explain the purpose of the example and how it works.
 
-```bash
-git clone https://github.com/estebanrfp/gdb.git
-cd gdb
+---
 
-## 3. Create a New Branch
+### Contribution Guidelines
 
-Create a new branch for your contribution. Use a descriptive name that reflects the purpose of your changes:
+- **Testing**: Ensure your example runs correctly and does not introduce errors.
+- **Documentation**: Include comments in your code to explain key parts of the example. If necessary, add a README file within the `examples` folder to provide additional context.
+- **Issues**: If you're unsure about what example to create, check the existing issues or open a new one to discuss your idea.
+- **Large Contributions**: For complex examples, consider opening an issue first to discuss your approach with the maintainers.
 
-```bash
-git checkout -b feature/AmazingFeature
-```
-
-Examples of branch names:
-
-feature/AddAuthentication
-
-fix/ResolveSyncIssue
-
-docs/UpdateContributingGuide
-
-## Notas Adicionales
-
-Asegúrate de que tus cambios pasen todas las pruebas antes de enviar un PR.
-Si estás resolviendo un problema específico, menciona el número del issue relacionado en la descripción del PR.
-Para grandes cambios, abre un issue primero para discutir lo que te gustaría implementar.
-¡Gracias por contribuir! 🚀
-
+Thank you for contributing! 🚀 Your efforts will help make this project more accessible and valuable to the community.
