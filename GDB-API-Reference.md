@@ -1,3 +1,4 @@
+This section provides a detailed reference for the GraphDB (gdb) API.
 
 | Method                     | Description                                                                                                   |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------- |
