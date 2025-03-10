@@ -245,7 +245,7 @@ Registers a callback function that runs when partial data is received from peers
 ## Example:
 
 ```javascript
-const [sendCursor, getCursor] = room.makeAction('cursormove');
+const [sendCursor, getCursor] = db.room.makeAction('cursormove');
 
 // Send cursor position on mouse move
 window.addEventListener('mousemove', (e) => {
@@ -276,7 +276,7 @@ Returns a promise that resolves to the round-trip time in milliseconds.
 // Log round-trip time every 2 seconds
 db.room.onPeerJoin((peerId) => {
   setInterval(async () => {
-    console.log(`Took ${await room.ping(peerId)}ms`);
+    console.log(`Took ${await db.room.ping(peerId)}ms`);
   }, 2000);
 });
 ```
