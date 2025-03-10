@@ -24,8 +24,7 @@ import { GraphDB } from "gdb-p2p"
 |--------------|-----------------------------------------------------------------------------------------|
 | **jsDelivr** | [`https://cdn.jsdelivr.net/npm/gdb-p2p@latest/+esm`](https://cdn.jsdelivr.net/npm/gdb-p2p@latest/+esm) |
 | **UNPKG**    | [`https://unpkg.com/gdb-p2p@latest`](https://unpkg.com/gdb-p2p@latest)                  |
-| **Skypack**  | [`https://cdn.skypack.dev/gdb-p2p`](https://cdn.skypack.dev/gdb-p2p)  
-
+| **Skypack**  | [`https://cdn.skypack.dev/gdb-p2p`](https://cdn.skypack.dev/gdb-p2p)                    |
 
 ## Comparativa rápida de CDNs para npm
 
