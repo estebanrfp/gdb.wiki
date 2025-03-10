@@ -69,3 +69,49 @@ window.addEventListener('userAction', (event) => {
   const data = { action: event.type, payload: event.detail };
   publishData(data); // Send user action data to all peers
 });
+
+
+## Audio Streaming
+
+Audio streaming allows peers to broadcast their microphone audio to other connected peers in real time. This is ideal for applications like voice chat, conference calls, or live audio broadcasting.
+
+### Example: Real-Time Audio Streaming
+
+Below is an example of how to implement real-time audio streaming using the database's streaming feature:
+
+```javascript
+// Object to store audio instances for each peer
+const peerAudios = {};
+
+// Get access to the user's microphone
+navigator.mediaDevices.getUserMedia({ audio: true, video: false })
+  .then(selfStream => {
+    // Send the stream to peers currently in the room
+    db.room.addStream(selfStream);
+
+    // Send the stream to peers who join later
+    db.room.onPeerJoin(peerId => db.room.addStream(selfStream, peerId));
+  })
+  .catch(error => console.error('Error accessing microphone:', error));
+
+// Handle incoming audio streams from other peers
+db.room.onPeerStream((stream, peerId) => {
+  // Create an audio element for the incoming stream
+  const audio = new Audio();
+  audio.srcObject = stream;
+  audio.autoplay = true;
+
+  // Store the audio instance for future reference
+  peerAudios[peerId] = audio;
+
+  console.log(`Received audio stream from peer ${peerId}`);
+});
+
+// Clean up when a peer leaves
+db.room.onPeerLeave(peerId => {
+  if (peerAudios[peerId]) {
+    peerAudios[peerId].pause(); // Pause the audio
+    delete peerAudios[peerId]; // Remove the reference
+  }
+});
+
