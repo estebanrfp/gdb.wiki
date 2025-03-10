@@ -17,6 +17,9 @@ import { GraphDB } from "gdb-p2p"
   import { GraphDB } from "https://cdn.jsdelivr.net/npm/gdb-p2p@0/+esm"
 </script>
 ```
+
+### **Available CDNs**
+
 | CDN          | URL                                                                                     |
 |--------------|-----------------------------------------------------------------------------------------|
 | **jsDelivr** | [`https://cdn.jsdelivr.net/npm/gdb-p2p@latest/+esm`](https://cdn.jsdelivr.net/npm/gdb-p2p@latest/+esm) |
