@@ -69,6 +69,7 @@ window.addEventListener('userAction', (event) => {
   const data = { action: event.type, payload: event.detail };
   publishData(data); // Send user action data to all peers
 });
+
 ```
 
 ## Audio Streaming
@@ -114,7 +115,8 @@ db.room.onPeerLeave(peerId => {
     delete peerAudios[peerId]; // Remove the reference
   }
 });
-´´´
+
+```
 
 ### Explanation
 
@@ -177,4 +179,11 @@ db.room.onPeerLeave(peerId => {
   }
 });
 
-````
+```
+
+### Explanation
+
+1. **Webcam Access**: The `getUserMedia` API captures the user's webcam video and audio.
+2. **Broadcasting Video**: The `addStream` method sends the video stream to all peers in the room.
+3. **Receiving Video**: Incoming video streams are displayed using `<video>` elements with `autoplay` enabled.
+4. **Cleanup**: When a peer leaves, their video element is removed from the DOM, and the reference is deleted.
