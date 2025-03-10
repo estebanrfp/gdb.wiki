@@ -69,7 +69,7 @@ window.addEventListener('userAction', (event) => {
   const data = { action: event.type, payload: event.detail };
   publishData(data); // Send user action data to all peers
 });
-
+```
 
 ## Audio Streaming
 
@@ -123,3 +123,58 @@ db.room.onPeerLeave(peerId => {
 3. **Receiving Audio**: Incoming audio streams are played back using `<audio>` elements with `autoplay` enabled.
 4. **Cleanup**: When a peer leaves, their audio stream is paused, and the reference is removed.
 
+## Video Streaming
+
+Video streaming allows peers to broadcast their webcam video to other connected peers in real time. This is ideal for applications like video conferencing, live streaming, or remote collaboration.
+
+### Example: Real-Time Video Streaming
+
+Below is an example of how to implement real-time video streaming using the database's streaming feature:
+
+```javascript
+// Object to store video elements for each peer
+const peerVideos = {};
+const videoContainer = document.getElementById('videos');
+
+// Get access to the user's webcam
+navigator.mediaDevices.getUserMedia({ audio: true, video: true })
+  .then(selfStream => {
+    // Send the stream to peers currently in the room
+    db.room.addStream(selfStream);
+
+    // Send the stream to peers who join later
+    db.room.onPeerJoin(peerId => db.room.addStream(selfStream, peerId));
+  })
+  .catch(error => console.error('Error accessing webcam:', error));
+
+// Handle incoming video streams from other peers
+db.room.onPeerStream((stream, peerId) => {
+  let video = peerVideos[peerId];
+
+  // If this peer hasn't sent a stream before, create a video element
+  if (!video) {
+    video = document.createElement('video');
+    video.autoplay = true;
+
+    // Add the video element to the DOM
+    videoContainer.appendChild(video);
+  }
+
+  // Set the incoming stream as the source for the video element
+  video.srcObject = stream;
+
+  // Store the video element for future reference
+  peerVideos[peerId] = video;
+
+  console.log(`Received video stream from peer ${peerId}`);
+});
+
+// Clean up when a peer leaves
+db.room.onPeerLeave(peerId => {
+  if (peerVideos[peerId]) {
+    peerVideos[peerId].remove(); // Remove the video element from the DOM
+    delete peerVideos[peerId]; // Delete the reference
+  }
+});
+
+````
