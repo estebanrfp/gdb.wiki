@@ -1,0 +1,71 @@
+# Streaming
+
+The **Streaming** feature in our database enables real-time communication and data synchronization between connected peers. This functionality is particularly useful for applications that require live updates, such as collaborative tools, multiplayer games, or real-time tracking systems.
+
+## Overview
+
+Streaming allows peers (clients) to send and receive data in real time through a shared communication channel. Each peer can publish data to the channel, and all other connected peers will receive the updates instantly. This ensures that all participants in the system stay synchronized with minimal latency.
+
+### Key Concepts
+
+- **Peers**: Clients connected to the same communication channel. Each peer has a unique identifier (`peerId`) to distinguish it from others.
+- **Channels**: Logical communication pathways where data is exchanged. Peers subscribe to a channel to send and receive messages.
+- **Actions**: Predefined methods for sending and receiving data. These actions encapsulate the logic for publishing and subscribing to updates.
+
+## How It Works
+
+1. **Initialization**:
+   - A peer initializes a connection to the database and joins a specific channel.
+   - The channel is identified by a unique name, which ensures that only relevant peers are grouped together.
+
+2. **Data Publishing**:
+   - A peer can publish data to the channel using a predefined action.
+   - The data is broadcast to all other peers subscribed to the same channel.
+
+3. **Data Subscription**:
+   - Peers can subscribe to incoming data updates from the channel.
+   - When new data is received, the peer processes it according to its application logic.
+
+4. **Peer Lifecycle**:
+   - Peers can join or leave the channel dynamically.
+   - The system provides lifecycle hooks to notify when a peer joins or leaves, enabling you to manage the state of connected clients.
+
+## Use Cases
+
+- **Real-Time Collaboration**: Enable multiple users to edit or interact with shared content simultaneously, such as collaborative whiteboards or document editors.
+- **Live Tracking**: Track the movement or status of objects in real time, such as GPS tracking or game character positions.
+- **Notifications**: Broadcast alerts or updates to all connected clients instantly.
+
+## Example Workflow
+
+Below is a generic example demonstrating how to use the Streaming feature in your application:
+
+```javascript
+// Import the database library
+import { GraphDB } from "your-database-library";
+
+// Initialize the database and create a channel
+const db = new GraphDB('example-channel');
+const [sendData, getData] = db.room.makeAction("example-action");
+
+// Log peer lifecycle events
+db.room.onPeerJoin(peerId => console.log(`${peerId} joined the channel`));
+db.room.onPeerLeave(peerId => console.log(`${peerId} left the channel`));
+
+// Publish data to the channel
+function publishData(data) {
+  console.log(`Publishing data: ${JSON.stringify(data)}`);
+  sendData(data);
+}
+
+// Subscribe to incoming data
+getData((data, peerId) => {
+  console.log(`Received data from ${peerId}: ${JSON.stringify(data)}`);
+  // Process the received data here
+});
+
+// Example usage
+window.addEventListener('userAction', (event) => {
+  const data = { action: event.type, payload: event.detail };
+  publishData(data); // Send user action data to all peers
+});
