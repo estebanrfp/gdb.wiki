@@ -6,6 +6,9 @@
 import { GraphDB } from "gdb-p2p"
 
 const db = new GraphDB("myDatabase")
+           new GraphDB("secure-database", { password: "my-secret-pass" });
+// With password
+const db2 = new GraphDB("secure-database", { password: "my-secret-pass" });
 ```
 
 ### Operaciones CRUD
