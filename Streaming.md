@@ -114,4 +114,12 @@ db.room.onPeerLeave(peerId => {
     delete peerAudios[peerId]; // Remove the reference
   }
 });
+´´´
+
+### Explanation
+
+1. **Microphone Access**: The `getUserMedia` API captures the user's microphone audio.
+2. **Broadcasting Audio**: The `addStream` method sends the audio stream to all peers in the room.
+3. **Receiving Audio**: Incoming audio streams are played back using `<audio>` elements with `autoplay` enabled.
+4. **Cleanup**: When a peer leaves, their audio stream is paused, and the reference is removed.
 
