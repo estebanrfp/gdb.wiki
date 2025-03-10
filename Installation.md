@@ -18,7 +18,7 @@ import { GraphDB } from "gdb-p2p"
 </script>
 ```
 
-**Note**: Available CDNs:
+Available CDNs:
 
 | CDN          | URL                                                                                     |
 |--------------|-----------------------------------------------------------------------------------------|
