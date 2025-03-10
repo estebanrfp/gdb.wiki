@@ -1,4 +1,4 @@
-# `joinRoom`
+### `joinRoom`
 
 Adds the local user to a room, allowing other peers in the same namespace to open communication channels and send events. Calling `joinRoom()` multiple times with the same namespace will return the same room instance.
 
@@ -11,22 +11,18 @@ Contains the following keys:
 
 - **`appId`** *(required)*  
   A unique string identifying your app.  
-  - For **Supabase**, this should be your project URL.  
-  - For **Firebase**, this should be the `databaseURL` from your Firebase config (see `firebaseApp` below for an alternative).
 
 - **`password`** *(optional)*  
   A string to encrypt session descriptions via AES-GCM as they pass through the peering medium.  
   - If not set, session descriptions will be encrypted with a key derived from the `appId` and room name.  
   - A custom password must match between all peers in the room for them to connect.
 
-- **`relayUrls`** *(optional, BitTorrent, Nostr, MQTT only)*  
+- **`relayUrls`** *(Nostr)*  
   Custom list of URLs to bootstrap P2P connections:  
-  - For BitTorrent: trackers.  
   - For Nostr: relays.  
-  - For MQTT: brokers.  
   > These must support secure WebSocket connections.
 
-- **`relayRedundancy`** *(optional, BitTorrent, Nostr, MQTT only)*  
+- **`relayRedundancy`** *(Nostr)*  
   An integer specifying how many torrent trackers to connect to simultaneously in case some fail.  
   > Passing a `relayUrls` option will cause this option to be ignored.
 
@@ -35,22 +31,7 @@ Contains the following keys:
 
 - **`turnConfig`** *(optional)*  
   Specifies a custom list of TURN servers to use (see Connection Issues section). Each item in the list should correspond to an ICE server config object.  
-  > When passing a TURN config like this, Trystero's default STUN servers will also be used. To override this and use both custom STUN and TURN servers, pass the config via the `rtcConfig.iceServers` option instead.
-
-- **`rtcPolyfill`** *(optional)*  
-  Use this to pass a custom `RTCPeerConnection`-compatible constructor. Useful for running outside of a browser, such as in Node.js (still experimental).
-
-- **`supabaseKey`** *(required, Supabase only)*  
-  Your Supabase project's anon public API key.
-
-- **`firebaseApp`** *(optional, Firebase only)*  
-  You can pass an already initialized Firebase app instance instead of an `appId`. Normally, Trystero initializes a Firebase app based on the `appId`, but this will fail if you've already initialized it elsewhere.
-
-- **`rootPath`** *(optional, Firebase only)*  
-  A string specifying the path where Trystero writes its matchmaking data in your database (`'__trystero__'` by default). Useful if you want to run multiple apps using the same database without worrying about namespace collisions.
-
-- **`libp2pConfig`** *(optional, IPFS only)*  
-  `Libp2pOptions` where you can specify a list of static peers for bootstrapping.
+  > When passing a TURN config like this, GDB default STUN servers will also be used. To override this and use both custom STUN and TURN servers, pass the config via the `rtcConfig.iceServers` option instead.
 
 ### 2. **`roomId`** *(string)*  
 A string to namespace peers and events within a room.
@@ -63,8 +44,8 @@ Returns an object with the following methods:
 
 # Room Management and Peer Communication
 
-## `leaveRoom()`
-Removes the local user from the room and unsubscribes from room events.
+## `leave()`
+Remove local user from room and unsubscribe from room events.
 
 ---
 
@@ -148,14 +129,14 @@ Replaces a media track with a new one.
 ---
 
 ## `onPeerJoin(callback)`
-Registers a callback function that will be called when a peer joins the room. If called more than once, only the latest callback registered will be executed.
+Registers a callback function that will be called when a peer joins the room. If called more than once, only the latest callback registered is ever called.
 
 - **`callback(peerId)`**  
   Function to run whenever a peer joins, called with the peer's ID.
 
 **Example:**
 ```javascript
-room.onPeerJoin((peerId) => {
+db.room.onPeerJoin((peerId) => {
   console.log(`Peer joined: ${peerId}`);
 });
 ```
@@ -168,7 +149,7 @@ Registers a callback function that will be called when a peer leaves the room. I
 
 **Example:**
 ```javascript
-room.onPeerLeave((peerId) => {
+db.room.onPeerLeave((peerId) => {
   console.log(`${peerId} left`);
 });
 ```
@@ -180,7 +161,7 @@ Registers a callback function that will be called when a peer sends a media stre
 
 **Example:**
 ```javascript
-room.onPeerStream((stream, peerId) => {
+db.room.onPeerStream((stream, peerId) => {
   console.log(`Got stream from ${peerId}`, stream);
 });
 ```
@@ -192,7 +173,7 @@ Registers a callback function that will be called when a peer sends a media trac
 
 **Example:**
 ```javascript
-room.onPeerTrack((track, stream, peerId) => {
+db.room.onPeerTrack((track, stream, peerId) => {
   console.log(`Got track from ${peerId}`, track);
 });
 ```
@@ -293,7 +274,7 @@ Returns a promise that resolves to the round-trip time in milliseconds.
 
 ```javascript
 // Log round-trip time every 2 seconds
-room.onPeerJoin((peerId) => {
+db.room.onPeerJoin((peerId) => {
   setInterval(async () => {
     console.log(`Took ${await room.ping(peerId)}ms`);
   }, 2000);
@@ -307,7 +288,7 @@ A unique ID string that other peers will use to identify the local user globally
 
 # `getRelaySockets()`
 
-*(BitTorrent, Nostr, MQTT only)*  
+*(Nostr)*  
 Returns an object where relay URLs are mapped to their corresponding WebSocket connections. This can be useful for checking the state of the user's connection to the relays and handling any connection failures.
 
 ---
@@ -315,7 +296,7 @@ Returns an object where relay URLs are mapped to their corresponding WebSocket c
 ## Example:
 
 ```javascript
-console.log(trystero.getRelaySockets());
+console.log(.getRelaySockets());
 // => {
 //  "wss://tracker.webtorrent.dev": WebSocket,
 //  "wss://tracker.openwebtorrent.com": WebSocket
