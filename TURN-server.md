@@ -1,5 +1,6 @@
 ## TURN server, configuration
 
+```javascript
 const room = db.room.joinRoom(
   {
     // ...your app config
@@ -14,3 +15,4 @@ const room = db.room.joinRoom(
   },
   'roomId'
 )
+```
