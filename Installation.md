@@ -17,12 +17,8 @@ import { GraphDB } from "gdb-p2p"
   import { GraphDB } from "https://cdn.jsdelivr.net/npm/gdb-p2p@0/+esm"
 </script>
 ```
-
-|--------------|-----------------------------------------------------------------------------------------|
-|Available CDNs                                                                                          |
-|--------------|-----------------------------------------------------------------------------------------|
 | CDN          | URL                                                                                     |
 |--------------|-----------------------------------------------------------------------------------------|
 | **jsDelivr** | [`https://cdn.jsdelivr.net/npm/gdb-p2p@latest/+esm`](https://cdn.jsdelivr.net/npm/gdb-p2p@latest/+esm) |
 | **UNPKG**    | [`https://unpkg.com/gdb-p2p@latest`](https://unpkg.com/gdb-p2p@latest)                  |
-| **Skypack**  | [`https://cdn.skypack.dev/gdb-p2p`](https://cdn.skypack.dev/gdb-p2p)                    |
+| **Skypack**  | [`https://cdn.skypack.dev/gdb-p2p`](https://cdn.skypack.dev/gdb-p2p)  
