@@ -5,10 +5,9 @@
 ```javascript
 import { GraphDB } from "gdb-p2p"
 
-const db = new GraphDB("myDatabase")
-           new GraphDB("secure-database", { password: "my-secret-pass" });
-// With password
-const db2 = new GraphDB("secure-database", { password: "my-secret-pass" });
+const db = new GraphDB("database") // without password
+           new GraphDB("secure-database", { password: "my-secret-pass" }); // with password
+
 ```
 
 ### Operaciones CRUD
