@@ -26,7 +26,7 @@ import { GraphDB } from "gdb-p2p"
 | **UNPKG**    | [`https://unpkg.com/gdb-p2p@latest`](https://unpkg.com/gdb-p2p@latest)                  |
 | **Skypack**  | [`https://cdn.skypack.dev/gdb-p2p`](https://cdn.skypack.dev/gdb-p2p)                    |
 
-## Comparativa rápida de CDNs para npm
+### **Comparativa rápida de CDNs para NPM**
 
 | CDN            | Soporte ESM | Versiones específicas | Rutas personalizadas | Optimización |
 |----------------|-------------|------------------------|-----------------------|--------------|
