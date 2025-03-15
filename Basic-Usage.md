@@ -77,17 +77,21 @@ await db.remove(nodeId);
 The `map` method allows you to iterate over all nodes in the graph, with the option to listen for real-time updates.
 
 ```javascript
+
+// Iterate vs no iterate
+db.map((id, value), true, true) or db.map((nodes), true, false)
+
 // Iterate over all nodes (without real-time updates)
-await db.map((id, value, edges, timestamp) => {
+await db.map((id, value) => {
   console.log(`ID: ${id}, Value: ${JSON.stringify(value)}, Edges: ${edges}`);
 });
 
 // Iterate over all nodes with real-time updates
 await db.map(
-  (id, value, edges, timestamp) => {
+  (id, value) => {
     console.log(`Update: ID: ${id}, Value: ${JSON.stringify(value)}`);
   },
-  true // Enable real-time mode
+  true, true // Enable real-time mode
 );
 ```
 
