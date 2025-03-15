@@ -83,13 +83,13 @@ db.map((id, value), true, true) or db.map((nodes), true, false)
 
 // Iterate over all nodes (without real-time updates)
 await db.map((id, value) => {
-  console.log(`ID: ${id}, Value: ${JSON.stringify(value)}`);
+  console.log(`ID: ${id}, Value: ${ value }`);
 });
 
 // Iterate over all nodes with real-time updates
 await db.map(
   (id, value) => {
-    console.log(`Update: ID: ${id}, Value: ${JSON.stringify(value)}`);
+    console.log(`Update: ID: ${ id }, Value: ${ value }`);
   },
   true, true // Enable real-time mode
 );
