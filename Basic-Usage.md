@@ -83,7 +83,7 @@ db.map((id, value), true, true) or db.map((nodes), true, false)
 
 // Iterate over all nodes (without real-time updates)
 await db.map((id, value) => {
-  console.log(`ID: ${id}, Value: ${JSON.stringify(value)}, Edges: ${edges}`);
+  console.log(`ID: ${id}, Value: ${JSON.stringify(value)}`);
 });
 
 // Iterate over all nodes with real-time updates
