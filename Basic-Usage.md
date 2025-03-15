@@ -93,6 +93,11 @@ await db.map(
   },
   true, true // Enable real-time mode
 );
+
+// Iterate over all nodes
+await db.map(nodes => {
+  console.log(nodes); // nodes.forEche
+},  false, false);
 ```
 
 ---
