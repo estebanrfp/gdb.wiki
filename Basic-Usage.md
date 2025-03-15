@@ -3,28 +3,100 @@
 ### Initialize Database
 
 ```javascript
-import { GraphDB } from "gdb-p2p"
+import { GraphDB } from "gdb-p2p";
 
-const db = new GraphDB("database") // without password
-           new GraphDB("secure-database", { password: "my-secret-pass" }); // with password
+// Initialize without a password
+const db = new GraphDB("database");
 
+// Initialize with a password (optional)
+const secureDb = new GraphDB("secure-database", { password: "my-secret-pass" });
 ```
 
-### Operaciones CRUD
+---
+
+### CRUD Operations
+
+#### Insert/Update a Node
+The `put` method allows you to insert a new node or update an existing one if an `id` is provided. If no `id` is specified, a unique hash based on the value will be generated automatically.
 
 ```javascript
-// Insert / update node
-const nodeId = await db.put({ name: "Alice", age: 30 })
+// Insert a new node
+const nodeId = await db.put({ name: "Alice", age: 30 });
 
-// Get node by ID
-const node = await db.get(nodeId)
+// Update an existing node
+await db.put({ name: "Alice", age: 31 }, nodeId);
+```
 
-// Search by value
-const found = await db.find({ name: "Alice" })
+---
 
-// Create relationship between nodes
-await db.link(nodeId, "targetNodeId")
+#### Get a Node by ID
+The `get` method retrieves a specific node using its `id`.
 
-// Delete node
-await db.remove(nodeId)
+```javascript
+// Get a node by ID
+const node = await db.get(nodeId);
+
+console.log(node); // { id: "hash-id", value: { name: "Alice", age: 31 }, timestamp: 123456789 }
+```
+
+---
+
+#### Search for a Node by Value
+The `find` method searches for nodes whose value matches the provided one exactly.
+
+```javascript
+// Search for a node by value
+const found = await db.find({ name: "Alice" });
+
+console.log(found); // { id: "hash-id", value: { name: "Alice", age: 31 }, timestamp: 123456789 }
+```
+
+---
+
+#### Create a Relationship Between Nodes
+The `link` method creates a relationship between two existing nodes.
+
+```javascript
+// Create a relationship between two nodes
+await db.link(nodeId, "targetNodeId");
+```
+
+---
+
+#### Delete a Node
+The `remove` method deletes a specific node and all its references in other relationships.
+
+```javascript
+// Delete a node
+await db.remove(nodeId);
+```
+
+---
+
+### Iterate Over All Nodes
+The `map` method allows you to iterate over all nodes in the graph, with the option to listen for real-time updates.
+
+```javascript
+// Iterate over all nodes (without real-time updates)
+await db.map((id, value, edges, timestamp) => {
+  console.log(`ID: ${id}, Value: ${JSON.stringify(value)}, Edges: ${edges}`);
+});
+
+// Iterate over all nodes with real-time updates
+await db.map(
+  (id, value, edges, timestamp) => {
+    console.log(`Update: ID: ${id}, Value: ${JSON.stringify(value)}`);
+  },
+  true // Enable real-time mode
+);
+```
+
+---
+
+### Clear the Database
+The `clear` method removes all nodes and indexes from the database.
+
+```javascript
+// Clear the database
+await db.clear();
 ```
