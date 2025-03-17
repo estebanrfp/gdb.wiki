@@ -106,4 +106,6 @@ This implementation follows:
 - Observer Pattern for updates  
 - ACID criteria for data consistency  
 - Facebook/Twitter-style pagination  
-- Performance optimizations for large datasets  
+- Performance optimizations for large datasets
+
+[Infinite Scroll Example](https://github.com/estebanrfp/gdb/blob/main/examples/infinite-scroll.html)
