@@ -1,5 +1,3 @@
-Here's the English version of the `map()` method's pagination documentation:
-
 ---
 
 ## `map()` Method - Pagination Features Documentation
