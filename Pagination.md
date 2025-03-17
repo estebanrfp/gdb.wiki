@@ -64,7 +64,7 @@ const lastCursor = localStorage.getItem('currentCursor');
 - **Configurable:** Flexible parameter combinations  
 
 ### 7. **Typical Workflow**  
-```mermaid
+```
 graph TD
     A[Initial Query] --> B{More data?}
     B -->|Yes| C[Show $limit items]
