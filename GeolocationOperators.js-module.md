@@ -1,6 +1,6 @@
 ```javascript
 import { GraphDB } from "gdb";
-import { withGeolocationOperators } from "./GeolocationOperators.js";
+import { withGeolocationOperators } from "gdb/GeolocationOperators.js";
 
 // Create an instance of GraphDB
 const graphDB = new GraphDB("myDatabase");
