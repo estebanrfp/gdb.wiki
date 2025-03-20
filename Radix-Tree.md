@@ -1,7 +1,5 @@
 # Radix Index Implementation: Features and Capabilities
 ![image](https://github.com/user-attachments/assets/fe84128e-ec7d-422e-9938-c78f0bcfb538)
-![image](https://github.com/user-attachments/assets/e35995f7-42b4-4886-8c0c-4e3382caea45)
-
 
 This implementation provides a robust and efficient solution for managing a **Radix tree (prefix tree)** index, designed to handle large datasets while maintaining fast prefix-based searches. Below is a comprehensive description of its key features, capabilities, and overall functionality.
 
