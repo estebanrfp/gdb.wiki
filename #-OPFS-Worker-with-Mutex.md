@@ -1,6 +1,6 @@
 ---
 
-# OPFS Worker with Mutex Implementation
+# OPFS Implementation
 
 ## Overview
 This document describes the functionality and features of an **OPFS (Origin Private File System) worker** that has been enhanced with a **custom mutex mechanism**. The worker is designed to handle file operations such as loading and saving files in a thread-safe manner, ensuring exclusive access to shared resources and avoiding conflicts when multiple processes attempt to access the same file simultaneously.
