@@ -1,5 +1,7 @@
 ### Conflict Resolution System Documentation
 
+![image](https://github.com/user-attachments/assets/0586162e-1800-4056-896b-865d89ae4df5)
+
 #### Overview
 The conflict resolution system in this distributed graph database is designed to handle concurrent updates across multiple nodes in a peer-to-peer (P2P) network. It ensures data consistency and integrity by resolving conflicts based on timestamps, using a **Last-Write-Wins (LWW)** strategy. This approach is simple, deterministic, and efficient, making it suitable for real-time synchronization in distributed systems.
 
@@ -63,7 +65,6 @@ To address potential issues with physical clock desynchronization and improve th
      - `logical`: A counter incremented for events within the same millisecond.
 
 ##### Advantages of HLC:
-![image](https://github.com/user-attachments/assets/0586162e-1800-4056-896b-865d89ae4df5)
 
 1. **Improved Precision**:
    - Combines physical time with logical ordering, reducing the risk of errors caused by clock drift or desynchronization.
