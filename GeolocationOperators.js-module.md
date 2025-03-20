@@ -1,14 +1,14 @@
 ```javascript
-import { GraphDB } from "./GraphDB.js";
+import { GraphDB } from "gdb";
 import { withGeolocationOperators } from "./GeolocationOperators.js";
 
-// Crear una instancia de GraphDB
+// Create an instance of GraphDB
 const graphDB = new GraphDB("myDatabase");
 
-// Extender GraphDB con operadores de geolocalización
+// Extend GraphDB with geolocation operators
 withGeolocationOperators(graphDB);
 
-// Ejemplo de consulta con operadores de geolocalización
+// Example query using geolocation operators
 graphDB.map({
   query: {
     location: {
@@ -16,6 +16,6 @@ graphDB.map({
     }
   }
 }).then(({ results }) => {
-  console.log("Nodos cercanos:", results);
+  console.log("Nearby nodes:", results);
 });
 ```
