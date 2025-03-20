@@ -1,3 +1,4 @@
+```javascript
 import { GraphDB } from "./GraphDB.js";
 import { withGeolocationOperators } from "./GeolocationOperators.js";
 
@@ -17,3 +18,4 @@ graphDB.map({
 }).then(({ results }) => {
   console.log("Nodos cercanos:", results);
 });
+```
