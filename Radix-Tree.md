@@ -4,6 +4,29 @@
 This implementation provides a robust and efficient solution for managing a **Radix tree (prefix tree)** index, designed to handle large datasets while maintaining fast prefix-based searches. Below is a comprehensive description of its key features, capabilities, and overall functionality.
 
 ---
+### **Install**
+```javascript
+// Import the GraphDB class from your file
+import { GraphDB } from "gdb";
+import { withRadixIndex } from "gdb/radixIndex.min.js";
+
+// Create an instance of GraphDB
+const db = new GraphDB("myDatabase");
+
+// Extend GraphDB with Radix
+withRadixIndex(db);
+
+// Example query using geolocation operators
+db.map({
+  query: {
+    location: {
+      $near: { latitude: 40.7128, longitude: -74.006, radius: 50 } // 50 km
+    }
+  }
+}).then(({ results }) => {
+  console.log("Nearby nodes:", results);
+});
+```
 
 ### **Core Features**
 
