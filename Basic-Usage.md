@@ -34,21 +34,9 @@ The `get` method retrieves a specific node using its `id`.
 
 ```javascript
 // Get a node by ID
-const node = await db.get(nodeId);
+const { result: node } = await db.get(nodeId);
 
 console.log(node); // { id: "hash-id", value: { name: "Alice", age: 31 }, timestamp: 123456789 }
-```
-
----
-
-#### Search for a Node by Value
-The `find` method searches for nodes whose value matches the provided one exactly.
-
-```javascript
-// Search for a node by value
-const found = await db.find({ name: "Alice" });
-
-console.log(found); // { id: "hash-id", value: { name: "Alice", age: 31 }, timestamp: 123456789 }
 ```
 
 ---
