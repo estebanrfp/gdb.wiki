@@ -235,6 +235,8 @@ for (const center of clusterCenters) {
 
 ---
 
+Visit the following link to see the geolocation example: [Geolocation with GraphDB](https://estebanrfp.github.io/gdb/examples/geo.html)
+
 ## **Conclusion**
 
 The geolocation operators (`$near` and `$bbox`) provide powerful tools for querying spatial data in `GraphDB`. They enable you to:
