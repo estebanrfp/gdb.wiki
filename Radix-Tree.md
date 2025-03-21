@@ -16,15 +16,15 @@ const db = new GraphDB("myDatabase");
 // Extend GraphDB with Radix
 withRadixIndex(db);
 
-// Function to load the initial value
-async function loadInitialValue() {
-  const { result } = await db.get(recordId, (node) => {
-    if (node) {
-      document.getElementById('currentValue').textContent = node.value;
-    } else {
-      document.getElementById('currentValue').textContent = '(No value)';
+const { results } = await db.map({
+  query: {
+    location: {
+      $near: { latitude: 40.7128, longitude: -74.006, radius: 50 } // 50 km
     }
-  });
+  }
+})
+
+console.log("Nearby nodes:", results);
 }
 
 // Load the initial value on startup
