@@ -16,9 +16,6 @@ const db = new GraphDB("myDatabase");
 // Extend GraphDB with Radix
 withRadixIndex(db);
 
-
-// Load the initial value on startup
-loadInitialValue();
 ```
 
 ### **Core Features**
