@@ -6,16 +6,15 @@ import { withGeolocationOperators } from "gdb/GeolocationOperators.js";
 const graphDB = new GraphDB("myDatabase");
 
 // Extend GraphDB with geolocation operators
-withGeolocationOperators(graphDB);
+withGeolocationOperators(db);
 
-// Example query using geolocation operators
-graphDB.map({
+const { results } = await db.map({
   query: {
     location: {
       $near: { latitude: 40.7128, longitude: -74.006, radius: 50 } // 50 km
     }
   }
-}).then(({ results }) => {
-  console.log("Nearby nodes:", results);
-});
+})
+
+console.log("Nearby nodes:", results);
 ```
