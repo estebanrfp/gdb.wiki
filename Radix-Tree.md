@@ -16,16 +16,19 @@ const db = new GraphDB("myDatabase");
 // Extend GraphDB with Radix
 withRadixIndex(db);
 
-// Example query using geolocation operators
-    const { results } = await db.map({
-      query: {
-        location: {
-          $near: { latitude: 40.7128, longitude: -74.006, radius: 50 } // 50 km
-        }
-      }
-    })
+// Function to load the initial value
+async function loadInitialValue() {
+  const { result } = await db.get(recordId, (node) => {
+    if (node) {
+      document.getElementById('currentValue').textContent = node.value;
+    } else {
+      document.getElementById('currentValue').textContent = '(No value)';
+    }
+  });
+}
 
-    console.log("Nearby nodes:", results);
+// Load the initial value on startup
+loadInitialValue();
 ```
 
 ### **Core Features**
