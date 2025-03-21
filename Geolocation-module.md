@@ -1,4 +1,5 @@
 # Geolocation Operators in GraphDB
+![image](https://github.com/user-attachments/assets/1bdc3856-c780-47e2-8b15-7dcb66946ad9)
 
 This document explains the purpose of geolocation operators (`$near` and `$bbox`) in `GraphDB` and provides examples of how to use them effectively. These operators are designed to simplify queries involving geographic data, such as finding nodes near a specific location or within a defined area.
 
