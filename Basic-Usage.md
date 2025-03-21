@@ -64,28 +64,175 @@ await db.remove(nodeId);
 ### Iterate Over All Nodes
 The `map` method allows you to iterate over all nodes in the graph, with the option to listen for real-time updates.
 
+---
+
+#### **1. Static Query (Without Callback)**
+
+Retrieve nodes that match certain criteria directly.
+
 ```javascript
-
-// Iterate vs no iterate
-db.map((id, value), true, true) or db.map((nodes), true, false)
-
-// Iterate over all nodes (without real-time updates)
-await db.map((id, value) => {
-  console.log(`ID: ${id}, Value: ${ value }`);
+const { results } = await db.map({
+  query: { age: { $gt: 18 } }, // Filter nodes where "age" is greater than 18
+  field: 'name',               // Sort by the "name" field
+  order: 'asc',                // Ascending order
+  $limit: 5                    // Limit to 5 results
 });
 
-// Iterate over all nodes with real-time updates
-await db.map(
-  (id, value) => {
-    console.log(`Update: ID: ${ id }, Value: ${ value }`);
+console.log(results); // Array of filtered and sorted nodes
+```
+
+---
+
+#### **2. Static Query with Nested Fields**
+
+Filter nodes based on nested fields.
+
+```javascript
+const { results } = await db.map({
+  query: { 'address.city': { $eq: 'New York' } }, // Filter nodes with address in New York
+  field: 'createdAt',                             // Sort by creation date
+  order: 'desc',                                  // Descending order
+  $limit: 10                                      // Limit to 10 results
+});
+
+console.log(results); // Array of filtered and sorted nodes
+```
+
+---
+
+#### **3. Query with Simple Callback**
+
+Use a callback to handle initial results. **Note:** Real-time updates are automatically enabled if a callback is provided.
+
+```javascript
+const { unsubscribe } = await db.map(
+  {
+    query: { status: 'active' } // Filter nodes with status "active"
   },
-  true, true // Enable real-time mode
+  (id, value, action) => {
+    console.log(`[${action}] Node ${id}:`, value);
+  }
 );
 
-// Iterate over all nodes
-await db.map(nodes => {
-  console.log(nodes); // nodes.forEche
-},  false, false);
+// Stop real-time updates after 60 seconds
+setTimeout(() => {
+  unsubscribe();
+  console.log('Real-time updates stopped.');
+}, 60000);
+```
+
+- **Key Clarification**: Real-time mode is automatically activated when a callback is provided. To disable it explicitly, set `realtime: false`.
+
+---
+
+#### **4. Real-Time Query with Destructured Object**
+
+When you want additional details like `edges` or `timestamp`, use a destructured object as the callback parameter. This allows you to include extra metadata.
+
+```javascript
+const { unsubscribe } = await db.map(
+  {
+    query: { type: 'user' }, // Filter nodes of type "user"
+    realtime: true           // Enable real-time updates
+  },
+  ({ id, value, edges, timestamp, action }) => {
+    console.log(`[${action}] Node ${id}:`, { value, edges, timestamp });
+  }
+);
+
+// Stop real-time updates after 60 seconds
+setTimeout(() => {
+  unsubscribe();
+  console.log('Real-time updates stopped.');
+}, 60000);
+```
+
+- **Key Clarification**: Passing an object (`{ id, value, edges, timestamp, action }`) as the callback parameter allows you to include additional metadata such as `edges` and `timestamp`. This is useful when you need more context about the node.
+
+---
+
+#### **5. Real-Time Query with Automatic Real-Time Activation**
+
+If you provide a callback, real-time updates are automatically enabled unless explicitly disabled.
+
+```javascript
+const { unsubscribe } = await db.map(
+  {
+    query: { status: 'pending' }, // Filter nodes with status "pending"
+    // No need to explicitly set `realtime: true`
+  },
+  (id, value, action) => {
+    console.log(`[${action}] Node ${id}:`, value);
+  }
+);
+
+// Stop real-time updates after 30 seconds
+setTimeout(() => {
+  unsubscribe();
+  console.log('Real-time updates stopped.');
+}, 30000);
+```
+
+- **Key Clarification**: Real-time mode is automatically activated when a callback is provided. To disable it explicitly, set `realtime: false`.
+
+---
+
+#### **6. Advanced Query with Logical Operators**
+
+Use advanced operators like `$and`, `$or`, and `$not`.
+
+```javascript
+const { results } = await db.map({
+  query: {
+    $or: [
+      { age: { $gt: 30 } },        // Nodes with age greater than 30
+      { status: { $eq: 'admin' } } // Nodes with status "admin"
+    ]
+  },
+  field: 'lastName',               // Sort by last name
+  order: 'asc',                    // Ascending order
+  $limit: 10                       // Limit to 10 results
+});
+
+console.log(results); // Array of filtered and sorted nodes
+```
+
+---
+
+#### **7. Query with Pagination**
+
+Use `$after` or `$before` for paginated results.
+
+```javascript
+const { results } = await db.map({
+  query: { type: 'product' }, // Filter nodes of type "product"
+  field: 'price',             // Sort by price
+  order: 'asc',               // Ascending order
+  $limit: 5,                  // Limit to 5 results
+  $after: 'node123'           // Return results after the node with ID "node123"
+});
+
+console.log(results); // Array of filtered and paginated nodes
+```
+
+---
+
+### **Key Notes**
+
+1. **Automatic Real-Time Activation**:
+   - If a callback is provided, `realtime` is automatically enabled.
+   - To disable real-time updates explicitly, set `realtime: false`.
+
+2. **Callback Parameters**:
+   - Use `(id, value, action)` for simple callbacks.
+   - Use `({ id, value, action, edges, timestamp })` for destructured objects when additional metadata is needed.
+
+3. **Stopping Real-Time Updates**:
+   - Use `unsubscribe()` from the returned object to stop receiving real-time updates when they are no longer needed.
+
+---
+
+These examples now align with your requirements and clarify how to use `db.map` effectively for both static queries and real-time updates.
 ```
 
 ---
