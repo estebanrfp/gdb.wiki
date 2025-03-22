@@ -109,7 +109,7 @@ const { unsubscribe } = await db.map(
   {
     query: { status: 'active' } // Filter nodes with status "active"
   },
-  (id, value, action) => {
+  ({id, value, action}) => {
     console.log(`[${action}] Node ${id}:`, value);
   }
 );
@@ -161,7 +161,7 @@ const { unsubscribe } = await db.map(
     query: { status: 'pending' }, // Filter nodes with status "pending"
     // No need to explicitly set `realtime: true`
   },
-  (id, value, action) => {
+  ({id, value, action}) => {
     console.log(`[${action}] Node ${id}:`, value);
   }
 );
