@@ -10,65 +10,122 @@ The `withAIOperators` module extends the functionality of GraphDB by integrating
 ### 1. **`$predict`**
    - **Description**: Performs predictions using a pre-trained machine learning model.
    - **Use Case**: Classify nodes, predict outcomes, or estimate values based on node properties.
-   - **Example**: Predict whether a product will be popular based on its price, rating, and review count.
    - **Advantages**:
      - Real-time predictions without leaving the database.
      - Supports classification, regression, and other predictive tasks.
    - **Possibilities**:
      - Fraud detection in financial transactions.
      - Forecasting trends or behaviors in social networks.
+   - **Example**:
+     ```javascript
+     const popularityModel = await loadModel("path/to/popularity-model.json");
+
+     // Predict whether products are popular
+     const popularProducts = await graphDB.map({
+       operator: "$predict",
+       model: popularityModel,
+       features: ["price", "rating", "reviewsCount"]
+     });
+     console.log("Popular Products:", popularProducts);
+     ```
 
 ---
 
 ### 2. **`$recommend`**
    - **Description**: Generates recommendations based on similarity or behavioral patterns.
    - **Use Case**: Suggest related products, users, or content based on shared characteristics.
-   - **Example**: Recommend similar products to a user based on their purchase history.
    - **Advantages**:
      - Enhances user experience with personalized suggestions.
      - Leverages graph relationships for context-aware recommendations.
    - **Possibilities**:
      - Personalized shopping experiences in e-commerce.
      - Content recommendation systems for media platforms.
+   - **Example**:
+     ```javascript
+     const recommendationModel = await loadModel("path/to/recommendation-model.json");
+
+     // Recommend similar products to a user
+     const recommendedProducts = await graphDB.map({
+       operator: "$recommend",
+       model: recommendationModel,
+       features: ["category", "price"],
+       candidates: allProducts
+     });
+     console.log("Recommended Products:", recommendedProducts);
+     ```
 
 ---
 
 ### 3. **`$detectAnomalies`**
    - **Description**: Identifies anomalies in node data using unsupervised learning techniques.
    - **Use Case**: Detect unusual patterns or outliers in datasets.
-   - **Example**: Identify fraudulent transactions or abnormal user behavior.
    - **Advantages**:
      - Proactive detection of irregularities.
      - Reduces manual effort in anomaly identification.
    - **Possibilities**:
      - Cybersecurity threat detection.
      - Quality control in manufacturing processes.
+   - **Example**:
+     ```javascript
+     const anomalyModel = await loadModel("path/to/anomaly-model.json");
+
+     // Detect anomalies in product ratings
+     const anomalies = await graphDB.map({
+       operator: "$detectAnomalies",
+       model: anomalyModel,
+       features: ["price", "rating"]
+     });
+     console.log("Anomalies Detected:", anomalies);
+     ```
 
 ---
 
 ### 4. **`$sentiment`**
    - **Description**: Analyzes the sentiment of textual data associated with nodes.
    - **Use Case**: Determine the emotional tone of reviews, comments, or descriptions.
-   - **Example**: Analyze customer feedback to gauge satisfaction levels.
    - **Advantages**:
      - Provides actionable insights from unstructured text.
      - Helps understand user opinions and preferences.
    - **Possibilities**:
      - Sentiment analysis for customer support systems.
      - Brand reputation monitoring on social media.
+   - **Example**:
+     ```javascript
+     const sentimentModel = await loadModel("path/to/sentiment-model.json");
+
+     // Analyze sentiment of product descriptions
+     const productSentiments = await graphDB.map({
+       operator: "$sentiment",
+       model: sentimentModel,
+       textProperty: "description"
+     });
+     console.log("Product Sentiments:", productSentiments);
+     ```
 
 ---
 
 ### 5. **`$summarize`**
    - **Description**: Generates concise summaries of long textual data.
    - **Use Case**: Summarize product descriptions, articles, or documents.
-   - **Example**: Create a brief summary of a lengthy product description for quick reference.
    - **Advantages**:
      - Simplifies information consumption.
      - Reduces cognitive load when dealing with large volumes of text.
    - **Possibilities**:
      - Summarizing research papers or news articles.
      - Generating previews for content-heavy nodes in a graph.
+   - **Example**:
+     ```javascript
+     const summarizationModel = await loadModel("path/to/summarization-model.json");
+
+     // Generate summaries of product descriptions
+     const summaries = await graphDB.map({
+       operator: "$summarize",
+       model: summarizationModel,
+       textProperty: "description",
+       maxLength: 50
+     });
+     console.log("Summaries Generated:", summaries);
+     ```
 
 ---
 
@@ -149,6 +206,6 @@ The `withAIOperators` module extends the functionality of GraphDB by integrating
 
 ## Conclusion
 
-The `withAIOperators` module empowers GraphDB users to harness the power of artificial intelligence directly within their database queries. By integrating advanced AI capabilities like prediction, recommendation, anomaly detection, sentiment analysis, and summarization, this module opens up endless possibilities for innovation and data-driven decision-making. Whether you're building an e-commerce platform, analyzing social media trends, or developing healthcare applications, these operators provide the tools you need to unlock the full potential of your graph data. 
+The `withAIOperators` module empowers GraphDB users to harness the power of artificial intelligence directly within their database queries. By integrating advanced AI capabilities like prediction, recommendation, anomaly detection, sentiment analysis, and summarization, this module opens up endless possibilities for innovation and data-driven decision-making. Whether you're building an e-commerce platform, analyzing social media trends, or developing healthcare applications, these operators provide the tools you need to unlock the full potential of your graph data.
 
 Start exploring today and transform your data into actionable insights! 🚀
