@@ -245,6 +245,8 @@ Sends a request to the AI API and retrieves the processed data.
 
 ---
 
+[Sandbox de Ejemplo](https://estebanrfp.github.io/gdb/examples/sandbox-posts.html?spm=a2ty_o01.29997173.0.0.3c56c921GplWTC)
+
 ## **Conclusion**
 The `AIModule.js` provides a seamless way to integrate AI capabilities into your `GraphDB` workflows. By leveraging this module, you can perform advanced data transformations with minimal effort, while maintaining the integrity of your graph database structure.
 
