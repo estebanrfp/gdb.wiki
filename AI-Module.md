@@ -42,7 +42,7 @@ To use the `AIModule.js`, ensure that you have the following dependencies instal
 Once the dependencies are ready, import the `AIModule.js` into your project:
 
 ```javascript
-import { withAI } from "./path-to-your/AIModule.js";
+import { withAI } from "../dist/AIModule.js";
 ```
 
 ---
