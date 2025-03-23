@@ -1,3 +1,6 @@
+
+![image](https://github.com/user-attachments/assets/2c6e7853-07c0-4e63-851f-7f21f8be1f3a)
+
 ---
 
 # **AI Module Documentation**
