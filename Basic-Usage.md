@@ -233,7 +233,7 @@ console.log(results); // Array of filtered and paginated nodes
 ---
 
 These examples now align with your requirements and clarify how to use `db.map` effectively for both static queries and real-time updates.
-```
+
 
 ---
 
