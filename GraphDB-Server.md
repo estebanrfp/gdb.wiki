@@ -1,5 +1,3 @@
-# GraphDB Server
-
 This project runs a real-time graph database server using WebRTC and Trystero.  
 You can deploy it to **DigitalOcean App Platform** in one click.
 
