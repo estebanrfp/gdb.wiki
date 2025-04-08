@@ -1,6 +1,11 @@
-## 🚀 Desplegar con un clic
+# GraphDB Server
 
-¿Querés correr tu propio GraphDB Server? ¡Usá estos botones para desplegarlo en tu plataforma preferida!
+This project runs a real-time graph database server using WebRTC and Trystero.  
+You can deploy it to **DigitalOcean App Platform** in one click.
+
+## 🚀 One-Click Deploy
+
+Click the button below to deploy this project instantly to your own DigitalOcean account:
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/template/V5rsjr?referralCode=UdcQaU)
 
