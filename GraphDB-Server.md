@@ -1,1 +1,1 @@
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/new/template?templateRepo=https://github.com/estebanrfp/gdb)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/template/V5rsjr?referralCode=UdcQaU)
