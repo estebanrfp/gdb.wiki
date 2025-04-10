@@ -1,4 +1,4 @@
-This project runs a real-time graph database server using GraphDB Server.  
+Runs a real-time graph database server using GraphDB Server.  
 You can deploy it to **DigitalOcean App Platform** in one click.
 
 ## 🚀 One-Click Deploy
