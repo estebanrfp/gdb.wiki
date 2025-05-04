@@ -1,7 +1,14 @@
-
 # 📘 GraphDB – API Reference
 
 > Minimalist Graph Database with P2P support and real-time querying.
+
+---
+
+## 📥 Import
+
+```js
+import { GraphDB } from 'gdb-p2p';
+```
 
 ---
 
@@ -12,7 +19,7 @@
 Initializes a new database instance.
 
 - **Parameters**:
-  - `name` `{string}` – Database name.
+  - `name` `{string}` – Database name (used for local storage or sync).
   - `options` `{Object}` *(optional)*:
     - `password` `{string}` – Optional encryption key.
 - **Returns**: `GraphDB` instance.
@@ -31,9 +38,9 @@ const secureDb = new GraphDB('secure-db', { password: 'secret' });
 Inserts or updates a node.
 
 - **Parameters**:
-  - `data` `{Object}` – Node content.
-  - `id` `{string}` *(optional)* – Node ID to update.
-- **Returns**: `{Promise<string>}` – Node ID.
+  - `data` `{Object}` – Node content (must be serializable).
+  - `id` `{string}` *(optional)* – If provided, updates the node.
+- **Returns**: `{Promise<string>}` – Node ID (hash or custom).
 
 ```js
 const id = await db.put({ type: 'User', name: 'Ana' });
@@ -56,17 +63,18 @@ const { result } = await db.get(id);
 
 ---
 
-### `link(sourceId, targetId)`
+### `link(sourceId, targetId, label?)`
 
 Creates a directed relationship between two nodes.
 
 - **Parameters**:
   - `sourceId` `{string}`
   - `targetId` `{string}`
+  - `label` `{string}` *(optional)*
 - **Returns**: `{Promise<void>}`
 
 ```js
-await db.link(nodeId, "targetNodeId");
+await db.link('user1', 'project1', 'assigned');
 ```
 
 ---
@@ -90,21 +98,24 @@ await db.remove(id);
 Queries nodes statically or in real-time.
 
 - **Parameters**:
-  - `queryConfig` `{Object}`
+  - `queryConfig` `{Object}`:
+    - `query` `{Object}` – MongoDB-style filter.
+    - `field` `{string}` *(optional)* – Sort field.
+    - `order` `{string}` *(optional)* – `'asc'` | `'desc'`.
+    - `$limit`, `$after`, `$before`, `realtime`: *(optional)* modifiers.
   - `callback` `{Function}` *(optional)* – Enables real-time mode.
 - **Returns**:
   - Without callback: `{Promise<{ results: Array<{ id, value, timestamp }> }>`
   - With callback: `{Promise<{ unsubscribe: Function }>} `
 
 ```js
+// Static query
 const { results } = await db.map({ query: { type: 'user' } });
 
-const { unsubscribe } = await db.map(
-  { query: { status: 'active' } },
-  ({ id, value, action }) => {
-    console.log(action, id, value);
-  }
-);
+// Real-time query
+const { unsubscribe } = await db.map({ query: {} }, ({ id, value, action }) => {
+  console.log(`[${action}]`, id, value);
+});
 ```
 
 ---
@@ -123,7 +134,7 @@ await db.clear();
 
 ## ⚠️ API Stability
 
-> This API is under active development. Breaking changes may occur.  
-> Refer to the [CHANGELOG](./CHANGELOG.md) for updates.
+> This API is under active development. **Breaking changes may occur** in future versions.  
+> Check the [CHANGELOG](./CHANGELOG.md) for updates. Use at your own risk in production environments.
 
 ---
