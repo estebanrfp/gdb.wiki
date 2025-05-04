@@ -44,11 +44,13 @@ Initializes a new database instance.
     - `password` `{string}` – Optional encryption key.
 - **Returns**: `GraphDB` instance.
 
+#### Initialize without a password
 ```js
-// Initialize without a password
 const db = new GraphDB('my-db');
+```
 
-// Initialize with a password (optional)
+#### Initialize with a password (optional)
+```js
 const secureDb = new GraphDB('secure-db', { password: 'secret' });
 ```
 
