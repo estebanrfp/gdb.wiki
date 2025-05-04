@@ -1,175 +1,246 @@
-# 📘 GraphDB – API Reference
+## Basic Usage
 
-> Minimalist Graph Database with P2P support and real-time querying.
-
----
-
-## Installation
-
-### 1. Via NPM
-
-To install via NPM, run the following command:
-
-```bash
-npm install gdb-p2p
-```
-
-## 📥 Import
-
-Then, you can import it in your JavaScript project:
+### Initialize Database
 
 ```javascript
-import { GraphDB } from "gdb-p2p"
-```
+import { GraphDB } from "gdb-p2p";
 
-### 2. Direct Use in Browser from a CDN
+// Initialize without a password
+const db = new GraphDB("database");
 
-If you prefer to use it directly in the browser, you can import it via a CDN:
-
-```html
-<script type="module">
-  import { GraphDB } from "https://cdn.jsdelivr.net/npm/gdb-p2p@0/+esm"
-</script>
+// Initialize with a password (optional)
+const secureDb = new GraphDB("secure-database", { password: "my-secret-pass" });
 ```
 
 ---
 
-## 📦 Constructor
+### CRUD Operations
 
-### `new GraphDB(name, options?)`
+#### Insert/Update a Node
+The `put` method allows you to insert a new node or update an existing one if an `id` is provided. If no `id` is specified, a unique hash based on the value will be generated automatically.
 
-Initializes a new database instance.
+```javascript
+// Insert a new node
+const nodeId = await db.put({ name: "Alice", age: 30 });
 
-- **Parameters**:
-  - `name` `{string}` – Database name (used for local storage or sync).
-  - `options` `{Object}` *(optional)*:
-    - `password` `{string}` – Optional encryption key.
-- **Returns**: `GraphDB` instance.
-
-```js
-// Initialize a new database without a password
-const db = new GraphDB('my-db');
-
-// Initialize a new database with an encryption password
-const secureDb = new GraphDB('secure-db', { password: 'secret' });
+// Update an existing node
+await db.put({ name: "Alice", age: 31 }, nodeId);
 ```
 
 ---
 
-## 🧩 Core Methods
+#### Get a Node by ID
+The `get` method retrieves a specific node using its `id`.
 
-### `put(data, id?)`
+```javascript
+// Get a node by ID
+const { result: node } = await db.get(nodeId);
 
-Inserts or updates a node.
-
-- **Parameters**:
-  - `data` `{Object}` – Node content (must be serializable).
-  - `id` `{string}` *(optional)* – If provided, updates the node.
-- **Returns**: `{Promise<string>}` – Node ID (hash or custom).
-
-```js
-// Insert a new node with type 'User' and name 'Ana'
-const id = await db.put({ type: 'User', name: 'Ana' });
-
-// Update the existing node with ID `id` to have a new name
-await db.put({ name: 'Ana B' }, id);
+console.log(node); // { id: "hash-id", value: { name: "Alice", age: 31 }, timestamp: 123456789 }
 ```
 
 ---
 
-### `get(id)`
+#### Create a Relationship Between Nodes
+The `link` method creates a relationship between two existing nodes.
 
-Retrieves a node by its ID.
-
-- **Parameters**:
-  - `id` `{string}` – Node ID.
-- **Returns**: `{Promise<{ result: { id, value, timestamp } } | null>}`
-
-```js
-// Get the node by its ID
-const { result } = await db.get(id);
-
-// Log the retrieved node's value
-console.log(result);
+```javascript
+// Create a relationship between two nodes
+await db.link(nodeId, "targetNodeId");
 ```
 
 ---
 
-### `link(sourceId, targetId, label?)`
+#### Delete a Node
+The `remove` method deletes a specific node and all its references in other relationships.
 
-Creates a directed relationship between two nodes.
-
-- **Parameters**:
-  - `sourceId` `{string}` – ID of the source node.
-  - `targetId` `{string}` – ID of the target node.
-  - `label` `{string}` *(optional)* – Relationship label.
-- **Returns**: `{Promise<void>}`
-
-```js
-// Create a relationship of type 'assigned' between 'user1' and 'project1'
-await db.link('user1', 'project1', 'assigned');
+```javascript
+// Delete a node
+await db.remove(nodeId);
 ```
 
 ---
 
-### `remove(id)`
-
-Deletes a node and its references.
-
-- **Parameters**:
-  - `id` `{string}` – Node ID.
-- **Returns**: `{Promise<void>}`
-
-```js
-// Delete the node with the given ID
-await db.remove(id);
-```
+### Iterate Over All Nodes
+The `map` method allows you to iterate over all nodes in the graph, with the option to listen for real-time updates.
 
 ---
 
-### `map(queryConfig, callback?)`
+#### **1. Static Query (Without Callback)**
 
-Queries nodes statically or in real-time.
+Retrieve nodes that match certain criteria directly.
 
-- **Parameters**:
-  - `queryConfig` `{Object}`:
-    - `query` `{Object}` – MongoDB-style filter.
-    - `field` `{string}` *(optional)* – Sort field.
-    - `order` `{string}` *(optional)* – `'asc'` | `'desc'`.
-    - `$limit`, `$after`, `$before`, `realtime`: *(optional)* modifiers.
-  - `callback` `{Function}` *(optional)* – Enables real-time mode.
-- **Returns**:
-  - Without callback: `{Promise<{ results: Array<{ id, value, timestamp }> }>`
-  - With callback: `{Promise<{ unsubscribe: Function }>} `
-
-```js
-// Perform a static query to get users
-const { results } = await db.map({ query: { type: 'user' } });
-
-// Perform a real-time query with callback for updates
-const { unsubscribe } = await db.map({ query: {} }, ({ id, value, action }) => {
-  console.log(`[${action}]`, id, value);
+```javascript
+const { results } = await db.map({
+  query: { age: { $gt: 18 } }, // Filter nodes where "age" is greater than 18
+  field: 'name',               // Sort by the "name" field
+  order: 'asc',                // Ascending order
+  $limit: 5                    // Limit to 5 results
 });
+
+console.log(results); // Array of filtered and sorted nodes
 ```
 
 ---
 
-### `clear()`
+#### **2. Static Query with Nested Fields**
 
-Removes all nodes and indexes.
+Filter nodes based on nested fields.
 
-- **Returns**: `{Promise<void>}`
+```javascript
+const { results } = await db.map({
+  query: { 'address.city': { $eq: 'New York' } }, // Filter nodes with address in New York
+  field: 'createdAt',                             // Sort by creation date
+  order: 'desc',                                  // Descending order
+  $limit: 10                                      // Limit to 10 results
+});
 
-```js
-// Clear the entire database
+console.log(results); // Array of filtered and sorted nodes
+```
+
+---
+
+#### **3. Query with Simple Callback**
+
+Use a callback to handle initial results. **Note:** Real-time updates are automatically enabled if a callback is provided.
+
+```javascript
+const { unsubscribe } = await db.map(
+  {
+    query: { status: 'active' } // Filter nodes with status "active"
+  },
+  ({id, value, action}) => {
+    console.log(`[${action}] Node ${id}:`, value);
+  }
+);
+
+// Stop real-time updates after 60 seconds
+setTimeout(() => {
+  unsubscribe();
+  console.log('Real-time updates stopped.');
+}, 60000);
+```
+
+- **Key Clarification**: Real-time mode is automatically activated when a callback is provided. To disable it explicitly, set `realtime: false`.
+
+---
+
+#### **4. Real-Time Query with Destructured Object**
+
+When you want additional details like `edges` or `timestamp`, use a destructured object as the callback parameter. This allows you to include extra metadata.
+
+```javascript
+const { unsubscribe } = await db.map(
+  {
+    query: { type: 'user' }, // Filter nodes of type "user"
+    realtime: true           // Enable real-time updates
+  },
+  ({ id, value, edges, timestamp, action }) => {
+    console.log(`[${action}] Node ${id}:`, { value, edges, timestamp });
+  }
+);
+
+// Stop real-time updates after 60 seconds
+setTimeout(() => {
+  unsubscribe();
+  console.log('Real-time updates stopped.');
+}, 60000);
+```
+
+- **Key Clarification**: Passing an object (`{ id, value, edges, timestamp, action }`) as the callback parameter allows you to include additional metadata such as `edges` and `timestamp`. This is useful when you need more context about the node.
+
+---
+
+#### **5. Real-Time Query with Automatic Real-Time Activation**
+
+If you provide a callback, real-time updates are automatically enabled unless explicitly disabled.
+
+```javascript
+const { unsubscribe } = await db.map(
+  {
+    query: { status: 'pending' }, // Filter nodes with status "pending"
+    // No need to explicitly set `realtime: true`
+  },
+  ({id, value, action}) => {
+    console.log(`[${action}] Node ${id}:`, value);
+  }
+);
+
+// Stop real-time updates after 30 seconds
+setTimeout(() => {
+  unsubscribe();
+  console.log('Real-time updates stopped.');
+}, 30000);
+```
+
+- **Key Clarification**: Real-time mode is automatically activated when a callback is provided. To disable it explicitly, set `realtime: false`.
+
+---
+
+#### **6. Advanced Query with Logical Operators**
+
+Use advanced operators like `$and`, `$or`, and `$not`.
+
+```javascript
+const { results } = await db.map({
+  query: {
+    $or: [
+      { age: { $gt: 30 } },        // Nodes with age greater than 30
+      { status: { $eq: 'admin' } } // Nodes with status "admin"
+    ]
+  },
+  field: 'lastName',               // Sort by last name
+  order: 'asc',                    // Ascending order
+  $limit: 10                       // Limit to 10 results
+});
+
+console.log(results); // Array of filtered and sorted nodes
+```
+
+---
+
+#### **7. Query with Pagination**
+
+Use `$after` or `$before` for paginated results.
+
+```javascript
+const { results } = await db.map({
+  query: { type: 'product' }, // Filter nodes of type "product"
+  field: 'price',             // Sort by price
+  order: 'asc',               // Ascending order
+  $limit: 5,                  // Limit to 5 results
+  $after: 'node123'           // Return results after the node with ID "node123"
+});
+
+console.log(results); // Array of filtered and paginated nodes
+```
+
+---
+
+### **Key Notes**
+
+1. **Automatic Real-Time Activation**:
+   - If a callback is provided, `realtime` is automatically enabled.
+   - To disable real-time updates explicitly, set `realtime: false`.
+
+2. **Callback Parameters**:
+   - Use `(id, value, action)` for simple callbacks.
+   - Use `({ id, value, action, edges, timestamp })` for destructured objects when additional metadata is needed.
+
+3. **Stopping Real-Time Updates**:
+   - Use `unsubscribe()` from the returned object to stop receiving real-time updates when they are no longer needed.
+
+---
+
+These examples now align with your requirements and clarify how to use `db.map` effectively for both static queries and real-time updates.
+
+
+---
+
+### Clear the Database
+The `clear` method removes all nodes and indexes from the database.
+
+```javascript
+// Clear the database
 await db.clear();
 ```
-
----
-
-## ⚠️ API Stability
-
-> This API is under active development. **Breaking changes may occur** in future versions.  
-> Check the [CHANGELOG](./CHANGELOG.md) for updates. Use at your own risk in production environments.
-
----
