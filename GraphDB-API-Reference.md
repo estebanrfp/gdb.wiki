@@ -45,7 +45,10 @@ Initializes a new database instance.
 - **Returns**: `GraphDB` instance.
 
 ```js
+// Initialize without a password
 const db = new GraphDB('my-db');
+
+// Initialize with a password (optional)
 const secureDb = new GraphDB('secure-db', { password: 'secret' });
 ```
 
