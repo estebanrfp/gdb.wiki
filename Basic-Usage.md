@@ -34,12 +34,6 @@ If you prefer to use it directly in the browser, you can import it via a CDN:
 
 ---
 
-```js
-import { GraphDB } from 'gdb-p2p';
-```
-
----
-
 ## 📦 Constructor
 
 ### `new GraphDB(name, options?)`
