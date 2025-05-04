@@ -1,6 +1,4 @@
-## Basic Usage
-
-### Installation
+## Installation
 
 ### 1. Via NPM
 
