@@ -56,18 +56,17 @@ const { result } = await db.get(id);
 
 ---
 
-### `link(sourceId, targetId, label?)`
+### `link(sourceId, targetId)`
 
 Creates a directed relationship between two nodes.
 
 - **Parameters**:
   - `sourceId` `{string}`
   - `targetId` `{string}`
-  - `label` `{string}` *(optional)*
 - **Returns**: `{Promise<void>}`
 
 ```js
-await db.link('user1', 'project1', 'assigned');
+await db.link(nodeId, "targetNodeId");
 ```
 
 ---
