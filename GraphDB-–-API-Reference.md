@@ -12,7 +12,7 @@
 Initializes a new database instance.
 
 - **Parameters**:
-  - `name` `{string}` – Database name (used for local storage or sync).
+  - `name` `{string}` – Database name.
   - `options` `{Object}` *(optional)*:
     - `password` `{string}` – Optional encryption key.
 - **Returns**: `GraphDB` instance.
@@ -31,9 +31,9 @@ const secureDb = new GraphDB('secure-db', { password: 'secret' });
 Inserts or updates a node.
 
 - **Parameters**:
-  - `data` `{Object}` – Node content (must be serializable).
-  - `id` `{string}` *(optional)* – If provided, updates the node.
-- **Returns**: `{Promise<string>}` – Node ID (hash or custom).
+  - `data` `{Object}` – Node content.
+  - `id` `{string}` *(optional)* – Node ID to update.
+- **Returns**: `{Promise<string>}` – Node ID.
 
 ```js
 const id = await db.put({ type: 'User', name: 'Ana' });
@@ -90,24 +90,21 @@ await db.remove(id);
 Queries nodes statically or in real-time.
 
 - **Parameters**:
-  - `queryConfig` `{Object}`:
-    - `query` `{Object}` – MongoDB-style filter.
-    - `field` `{string}` *(optional)* – Sort field.
-    - `order` `{string}` *(optional)* – `'asc'` | `'desc'`.
-    - `$limit`, `$after`, `$before`, `realtime`: *(optional)* modifiers.
+  - `queryConfig` `{Object}`
   - `callback` `{Function}` *(optional)* – Enables real-time mode.
 - **Returns**:
   - Without callback: `{Promise<{ results: Array<{ id, value, timestamp }> }>`
   - With callback: `{Promise<{ unsubscribe: Function }>} `
 
 ```js
-// Static query
 const { results } = await db.map({ query: { type: 'user' } });
 
-// Real-time query
-const { unsubscribe } = await db.map({ query: {} }, ({ id, value, action }) => {
-  console.log(`[${action}]`, id, value);
-});
+const { unsubscribe } = await db.map(
+  { query: { status: 'active' } },
+  ({ id, value, action }) => {
+    console.log(action, id, value);
+  }
+);
 ```
 
 ---
@@ -126,7 +123,7 @@ await db.clear();
 
 ## ⚠️ API Stability
 
-> This API is under active development. **Breaking changes may occur** in future versions.  
-> Check the [CHANGELOG](./CHANGELOG.md) for updates. Use at your own risk in production environments.
+> This API is under active development. Breaking changes may occur.  
+> Refer to the [CHANGELOG](./CHANGELOG.md) for updates.
 
 ---
