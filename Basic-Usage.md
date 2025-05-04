@@ -14,6 +14,8 @@ To install via NPM, run the following command:
 npm install gdb-p2p
 ```
 
+## 📥 Import
+
 Then, you can import it in your JavaScript project:
 
 ```javascript
@@ -31,8 +33,6 @@ If you prefer to use it directly in the browser, you can import it via a CDN:
 ```
 
 ---
-
-## 📥 Import
 
 ```js
 import { GraphDB } from 'gdb-p2p';
