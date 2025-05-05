@@ -2,13 +2,15 @@
 
 > Minimalist Graph Database with P2P support and real-time querying.
 
-## Installation
-
-### 1. Via NPM
+## 📦 Installation
 
 ```bash
 npm install gdb-p2p
 ```
+
+## 📥 Import
+
+### 1. Via NPM
 
 ```javascript
 import { GraphDB } from "gdb-p2p"
@@ -20,14 +22,6 @@ import { GraphDB } from "gdb-p2p"
 <script type="module">
   import { GraphDB } from "https://cdn.jsdelivr.net/npm/gdb-p2p@0/+esm"
 </script>
-```
-
----
-
-## 📥 Import
-
-```js
-import { GraphDB } from 'gdb-p2p';
 ```
 
 ---
