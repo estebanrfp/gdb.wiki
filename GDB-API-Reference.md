@@ -65,7 +65,7 @@ Inserts or updates a node.
 const id = await db.put({ type: 'User', name: 'Ana' });
 await db.put({ name: 'Ana B' }, id);
 ```
-> **More examples**: See [.get()](https://github.com/estebanrfp/gdb/wiki/.put()).
+> **More examples**: See [.put()](https://github.com/estebanrfp/gdb/wiki/.put()).
 ---
 
 ### `get(id)`
