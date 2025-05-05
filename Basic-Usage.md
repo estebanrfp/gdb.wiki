@@ -1,36 +1,4 @@
-## Installation
-
-### 1. Via NPM
-
-```bash
-npm install gdb-p2p
-```
-
-```javascript
-import { GraphDB } from "gdb-p2p"
-```
-
-### 2. Direct use in browser from a CDN
-
-```html
-<script type="module">
-  import { GraphDB } from "https://cdn.jsdelivr.net/npm/gdb-p2p@0/+esm"
-</script>
-```
-
-### Initialize Database
-
-```javascript
-// Initialize without a password
-const db = new GraphDB("database");
-
-// Initialize with a password (optional)
-const secureDb = new GraphDB("secure-database", { password: "my-secret-pass" });
-```
-
----
-
-### CRUD Operations
+## CRUD Operations
 
 #### Insert/Update a Node
 The `put` method allows you to insert a new node or update an existing one if an `id` is provided. If no `id` is specified, a unique hash based on the value will be generated automatically.
