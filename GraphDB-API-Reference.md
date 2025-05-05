@@ -91,11 +91,7 @@ Creates a directed relationship between two nodes.
   - `targetId` `{string}`
 - **Returns**: `{Promise<void>}`
 
-Create a Relationship Between Nodes
-The link method creates a relationship between two existing nodes.
-
 ```js
-// Create a relationship between two nodes
 await db.link(sourceId, targetId);
 ```
 
