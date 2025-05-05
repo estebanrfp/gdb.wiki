@@ -135,7 +135,7 @@ const { unsubscribe } = await db.map({ query: {} }, ({ id, value, action }) => {
   console.log(`[${action}]`, id, value);
 });
 ```
-
+> **More examples**: See [[.map()|Advanced map examples]] for logical operators and pagination.
 ---
 
 ### `clear()`
