@@ -188,22 +188,6 @@ const { unsubscribe } = await db.map(({ id, value, action }) => {
 
 // To stop listening for real-time updates:
 // if (unsubscribe) unsubscribe();
-
-// --- Optional: Real-time query with filtering ---
-/*
-const { results: initialTasks, unsubscribe: unsubscribeTasks } = await db.map(
-  { query: { type: "task", status: "pending" } },
-  (event) => { // Full event object: { id, value, edges, timestamp, action }
-    const { id, value, edges, timestamp, action } = event;
-    if (action === "added") {
-      console.log(`[TASK - ADDED] ID: ${id}`, value, "Edges:", edges, "Timestamp:", timestamp);
-    }
-    // ... handle other actions
-  }
-);
-console.log("Initial pending tasks (real-time):", initialTasks);
-// if (unsubscribeTasks) unsubscribeTasks();
-*/
 ```
 
 > **More examples**: See [.map()](<https://github.com/estebanrfp/gdb/wiki/.map()>) for logical operators and pagination.
