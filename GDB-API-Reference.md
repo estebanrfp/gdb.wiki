@@ -147,7 +147,7 @@ The order of these arguments does not matter.
       - `edges` `{Array}` – An array of edges connected to the node. The developer can choose to use this data based on application needs.
       - `timestamp` `{number}` – The timestamp of the node's last update. The developer can choose to use this data based on application needs.
       - `action` `{string}` – Indicates the type of event:
-        -   `'initial'`: For existing nodes matching the query when `map` is first subscribed. This provides the initial dataset directly to the callback, often making separate handling of the `results` array (returned by `map`) unnecessary for real-time UI updates.
+        - `'initial'`: For existing nodes matching the query when `map` is first subscribed. This provides the initial dataset directly to the callback, often making separate handling of the `results` array (returned by `map`) unnecessary for real-time UI updates.
         - `'added'`: When a new node matching the query is inserted.
         - `'updated'`: When an existing node matching the query is modified.
         - `'removed'`: When a node matching the query is deleted.
