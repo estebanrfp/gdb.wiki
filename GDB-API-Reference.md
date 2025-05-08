@@ -140,7 +140,8 @@ The order of these arguments does not matter.
   - `callback` `{Function}` _(optional)_ – If provided, enables real-time mode (unless `realtime: false` is in options). This function is invoked with an event object for:
     1.  Each node initially matching the query (`action: 'initial'`).
     2.  Any subsequent changes (additions, updates, removals) to nodes that match the query.
-    - The callback receives a single event object argument containing node data and the event type. For example, `({ id, value, edges, timestamp, action })`.
+    - The callback receives a single event object argument. **It's common and recommended to destructure the properties you need directly in the function's signature. The most frequent and often sufficient signature is `({ id, value, action })`**.
+    - This full event object contains:
       - `id` `{string}` – The ID of the node.
       - `value` `{Object}` – The content of the node. For the `'removed'` action, `value` will be `null`.
       - `edges` `{Array}` – An array of edges connected to the node. The developer can choose to use this data based on application needs.
@@ -150,6 +151,7 @@ The order of these arguments does not matter.
         - `'added'`: When a new node matching the query is inserted.
         - `'updated'`: When an existing node matching the query is modified.
         - `'removed'`: When a node matching the query is deleted.
+    - **If you also need `edges` or `timestamp`, you can easily include them in the destructuring: `({ id, value, action, edges, timestamp })`.**
 
 - **Returns**: `Promise<Object>` – A Promise that resolves to an object containing:
   - `results`: `Array<Object>` – An array of nodes that match the query at the time of the call. Each node object includes `id`, `value`, `edges`, and `timestamp`.
@@ -169,9 +171,12 @@ console.log("Sorted users:", results)
 // Listen to all nodes in real-time (only callback function)
 // Note: The `map` call also returns `results` containing the initial data set.
 // const { results: initialData, unsubscribe } = await db.map(...);
+
+// Notice how the callback in the example below uses the concise `({ id, value, action })` signature
+// to process events, destructuring only the necessary properties.
 const { unsubscribe } = await db.map(({ id, value, action }) => {
   // In this example, 'edges' and 'timestamp' are available in the event object
-  // but are not explicitly destructured or used.
+  // but are not explicitly destructured or used for brevity.
   if (action === "initial") {
     console.log(`[INITIAL DATA] ID: ${id}`, value)
   }
