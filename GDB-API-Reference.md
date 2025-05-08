@@ -193,6 +193,11 @@ const { unsubscribe } = await db.map(({ id, value, action }) => {
 
 // To stop listening for real-time updates:
 // if (unsubscribe) unsubscribe();
+
+// Best practice: When using db.map() callback, prefer destructuring parameters like `({ id, value, action }) => { ... }`.
+// This approach improves readability by directly extracting properties from the event object,
+// making the code cleaner and easier to maintain.
+
 ```
 
 > **More examples**: See [.map()](<https://github.com/estebanrfp/gdb/wiki/.map()>) for logical operators and pagination.
