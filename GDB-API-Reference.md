@@ -117,63 +117,97 @@ await db.remove(id)
 
 ---
 
-### `map(queryConfig, callback?)`
+### `map(...args)`
 
-Queries nodes statically or in real-time.
+Queries nodes and can listen for real-time updates.
+It flexibly accepts zero or more arguments. Typically, these are:
 
-- **Parameters**:
-  - `queryConfig` `{Object}`:
-    - `query` `{Object}` – MongoDB-style filter.
+- An **options object** (for `queryConfig`) to define filtering, sorting, etc.
+- A **callback function** to process real-time updates.
+
+The order of these arguments does not matter.
+
+- **Arguments (`...args`)**:
+
+  - `options` `{Object}` _(optional)_ – Configuration for the query. If an object is passed, its properties will be merged with the default query options.
+    - `query` `{Object}` – MongoDB-style filter. Defaults to `{}` (all nodes).
     - `field` `{string}` _(optional)_ – Sort field.
-    - `order` `{string}` _(optional)_ – `'asc'` | `'desc'`.
-    - `$limit`, `$after`, `$before`, `realtime`: _(optional)_ modifiers.
-  - `callback` `{Function}` _(optional)_ – Enables real-time mode. If provided, this function is invoked for initial data matching the query and then for any subsequent changes to nodes that match the query.
-    - The callback receives a single object argument: `{ id, value, action, timestamp? }`.
-      - `id` `{string}` – The ID of the affected node.
-      - `value` `{Object}` – The current content of the node. For the `'removed'` action, this might be the last known value or `null`.
+    - `order` `{string}` _(optional)_ – `'asc'` | `'desc'`. Defaults to `'asc'`.
+    - `$limit` `{number}` _(optional)_ – Limit the number of results.
+    - `$after` `{string}` _(optional)_ – Paginate after a specific node ID.
+    - `$before` `{string}` _(optional)_ – Paginate before a specific node ID.
+    - `realtime` `{boolean}` _(optional)_ – Explicitly enable or disable real-time mode. If a `callback` is provided and `realtime` is not explicitly set to `false` in options, real-time mode is automatically enabled. Defaults to `false`.
+  - `callback` `{Function}` _(optional)_ – If provided, enables real-time mode (unless `realtime: false` is in options). This function is invoked with an event object for:
+    1.  Each node initially matching the query (`action: 'initial'`).
+    2.  Any subsequent changes (additions, updates, removals) to nodes that match the query.
+    - The callback receives a single event object argument containing node data and the event type. For example, `({ id, value, edges, timestamp, action })`.
+      - `id` `{string}` – The ID of the node.
+      - `value` `{Object}` – The content of the node. For the `'removed'` action, `value` will be `null`.
+      - `edges` `{Array}` – An array of edges connected to the node. The developer can choose to use this data based on application needs.
+      - `timestamp` `{number}` – The timestamp of the node's last update. The developer can choose to use this data based on application needs.
       - `action` `{string}` – Indicates the type of event:
         - `'initial'`: For existing nodes matching the query when `map` is first subscribed.
-        - `'added'`: When a new node matching the query is inserted (e.g., via `db.put()` with a new ID or no ID).
-        - `'updated'`: When an existing node matching the query is modified (e.g., via `db.put()` with an existing ID).
-        - `'removed'`: When a node matching the query is deleted (e.g., via `db.remove()`).
-      - `timestamp` `{number}` _(optional)_ – The timestamp associated with the node's state or the event.
-- **Returns**:
-  - Without `callback`: `{Promise<{ results: Array<{ id, value, timestamp }> }>` – An array of matching nodes.
-  - With `callback`: `{Promise<{ unsubscribe: Function }>} ` – An object with an `unsubscribe` function to stop real-time updates.
+        - `'added'`: When a new node matching the query is inserted.
+        - `'updated'`: When an existing node matching the query is modified.
+        - `'removed'`: When a node matching the query is deleted.
 
-````js
-// Static query
-const { results } = await db.map({ query: { type: 'user' } });
-console.log('Initial users:', results);
+- **Returns**: `Promise<Object>` – A Promise that resolves to an object containing:
+  - `results`: `Array<Object>` – An array of nodes that match the query at the time of the call. Each node object includes `id`, `value`, `edges`, and `timestamp`.
+  - `unsubscribe`: `Function` _(optional)_ – If real-time mode is active, this function is provided to stop listening for updates. Calling it will remove the real-time listener.
 
-// Real-time query
-const { unsubscribe } = await db.map(
-  { query: { type: 'user' } },
-  (event) => {
-    const { id, value, action } = event;
-    switch (action) {
-      case 'initial':
-        console.log(`[INITIAL DATA] ID: ${id}`, value);
-        break;
-      case 'added':
-        console.log(`[NODE ADDED] ID: ${id}`, value);
-        break;
-      case 'updated':
-        console.log(`[NODE UPDATED] ID: ${id}`, value);
-        break;
-      case 'removed':
-        console.log(`[NODE REMOVED] ID: ${id}`);
-        break;
-      default:
-        console.warn('Unknown action received:', action, id);
-    }
+```js
+// --- Static Query ---
+// Get filtered and sorted nodes (options object)
+const { results } = await db.map({
+  query: { type: "user" },
+  field: "name",
+  order: "asc",
+})
+console.log("Sorted users:", results)
+
+// --- Real-time Query ---
+// Listen to all nodes in real-time (only callback function)
+// Note: The `map` call also returns `results` containing the initial data set.
+// const { results: initialData, unsubscribe } = await db.map(...);
+const { unsubscribe } = await db.map(({ id, value, action }) => {
+  // In this example, 'edges' and 'timestamp' are available in the event object
+  // but are not explicitly destructured or used.
+  if (action === "initial") {
+    console.log(`[INITIAL DATA] ID: ${id}`, value)
   }
-);
+  if (action === "added") {
+    console.log(`[NODE ADDED] ID: ${id}`, value)
+  }
+  if (action === "updated") {
+    console.log(`[NODE UPDATED] ID: ${id}`, value)
+  }
+  if (action === "removed") {
+    console.log(`[NODE REMOVED] ID: ${id}`) // 'value' might be null or last known state
+  }
+})
 
 // To stop listening for real-time updates:
-// unsubscribe();
-````
-> **More examples**: See [.map()](https://github.com/estebanrfp/gdb/wiki/.map()) for logical operators and pagination.
+// if (unsubscribe) unsubscribe();
+
+// --- Optional: Real-time query with filtering ---
+/*
+const { results: initialTasks, unsubscribe: unsubscribeTasks } = await db.map(
+  { query: { type: "task", status: "pending" } },
+  (event) => { // Full event object: { id, value, edges, timestamp, action }
+    const { id, value, edges, timestamp, action } = event;
+    if (action === "added") {
+      console.log(`[TASK - ADDED] ID: ${id}`, value, "Edges:", edges, "Timestamp:", timestamp);
+    }
+    // ... handle other actions
+  }
+);
+console.log("Initial pending tasks (real-time):", initialTasks);
+// if (unsubscribeTasks) unsubscribeTasks();
+*/
+```
+
+> **More examples**: See [.map()](<https://github.com/estebanrfp/gdb/wiki/.map()>) for logical operators and pagination.
+
 ---
 
 ### `clear()`
@@ -183,8 +217,8 @@ Removes all nodes and indexes.
 - **Returns**: `{Promise<void>}`
 
 ```js
-await db.clear();
-````
+await db.clear()
+```
 
 ---
 
