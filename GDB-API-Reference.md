@@ -20,7 +20,7 @@ import { GraphDB } from "gdb-p2p"
 
 ```html
 <script type="module">
-  import { GraphDB } from "https://cdn.jsdelivr.net/npm/gdb-p2p@0/+esm"
+  import { GraphDB } from "https://cdn.jsdelivr.net/npm/gdb-p2p/+esm"
 </script>
 ```
 
