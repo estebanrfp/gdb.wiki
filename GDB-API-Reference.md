@@ -216,6 +216,36 @@ await db.clear()
 
 ---
 
+### Listen for events example
+
+```js
+  const [sendCursor, getCursor] = room.makeAction('cursormove')
+
+  window.addEventListener('mousemove', e => sendCursor([e.clientX, e.clientY]))
+
+  getCursor(([x, y], peerId) => {
+    const peerCursor = cursorMap[peerId]
+    peerCursor.style.left = x + 'px'
+    peerCursor.style.top = y + 'px'
+  })
+```
+
+#### Listen for peers joining the room:
+```js
+  db.room.onPeerJoin(peerId => console.log(`${peerId} joined`));
+```
+#### Listen for peers leaving the room:
+```js
+  db.room.onPeerLeave(peerId => console.log(`${peerId} left`))
+```
+#### Listen for peers sending their audio/video streams:
+
+```js
+  db.room.onPeerStream((stream, peerId) => (peerElements[peerId].video.srcObject = stream))
+```
+
+---
+
 ## ⚠️ API Stability
 
 > This API is under active development. **Breaking changes may occur** in future versions.  
