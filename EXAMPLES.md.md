@@ -60,11 +60,12 @@ A curated list of more complex or notable projects, applications, or tools built
 
 *(Please replace the placeholder examples below with your actual projects and projects from third parties. Ensure you have permission or it's an open-source project if listing third-party work prominently.)*
 
-### [dChat](https://github.com/estebanrfp/dChat)
-Distributed Chat Application with GraphDB and Vanilla Javascript by: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)
+---
 
-Distributed Chat Application with GraphDB and Vanilla Javascript.
+### [dChat](https://github.com/estebanrfp/dChat)
+Distributed Chat Application with GraphDB and Vanilla Javascript. 
 _By: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)_
+
 ---
 
 **Contributing to Awesome Projects:**
