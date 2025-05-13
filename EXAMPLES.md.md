@@ -61,8 +61,7 @@ A curated list of more complex or notable projects, applications, or tools built
 *(Please replace the placeholder examples below with your actual projects and projects from third parties. Ensure you have permission or it's an open-source project if listing third-party work prominently.)*
 
 ### [dChat](https://github.com/estebanrfp/dChat)
-_By: [estebanrfp](https://github.com/estebanrfp)_
-Distributed Chat Application with GraphDB and Vanilla Javascript"
+Distributed Chat Application with GraphDB and Vanilla Javascript by: [estebanrfp](https://github.com/estebanrfp).
 
 ---
 
