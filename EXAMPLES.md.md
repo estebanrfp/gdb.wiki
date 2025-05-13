@@ -1,51 +1,70 @@
-# Awesome GraphDB Application Examples
+# GraphDB Examples and Community Projects
 
-Select an example to view it. Each example demonstrates a specific feature or use case of GraphDB, running live from our GitHub Pages.
+This page showcases various examples demonstrating GraphDB's capabilities. It's divided into:
+1.  **Basic Examples:** Simple, self-contained examples illustrating specific features.
+2.  **Awesome Projects & Showcases:** More complex projects, applications, or tools that utilize GraphDB, created by us or the community.
 
 ---
 
-## [To-Do List](https://estebanrfp.github.io/gdb/examples/todolist.html)
+## Basic Examples
+
+These are simple, typically single-file demonstrations designed to illustrate core GraphDB functionalities. They are usually hosted directly from this repository's `examples` directory.
+
+### [To-Do List](https://estebanrfp.github.io/gdb/examples/todolist.html)
 A simple app to manage pending tasks in realtime.
 
-## [Infinite Scroll](https://estebanrfp.github.io/gdb/examples/infinite-scroll.html)
+### [Infinite Scroll](https://estebanrfp.github.io/gdb/examples/infinite-scroll.html)
 Example of dynamic content loading while scrolling.
 
-## [Real-Time Chat](https://estebanrfp.github.io/gdb/examples/chat.html)
+### [Real-Time Chat](https://estebanrfp.github.io/gdb/examples/chat.html)
 A basic chat with real-time updates.
 
-## [Real-Time Kanban](https://estebanrfp.github.io/gdb/examples/kanban.html)
+### [Real-Time Kanban](https://estebanrfp.github.io/gdb/examples/kanban.html)
 A basic kanban with real-time updates.
 
-## [Custom Cursor](https://estebanrfp.github.io/gdb/examples/cursor.html)
+### [Custom Cursor](https://estebanrfp.github.io/gdb/examples/cursor.html)
 Move your mouse cursor in realtime.
 
-## [Data Relationships](https://estebanrfp.github.io/gdb/examples/relations.html)
+### [Data Relationships](https://estebanrfp.github.io/gdb/examples/relations.html)
 Visualization of graph relations in realtime.
 
-## [Instant Search](https://estebanrfp.github.io/gdb/examples/search.html)
+### [Instant Search](https://estebanrfp.github.io/gdb/examples/search.html)
 Implementation of a quick search for GDB Operator testing.
 
-## [Sandbox for Operators](https://estebanrfp.github.io/gdb/examples/sandbox.html)
+### [Sandbox for Operators](https://estebanrfp.github.io/gdb/examples/sandbox.html)
 A testing environment to experiment with GDB Operators.
 
-## [Sandbox for IA Prompts inside query](https://estebanrfp.github.io/gdb/examples/sandbox-posts.html)
+### [Sandbox for IA Prompts inside query](https://estebanrfp.github.io/gdb/examples/sandbox-posts.html)
 A testing environment to experiment with GDB Operators and IA.
 
-## [Sandbox for IA Prompts](https://estebanrfp.github.io/gdb/examples/AIQuery.html)
+### [Sandbox for IA Prompts](https://estebanrfp.github.io/gdb/examples/AIQuery.html)
 A testing environment to experiment with GDB direct prompt and IA.
 
-## [Test Links](https://estebanrfp.github.io/gdb/examples/testlinks.html)
+### [Test Links](https://estebanrfp.github.io/gdb/examples/testlinks.html)
 A tool to verify and validate the functionality of hyperlinks within the application.
 
-## [Real-Time Paste](https://estebanrfp.github.io/gdb/examples/paste.html)
+### [Real-Time Paste](https://estebanrfp.github.io/gdb/examples/paste.html)
 A textarea that syncs content in real-time with GraphDB.
 
-## [GraphDB - Database Role System](https://estebanrfp.github.io/gdb/examples/rbac.html)
+### [GraphDB - Database Role System](https://estebanrfp.github.io/gdb/examples/rbac.html)
 Experimental Role-Based Access Control (RBAC) API.
 
-## [Tic Tac Toe Game](https://estebanrfp.github.io/gdb/examples/tictactoc.html)
+### [Tic Tac Toe Game](https://estebanrfp.github.io/gdb/examples/tictactoc.html)
 A Tic Tac Toe game using GraphDB for real-time player synchronization.
 
 ---
 
-These examples are hosted via GitHub Pages and provide live demonstrations of GraphDB capabilities.
+## Awesome Projects & Showcases
+
+A curated list of more complex or notable projects, applications, or tools built with or for GraphDB. Contributions are welcome!
+
+*(Please replace the placeholder examples below with your actual projects and projects from third parties. Ensure you have permission or it's an open-source project if listing third-party work prominently.)*
+
+### [dChat](https://github.com/estebanrfp/dChat)
+_By: [estebanrfp](https://github.com/estebanrfp)_
+Una breve descripción de lo que hace este proyecto y cómo utiliza GraphDB. Por ejemplo: "Una aplicación completa de gestión de inventario con análisis en tiempo real usando GraphDB."
+
+---
+
+**Contributing to Awesome Projects:**
+If you have a project using GraphDB that you'd like to showcase, please [open an issue](https://github.com/estebanrfp/gdb/issues) with the details, or submit a pull request to this page!
