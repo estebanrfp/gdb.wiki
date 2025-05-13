@@ -77,6 +77,16 @@ Distributed Group Chat Application with GraphDB and Vanilla JavaScript
 
 _By: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)_
 
+### [dVoting](https://github.com/estebanrfp/dVoting)
+Distributed Voting Application with GraphDB and Vanilla Javascript
+
+_By: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)_
+
+### [Pixel-Painting](https://github.com/estebanrfp/Pixel-Painting)
+Distributed Pixel Painting Application with GraphDB and Vanilla Javascript
+
+_By: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)_
+
 ---
 **Contributing to Awesome Projects:**
 If you have a project using GraphDB that you'd like to showcase, please [open an issue](https://github.com/estebanrfp/gdb/issues) with the details, or submit a pull request to this page!
