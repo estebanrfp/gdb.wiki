@@ -8,7 +8,7 @@ This page showcases various examples demonstrating GraphDB's capabilities. It's 
 
 ## Basic Examples
 
-These are simple, typically single-file demonstrations designed to illustrate core GraphDB functionalities. They are usually hosted directly from this repository's `[examples](https://github.com/estebanrfp/gdb/tree/main/examples)` directory.
+These are simple, typically single-file demonstrations designed to illustrate core GraphDB functionalities. They are usually hosted directly from this repository's [examples](https://github.com/estebanrfp/gdb/tree/main/examples) directory.
 
 ### [To-Do List](https://estebanrfp.github.io/gdb/examples/todolist.html)
 A simple app to manage pending tasks in realtime.
