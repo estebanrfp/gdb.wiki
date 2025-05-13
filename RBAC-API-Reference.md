@@ -7,7 +7,7 @@ This document provides a technical reference for the Role-Based Access Control (
 | Method | Signature | Description |
 |--------|-----------|-------------|
 | `setCustomRoles` | `(roles: CustomRoles): void` | Defines custom roles and their associated permissions. |
-| `executeWithPermission` | `(action: Function): Promise<string>` | Verifies the user's permissions via Metamask before executing the specified function. |
+| `executeWithPermission` | `(action: Function): Promise<string>` | Verifies the user's permissions via WebAuthn or Metamask before executing the specified function. |
 | `assignRole` | `(db, userAddress: string, role: string, expiration?: number): Promise<void>` | Assigns a role to a user with an optional expiration timestamp. |
 
 ---
