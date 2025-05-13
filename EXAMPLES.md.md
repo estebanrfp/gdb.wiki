@@ -67,8 +67,6 @@ Distributed Chat Application with GraphDB and Vanilla Javascript.
 
 _By: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)_
 
----
-
 ### [dGroup](https://github.com/estebanrfp/dGroup)
 Distributed Group Chat Application with GraphDB and Vanilla JavaScript
 
