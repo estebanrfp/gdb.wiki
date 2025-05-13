@@ -73,5 +73,10 @@ _By: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)_
 
 ---
 
+### [dGroup](https://github.com/estebanrfp/dGroup)
+Distributed Group Chat Application with GraphDB and Vanilla JavaScript
+
+_By: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)_
+
 **Contributing to Awesome Projects:**
 If you have a project using GraphDB that you'd like to showcase, please [open an issue](https://github.com/estebanrfp/gdb/issues) with the details, or submit a pull request to this page!
