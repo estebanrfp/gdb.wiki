@@ -74,7 +74,7 @@ await assignRole(
 
 ## Usage Examples
 
-You can find practical examples of how to use this library in the [examples](https://github.com/estebanrfp/gdb/tree/main/examples) folder.
+You can find practical examples of how to use this library in the [examples](https://github.com/estebanrfp/gdb/wiki/EXAMPLES.md) document.
 
 ### Features
 
