@@ -71,14 +71,3 @@ await assignRole(
 
 You can find practical examples of how to use this library in the [examples](https://github.com/estebanrfp/gdb/wiki/EXAMPLES.md) document.
 
-### Features
-
-The following capabilities are supported by the system:
-
-- **Basic Query**: Learn how to perform simple queries in the system.
-- **Distributed Storage**: Understand how to configure and manage a distributed database.
-
-Some examples include:
-- Querying nodes by ID or value.
-- Setting up peer-to-peer synchronization across devices.
-- Defining custom roles and permissions for secure access.
