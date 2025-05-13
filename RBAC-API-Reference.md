@@ -1,5 +1,3 @@
-# RBAC API Reference
-
 This document provides a technical reference for the Role-Based Access Control (RBAC) API in `gdb-p2p`.
 
 ---
