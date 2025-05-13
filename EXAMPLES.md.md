@@ -62,7 +62,7 @@ A curated list of more complex or notable projects, applications, or tools built
 
 ### [dChat](https://github.com/estebanrfp/dChat)
 _By: [estebanrfp](https://github.com/estebanrfp)_
-Una breve descripción de lo que hace este proyecto y cómo utiliza GraphDB. Por ejemplo: "Una aplicación completa de gestión de inventario con análisis en tiempo real usando GraphDB."
+Distributed Chat Application with GraphDB and Vanilla Javascript"
 
 ---
 
