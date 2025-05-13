@@ -68,6 +68,7 @@ _By: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)_
 
 ### [dChat](https://github.com/estebanrfp/dChat)
 Distributed Chat Application with GraphDB and Vanilla Javascript.
+
 _By: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)_
 
 ---
