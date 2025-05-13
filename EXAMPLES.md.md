@@ -63,6 +63,8 @@ A curated list of more complex or notable projects, applications, or tools built
 ### [dChat](https://github.com/estebanrfp/dChat)
 Distributed Chat Application with GraphDB and Vanilla Javascript by: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)
 
+Distributed Chat Application with GraphDB and Vanilla Javascript.
+_By: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)_
 ---
 
 **Contributing to Awesome Projects:**
