@@ -61,6 +61,11 @@ A curated list of more complex or notable projects, applications, or tools built
 *(Please replace the placeholder examples below with your actual projects and projects from third parties. Ensure you have permission or it's an open-source project if listing third-party work prominently.)*
 
 ---
+### [To-Do-List](https://github.com/estebanrfp/To-Do-List)
+Distributed To-Do List Application with GraphDB and Vanilla Javascript
+
+_By: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)_
+
 
 ### [dChat](https://github.com/estebanrfp/dChat)
 Distributed Chat Application with GraphDB and Vanilla Javascript.
