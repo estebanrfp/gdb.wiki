@@ -10,3 +10,6 @@ Click the button below to deploy this project instantly to your own DigitalOcean
 You can deploy it to **Heroku** in one click.
 
 [![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy?template=https://github.com/estebanrfp/gdb)
+
+[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy?template=https://github.com/estebanrfp/gdb-server)
+
