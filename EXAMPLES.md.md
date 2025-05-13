@@ -1,3 +1,4 @@
+[![image](https://i.imgur.com/orglGSe.png)](https://i.imgur.com/orglGSe.png)
 # GraphDB Examples and Community Projects
 
 This page showcases various examples demonstrating GraphDB's capabilities. It's divided into:
