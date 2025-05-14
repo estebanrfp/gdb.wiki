@@ -14,6 +14,9 @@ These are simple, typically single-file demonstrations designed to illustrate co
 ### [To-Do List](https://estebanrfp.github.io/gdb/examples/todolist.html)
 A simple app to manage pending tasks in realtime.
 
+### [Status List](https://estebanrfp.github.io/gdb/examples/status-lists.html)
+This example demonstrates running Multiple, query-filtered db.map() listeners in real-time.
+
 ### [Infinite Scroll](https://estebanrfp.github.io/gdb/examples/infinite-scroll.html)
 Example of dynamic content loading while scrolling.
 
