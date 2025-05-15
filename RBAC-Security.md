@@ -1,4 +1,4 @@
-[![image](https://i.imgur.com/eevUCT1.jpg)](https://i.imgur.com/eevUCT1.jpg)
+[![image](https://i.imgur.com/QPxGQEF.png)](https://i.imgur.com/QPxGQEF.png)
 
 # Security Implementation Proposal for GraphDB with RBAC
 
