@@ -1,5 +1,7 @@
 # Security Implementation Proposal for GraphDB with RBAC
 
+[![image](https://i.imgur.com/eevUCT1.jpg)](https://i.imgur.com/eevUCT1.jpg)
+
 This document outlines the proposed security model for `GraphDB` when used in conjunction with the defined Role-Based Access Control (RBAC) system. The goal is to ensure the authenticity and integrity of operations within a P2P environment, preventing unauthorized modifications.
 
 ## Fundamental Principles
