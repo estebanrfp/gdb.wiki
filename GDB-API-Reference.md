@@ -78,7 +78,8 @@ Retrieves a node by its ID.
 
 - **Parameters**:
   - `id` `{string}`
-- **Returns**: `{Promise<{ result: { id, value, timestamp } } | null>}`
+- **Returns**: `{Promise<{ result: { id: string, value: Object, timestamp: Object } } | null>}`
+  - `result.timestamp`: The node's Hybrid Logical Clock (HLC) timestamp object (e.g., `{ physical: number, logical: number }`).
 
 ```js
 const { result } = await db.get(id)
@@ -145,7 +146,8 @@ The order of these arguments does not matter.
       - `id` `{string}` – The ID of the node.
       - `value` `{Object}` – The content of the node. For the `'removed'` action, `value` will be `null`.
       - `edges` `{Array}` – An array of edges connected to the node. The developer can choose to use this data based on application needs.
-      - `timestamp` `{number}` – The timestamp of the node's last update. The developer can choose to use this data based on application needs.
+      - `timestamp` `{Object}` – The node's Hybrid Logical Clock (HLC) timestamp (e.g., `{ physical: number, logical: number }`). For the 'removed' action, this is the HLC of the removal event.
+
       - `action` `{string}` – Indicates the type of event:
         - `'initial'`: For existing nodes matching the query when `map` is first subscribed. This provides the initial dataset directly to the callback, often making separate handling of the `results` array (returned by `map`) unnecessary for real-time UI updates.
         - `'added'`: When a new node matching the query is inserted.
