@@ -20,7 +20,7 @@ The `get` method retrieves a specific node using its `id`.
 // Get a node by ID
 const { result: node } = await db.get(nodeId);
 
-console.log(node); // { id: "hash-id", value: { name: "Alice", age: 31 }, timestamp: 123456789 }
+console.log(node); // { id: "hash-id", value: { name: "Alice", age: 31 }, timestamp: { physical: 123456789, logical: 1 }}
 ```
 
 ---
