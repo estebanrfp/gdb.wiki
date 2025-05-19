@@ -9,7 +9,5 @@
 | `map({}, ({ ...fields }) => {})` | Iterates over all nodes in the database. Executes callback for each node with destructured fields (e.g., id, value, edges, timestamp, action). If realtime is true, listens for future updates. If iterable is false, passes all nodes as an array to the callback. |
 | `remove(id)`               | Deletes a node by its ID. Also removes references to this node in other nodes' edges and updates the inverted index. Triggers real-time synchronization. |
 | `clear()`                  | Deletes all nodes, relationships, and indexes from the database. Removes associated files from OPFS.         |
-| `on(callback)`             | Registers a listener to be called when the database emits events (e.g., after changes).                      |
-| `off(callback)`            | Unregisters a listener. If no callback is provided, removes all listeners.                                   |
 
 ---
