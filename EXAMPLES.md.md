@@ -50,8 +50,8 @@ A tool to verify and validate the functionality of hyperlinks within the applica
 ### [Real-Time Paste](https://estebanrfp.github.io/gdb/examples/paste.html)
 A textarea that syncs content in real-time with GraphDB.
 
-### [GraphDB - Database Role System](https://estebanrfp.github.io/gdb/examples/rbac.html)
-Experimental Role-Based Access Control (RBAC) API.
+### [RBAC + Security (WebAuthn Example)](https://estebanrfp.github.io/gdb/examples/rbac.html)
+Experimental Role-Based Access Control (RBAC) API + WebAuthn Security.
 
 ### [Tic Tac Toe Game](https://estebanrfp.github.io/gdb/examples/tictactoc.html)
 A Tic Tac Toe game using GraphDB for real-time player synchronization.
