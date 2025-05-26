@@ -50,7 +50,7 @@ Initializes the RBAC security layer for a given GDB instance. This is the **prim
 
 ```javascript
 import { GraphDB } from "gdb-p2p" // Assuming GDB is a named export
-import * as rbac from "gdb-p2p/dist/rbac.min.js"
+import * as rbac from "gdb-p2p/dist/rbac.min.js" // Adjust path
 
 const db = new GraphDB("myAppDB")
 const SUPERADMIN_ADDRESSES = ["0xYourSuperAdminEthAddress1"]
@@ -256,7 +256,7 @@ _Note: `customRoles` expects an object structured like `{ roleName: { can: ['per
 #### Custom Roles Configuration Example
 
 ```javascript
-// import { setCustomRoles } from "gdb-p2p/rbac"; // Example import path
+// import { setCustomRoles } from "gdb-p2p/dist/rbac.min.js"; // Example import path
 
 const myAppRoles = {
   superadmin: { can: ["assignRole", "deleteAny"], inherits: ["admin"] },
