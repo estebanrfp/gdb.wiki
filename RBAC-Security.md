@@ -49,3 +49,9 @@ To mitigate the risk of invalid state propagation during full graph synchronizat
 **Conclusion:**
 
 Security in GDB is multi-layered, combining the robustness of public-key cryptography and WebAuthn for user authentication with a flexible RBAC system for action authorization. Digital signatures ensure the authenticity and integrity of operations on the P2P network. Permission validations are applied to individual operations and, 최대한 (as much as possible/to the extent possible), to full state synchronization, aiming for a balance between security, performance, and the characteristics of a distributed, eventually consistent system.
+
+**Live Demo / Testbed:**
+
+You can see GDB with its security features in action at our live testbed environment:
+[GDB Security Testbed](https://estebanrfp.github.io/gdb/examples/rbac.html)
+*(Please note: WebAuthn features require HTTPS or localhost/127.0.0.1 for testing).*
