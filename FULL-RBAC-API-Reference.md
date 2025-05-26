@@ -9,40 +9,9 @@
 import * as rbac from "gdb-p2p/dist/rbac.min.js" // Adjust path as needed
 // Or, if you export individual functions you might use:
 // import { createSecurityContext, assignRole, ... } from 'gdb-p2p/dist/rbac.min.js';
-// from CDN
+// from CDN 
 // import * as rbac from 'https://cdn.jsdelivr.net/npm/gdb-p2p/dist/rbac.min.js/+esm';
 ```
-
----
-
-## Methods
-
-| Method                                             | Signature                                                                                                                   | Description                                                                                                                      |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| **Core Setup & Lifecycle**                         |                                                                                                                             |                                                                                                                                  |
-| `createSecurityContext`                            | `(db: GraphDB, superAdminsArray?: string[]): Promise<void>`                                                                 | Initializes the RBAC security layer for a GDB instance. Primary entry point.                                                     |
-| `clearSecurity`                                    | `(): Promise<void>`                                                                                                         | Logs out user, deactivates local signing, clears volatile identity. SM reverts to verifier-only.                                 |
-| `setSecurityStateChangeCallback`                   | `(callback: (securityState: object) => void \| null): void`                                                                 | Sets a callback for RBAC security state changes (login, logout, etc.).                                                           |
-| **Identity Management**                            |                                                                                                                             |                                                                                                                                  |
-| `startNewUserRegistration`                         | `(): Promise<{address: string, mnemonic: string, privateKey: string} \| null>`                                              | Generates a new, volatile Ethereum identity (mnemonic, private key, address).                                                    |
-| `protectCurrentIdentityWithWebAuthn`               | `(ethPrivateKeyForProtection?: string): Promise<string \| null>`                                                            | Secures an ETH private key with WebAuthn, encrypts it, and starts a session.                                                     |
-| `loginCurrentUserWithWebAuthn`                     | `(): Promise<string \| null>`                                                                                               | Authenticates a previously WebAuthn-registered user and starts a session.                                                        |
-| `loginOrRecoverUserWithMnemonic`                   | `(mnemonic: string): Promise<{address: string, mnemonic: string, privateKey: string} \| null>`                              | Loads/recovers an ETH identity from a mnemonic phrase and starts a session.                                                      |
-| **Role Management & Permissions**                  |                                                                                                                             |                                                                                                                                  |
-| `setCustomRoles`                                   | `(customRoles: CustomRolesObject): void`                                                                                    | Defines or overrides the default role hierarchy and permissions.                                                                 |
-| `assignRole`                                       | `(db: GraphDB, targetUserEthAddress: string, role: string, expiresAt?: string\|Date\|number): Promise<void>`                | Assigns a role to a user (subject to caller's permissions).                                                                      |
-| `executeWithPermission`                            | `(db: GraphDB, operationName: string, actionCallback: (activeUserEthAddress: string) => Promise<any> \| any): Promise<any>` | Executes `actionCallback` only if current user has `operationName` permission. Verifies via current session (WebAuthn/Mnemonic). |
-| **Data Encryption (Current User)**                 |                                                                                                                             |                                                                                                                                  |
-| `encryptDataForCurrentUser`                        | `(data: any): Promise<string>`                                                                                              | Encrypts JSON-serializable data using the current active user's identity.                                                        |
-| `decryptDataForCurrentUser`                        | `(encryptedString: string): Promise<any>`                                                                                   | Decrypts data previously encrypted by `encryptDataForCurrentUser` for the active user.                                           |
-| **UI State & Helper Functions**                    |                                                                                                                             |                                                                                                                                  |
-| `getActiveEthAddress`                              | `(): string \| null`                                                                                                        | Gets the ETH address of the currently logged-in user with signing capability.                                                    |
-| `isSecurityActive`                                 | `(): boolean`                                                                                                               | Checks if a local user session is active with signing capabilities.                                                              |
-| `isCurrentSessionProtectedByWebAuthn`              | `(): boolean`                                                                                                               | Checks if the current active session was established/protected via WebAuthn.                                                     |
-| `hasExistingWebAuthnRegistration`                  | `(): boolean`                                                                                                               | Checks if WebAuthn registration details exist in localStorage for this site.                                                     |
-| `getMnemonicForDisplayAfterRegistrationOrRecovery` | `(): string \| null`                                                                                                        | Retrieves a "fresh" mnemonic if available from recent generation/recovery (use with caution).                                    |
-
-_Note: `CustomRolesObject` refers to an object structured like `{ roleName: { can: ['permission1'], inherits: ['otherRole'] } }`._
 
 ---
 
@@ -279,10 +248,9 @@ try {
 ### `setCustomRoles(customRoles)`
 
 Defines or overrides the default role hierarchy and associated permissions. This allows for fine-grained, application-specific access control configurations.
+_Note: `customRoles` expects an object structured like `{ roleName: { can: ['permission1'], inherits: ['otherRole'] } }`._
 
 - **Signature**: `(customRoles: CustomRolesObject): void`
-- **Parameters**:
-  - `customRoles` `{Object}` – An object defining the custom roles. The structure should be `{ roleName: { can: ['permission1', 'permission2'], inherits: ['anotherRoleName'] } }`.
 - **Returns**: `{void}`
 
 #### Custom Roles Configuration Example
@@ -301,7 +269,6 @@ const myAppRoles = {
 rbac.setCustomRoles(myAppRoles) // Use the imported rbac object
 console.log("Custom roles have been set.")
 ```
-
 This allows for granular control over permissions and role inheritance, tailored to the application's needs.
 
 ---
@@ -340,7 +307,7 @@ try {
 
 ### `executeWithPermission(db, operationName, actionCallback)`
 
-A utility function that first verifies if the currently authenticated user has the specified `operationName` permission (based on their role stored in GDB and current authentication method like WebAuthn or a mnemonic-based session via Metamask/ethers.js Wallet). If permission is granted, it then executes the provided `actionCallback` function. This is a recommended way to perform permission checks _before_ attempting a potentially restricted GDB operation or other sensitive actions.
+A utility function that first verifies if the currently authenticated user has the specified `operationName` permission (based on their role stored in GDB and current authentication method like WebAuthn or a mnemonic-based session via ethers.js Wallet). If permission is granted, it then executes the provided `actionCallback` function. This is a recommended way to perform permission checks _before_ attempting a potentially restricted GDB operation or other sensitive actions.
 
 - **Signature**: `(db: GraphDB, operationName: string, actionCallback: (activeUserEthAddress: string) => Promise<any> | any): Promise<any>`
 - **Parameters**:
@@ -355,7 +322,7 @@ A utility function that first verifies if the currently authenticated user has t
 // Attempt to delete a GDB node, but only if the current user has 'delete' permission.
 const nodeIdToDelete = "some_node_id"
 try {
-  // Connects with current session (WebAuthn/Mnemonic) to sign and verify permissions before executing the function
+  // Connects with current session (WebAuthn/Mnemonic) to verify permissions before executing the function
   const deleteResult = await rbac.executeWithPermission(
     db,
     "delete",
@@ -363,7 +330,7 @@ try {
       console.log(
         `User ${currentUserAddress} has 'delete' permission. Proceeding to delete node ${nodeIdToDelete}.`
       )
-      await db.remove(nodeIdToDelete) // The actual GDB operation, will be signed.
+      await db.remove(nodeIdToDelete) // The actual GDB operation, will be signed if security is active.
       return `Node ${nodeIdToDelete} delete operation sent.`
     }
   )
