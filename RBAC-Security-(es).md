@@ -1,4 +1,6 @@
-**Resumen de la Seguridad Implementada en GDB (Graph Database Distribuida)**
+[![image](https://i.imgur.com/QPxGQEF.png)](https://i.imgur.com/QPxGQEF.png)
+
+**Seguridad Implementada en GDB (GraphDB)**
 
 La arquitectura de seguridad de GDB está diseñada para proporcionar autenticación, integridad y control de acceso en un entorno de base de datos gráfica distribuida y peer-to-peer (P2P). Se basa en una combinación de identidades criptográficas basadas en Ethereum, el estándar WebAuthn para una autenticación robusta del usuario, y un sistema de Control de Acceso Basado en Roles (RBAC) para la autorización granular de operaciones.
 
