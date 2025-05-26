@@ -1,80 +1,51 @@
 [![image](https://i.imgur.com/QPxGQEF.png)](https://i.imgur.com/QPxGQEF.png)
 
-# Security Implementation Proposal for GraphDB with RBAC
+**Overview of Implemented Security in GDB (Distributed Graph Database)**
 
-This document outlines the proposed security model for `GraphDB` when used in conjunction with the defined Role-Based Access Control (RBAC) system. The goal is to ensure the authenticity and integrity of operations within a P2P environment, preventing unauthorized modifications.
+The security architecture of GDB is designed to provide authentication, integrity, and access control within a distributed, peer-to-peer (P2P) graph database environment. It relies on a combination of Ethereum-based cryptographic identities, the WebAuthn standard for robust user authentication, and a Role-Based Access Control (RBAC) system for granular authorization of operations.
 
-## Fundamental Principles
+**Key Security Components:**
 
-1.  **Zero Trust for Emitters:** The emitter client's code is not trusted to correctly execute local validations. Security is enforced by the receiver.
-2.  **Cryptographic Authentication:** Every operation that modifies the graph's state must be cryptographically signed by the originating user.
-3.  **Local Authorization by Receiver:** Each receiving node verifies the signature and then applies local RBAC rules (based on its copy of the graph) to authorize or reject the operation.
-4.  **Role Integrity:** Role assignments are, themselves, operations protected by the same signature and RBAC mechanism.
+1.  **User Identity Management (`SoftwareWalletManager`):**
+    *   **Ethereum Identities:** Each user operates with a cryptographic identity derived from an Ethereum key pair (public and private).
+    *   **WebAuthn Protection:** Instead of traditional passwords, users' private keys are encrypted using secrets derived from WebAuthn interactions (e.g., biometric data, FIDO2 security keys). This eliminates the need for users to remember complex passwords and protects against phishing attacks.
+    *   **Session Management:** The `SoftwareWalletManager` handles the creation of new identities, loading of existing identities (via WebAuthn or mnemonic recovery phrases), and session logout, ensuring sensitive cryptographic material (the private key) is only available in memory when the user is authenticated.
 
-## Key Components
+2.  **Software Security Manager (SSM):**
+    *   **Outgoing Operation Signing:** When an authenticated user performs an operation that modifies the database (e.g., `put`, `remove`, `link`), the SSM uses the user's active private key to cryptographically sign the operation before it is sent to other peers on the P2P network. This signature ensures **authenticity** (proof of who originated the operation) and **integrity** (proof that the operation was not altered in transit).
+    *   **Incoming Operation Verification:** When a peer receives an operation from another:
+        *   The SSM verifies the attached cryptographic signature. If the signature is invalid or does not match the declared sender, the operation is rejected or marked as unverified.
+        *   If the signature is valid, the SSM consults the RBAC system (using the current state of the GDB database) to determine if the sending user (authenticated by the signature) has the necessary permissions to perform the specific action on the affected data. If permission is denied, the operation is rejected.
+    *   **"Anonymous Verifier" Mode:** Even if a peer does not have an active local user session (e.g., a browser instance that is only observing), its SSM is capable of verifying signed and permitted operations sent by other authenticated peers, thus consistently applying security rules across the network.
+    *   **Local Encryption (Optional):** The SSM can provide functionalities for the authenticated user to encrypt sensitive data for their own use, employing a key derived from their Ethereum identity.
 
-1.  **User Identity and Public Keys:**
-    *   Each `userHandle` must be associated with a cryptographic key pair (public/private), managed via WebAuthn or a Metamask-like wallet.
-    *   The **public key** for each `userHandle` is stored in the graph as public data (e.g., in the `user:<userHandle>` node or an associated node). This key-to-userHandle association itself must be a protected operation.
+3.  **Role-Based Access Control (`rbac.js`):**
+    *   **Role and Permission Definition:** A hierarchy of roles (e.g., `guest`, `user`, `manager`, `admin`, `superadmin`) is established, with specific permissions assigned to each (e.g., `read`, `write`, `delete`, `assignRole`).
+    *   **Role Assignment:** Users (identified by their Ethereum address) are assigned roles, which are stored as data within GDB itself.
+    *   **Authorization:** The `SoftwareSecurityManager` utilizes RBAC functions to query the role of the user who originated an operation and verify if that role grants the necessary permission for the requested action.
+    *   **Security Lifecycle Management:** `rbac.js` orchestrates the initialization of the security context, user login (activating the `signer` in the SSM), logout (deactivating the `signer`), and provides the interface for administrative operations like role assignment.
 
-2.  **RBAC Module:**
-    *   **Role Definitions (`defaultRoles`):** Defines the hierarchy and base permissions (e.g., `admin`, `user`, `guest` and their capabilities like `write`, `delete`, `assignRole`). This logic resides in the application code, ideally consistent across honest nodes.
-    *   **Permission Check (`can(role, operation)`):** A local function that determines if a role has a specific permission.
-    *   **Role Assignment (`assignRole`):** This function becomes an operation type (`assignRole`) propagated across the network, signed by a user удовольствиеith the corresponding RBAC permission (e.g., `superadmin`).
+**P2P Security Flow:**
 
-3.  **Signed Operations:**
-    *   All state-modifying operations (`put`, `remove`, `link`, and `assignRole` itself) must be packaged as follows before being sent (`db.sendData`):
-        ```json
-        {
-          "userHandle": "identifier_of_the_emitting_user",
-          "operation": {
-            "type": "put", // or 'remove', 'link', 'assignRole', etc.
-            "id": "id_of_the_affected_node", // if applicable
-            // ...other fields specific to the operation (value, targetId, newRole, etc.)
-            "timestamp": "hybrid_timestamp_of_the_operation"
-          },
-          "signature": "digital_signature_of_the_operation_by_userHandle"
-        }
-        ```
-    *   The `signature` is generated using the `userHandle`'s private key over a canonical serialization of the `operation`.
+1.  A user on **Peer A** (sender) logs in, activating their `signer` in its SSM.
+2.  Peer A performs a write operation.
+3.  Peer A's SSM signs the operation and sends it to the network.
+4.  **Peer B** (receiver), regardless of whether it has an active local session, receives the operation.
+5.  Peer B's SSM:
+    a.  Verifies Peer A's signature.
+    b.  If the signature is valid, queries GDB for Peer A's role.
+    c.  Uses RBAC to determine if Peer A's role permits the operation.
+    d.  If both checks pass, the operation is considered validated and applied to Peer B's local graph. Otherwise, it is rejected.
+6.  Operations that cannot be verified (e.g., unsigned or with an invalid signature) are discarded to maintain system integrity.
 
-## Verification Flow at the Receiver (`db.receiveChanges`)
+**Security in Full State Synchronization (`syncReceive`):**
 
-When a `GraphDB` node receives a bundle of signed operations:
+To mitigate the risk of invalid state propagation during full graph synchronization between peers, additional strategies are implemented:
 
-1.  **For each signed operation in the bundle:**
-    a.  **Extract:** Emitter's `userHandle`, the `operation`, and the `signature`.
-    b.  **Verify Authenticity (Signature):**
-        i.  Retrieve the public key of the emitter `userHandle` from the receiver's local copy of the graph.
-        ii. If the public key or `userHandle` is not found, reject.
-        iii. Serialize the received `operation` canonically (identical to how the emitter did).
-        iv. Verify the `signature` against the serialized `operation` and the retrieved public key.
-        v.  If the signature is invalid, **reject the operation** and proceed to the next in the bundle.
-    c.  **Verify Authorization (RBAC):**
-        i.  With the `userHandle` (now authenticated by the signature), retrieve its `role` from the receiver's local copy of the graph.
-        ii. If the role is not found, reject.
-        iii. Map the `operation.type` to the corresponding RBAC action (e.g., 'put' -> 'write').
-        iv. Use the local `can(emitter_role, rbac_action)` function to determine permission.
-        v.  If `can()` returns `false`, **reject the operation** and proceed to the next.
-    d.  **Apply Operation:**
-        i.  If the signature is valid AND the emitter has permission according to RBAC, apply the `operation` to the receiver's local graph.
-        ii. Utilize existing conflict resolution logic (LWW with `HybridClock`, `resolveConflict`) to integrate the change.
+*   **Origin Pre-validation:** Local permission checks are performed before a `put` operation modifies the sender node's OPFS, reducing the likelihood of invalid data being persisted and subsequently synchronized.
+*   **Node Verification in `applyFullGraph`:** When a full graph is received, an attempt is made to verify the permissions of the `lastModifiedBy` (if this metadata is available in the graph's nodes) for nodes that are newer than the local version. Nodes failing this permission check may be skipped.
+*   **(Optional) Trust in Sync Sender:** Acceptance of full graphs can be restricted to only sending peers that hold high-trust roles (e.g., `admin`).
 
-2.  **Persistence and Emission:**
-    *   If valid changes were applied, save the graph to OPFS (`db.saveGraphToOPFS()`) and emit local events (`db.emit()`).
+**Conclusion:**
 
-## Implementation Considerations
-
-*   **Canonical Serialization:** It is crucial that the `operation` is serialized in the exact same way by the emitter (before signing) and the receiver (before verification). Consider JSON Canonicalization Scheme (JCS) or IPLD-based formats.
-*   **Signature Verification Function:** Implement a robust function for verifying WebAuthn or Metamask signatures. Do not use placeholders.
-*   **Public Key Propagation:** Define a secure mechanism (likely an `setPublicKey` operation signed by an administrator or the user themselves during a registration process) for public keys to be associated with `userHandle`s and propagated through the graph.
-*   **Full Synchronization Operations (`sync`, `syncReceive`):** These require special consideration. A `syncReceive` that replaces the entire graph could bypass granular checks. Evaluate if these operations need higher-level signatures or if trust relies on P2P layer mechanisms (e.g., Trystero room password).
-*   **Key/Permission Revocation:** Revocation is a challenge in decentralized systems and needs careful design (e.g., signed revocation lists, or permissions/roles having expiration times).
-
-## Benefits
-
-*   **Resilience to Client-Side Tampering:** An emitter cannot force unauthorized operations even if they modify their local code.
-*   **Distributed Authority:** Each node enforces the rules; there is no central server.
-*   **Integration with Existing RBAC:** Leverages the already designed RBAC logic, adding the necessary cryptographic verification layer.
-
-This model transforms RBAC from a locally executed policy (and thus vulnerable at the emitter) to a policy enforced by each receiver on operations whose authenticity has been cryptographically verified.
+Security in GDB is multi-layered, combining the robustness of public-key cryptography and WebAuthn for user authentication with a flexible RBAC system for action authorization. Digital signatures ensure the authenticity and integrity of operations on the P2P network. Permission validations are applied to individual operations and, 최대한 (as much as possible/to the extent possible), to full state synchronization, aiming for a balance between security, performance, and the characteristics of a distributed, eventually consistent system.
