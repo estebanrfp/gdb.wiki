@@ -50,7 +50,7 @@ Initializes the RBAC security layer for a given GDB instance. This is the **prim
 
 ```javascript
 import { GraphDB } from "gdb-p2p" // Assuming GDB is a named export
-import * as rbac from "./rbac.min.js" // Adjust path
+import * as rbac from "gdb-p2p/dist/rbac.min.js"
 
 const db = new GraphDB("myAppDB")
 const SUPERADMIN_ADDRESSES = ["0xYourSuperAdminEthAddress1"]
