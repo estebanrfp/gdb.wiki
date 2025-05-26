@@ -6,9 +6,11 @@
 
 ```javascript
 // Assuming rbac.js is built into a file like rbac.min.js or similar
-import * as rbac from './path/to/your/rbac.min.js'; // Adjust path as needed
+import * as rbac from 'gdb-p2p/dist/rbac.min.js'; // Adjust path as needed
 // Or, if you export individual functions you might use:
-// import { createSecurityContext, assignRole, ... } from './path/to/your/rbac.js';
+// import { createSecurityContext, assignRole, ... } from 'gdb-p2p/dist/rbac.min.js';
+// from CDN 
+// import * as rbac from 'https://cdn.jsdelivr.net/npm/gdb-p2p/dist/rbac.min.js/+esm'; 
 ```
 
 ---
