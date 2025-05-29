@@ -63,6 +63,7 @@ Experimental Role-Based Access Control (RBAC) API + WebAuthn Security.
 ### [RBAC Chat (WebAuthn Example)](https://estebanrfp.github.io/gdb/examples/chatrbac.html)
 Experimental RBAC Chat with WebAuthn Security.
 
+---
 
 ## Awesome Projects & Showcases
 
@@ -71,6 +72,7 @@ A curated list of more complex or notable projects, applications, or tools built
 *(Please replace the placeholder examples below with your actual projects and projects from third parties. Ensure you have permission or it's an open-source project if listing third-party work prominently.)*
 
 ---
+
 ### [To-Do-List](https://github.com/estebanrfp/To-Do-List)
 Distributed To-Do List Application with GraphDB and Vanilla Javascript
 
