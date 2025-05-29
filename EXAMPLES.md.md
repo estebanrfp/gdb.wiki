@@ -7,7 +7,7 @@ This page showcases various examples demonstrating GraphDB's capabilities. It's 
 
 ---
 
-## Basic Examples
+## GDB Basic Examples
 
 These are simple, typically single-file demonstrations designed to illustrate core GraphDB functionalities. They are usually hosted directly from this repository's [examples](https://github.com/estebanrfp/gdb/tree/main/examples) directory.
 
@@ -50,13 +50,19 @@ A tool to verify and validate the functionality of hyperlinks within the applica
 ### [Real-Time Paste](https://estebanrfp.github.io/gdb/examples/paste.html)
 A textarea that syncs content in real-time with GraphDB.
 
-### [RBAC + Security (WebAuthn Example)](https://estebanrfp.github.io/gdb/examples/rbac.html)
-Experimental Role-Based Access Control (RBAC) API + WebAuthn Security.
-
 ### [Tic Tac Toe Game](https://estebanrfp.github.io/gdb/examples/tictactoc.html)
 A Tic Tac Toe game using GraphDB for real-time player synchronization.
 
 ---
+
+## RBAC Security Examples
+
+### [RBAC + Security (WebAuthn Example)](https://estebanrfp.github.io/gdb/examples/rbac.html)
+Experimental Role-Based Access Control (RBAC) API + WebAuthn Security.
+
+### [RBAC Chat (WebAuthn Example)](https://estebanrfp.github.io/gdb/examples/chatrbac.html)
+Experimental RBAC Chat with WebAuthn Security.
+
 
 ## Awesome Projects & Showcases
 
