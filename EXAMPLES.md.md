@@ -20,6 +20,9 @@ This example demonstrates running Multiple, query-filtered db.map() listeners in
 ### [Infinite Scroll](https://estebanrfp.github.io/gdb/examples/infinite-scroll.html)
 Example of dynamic content loading while scrolling.
 
+### [Pagination](https://estebanrfp.github.io/gdb/examples/pagination.html)
+Blog Grid with Mixed Pagination and Persistence.
+
 ### [Real-Time Chat](https://estebanrfp.github.io/gdb/examples/chat.html)
 A basic chat with real-time updates.
 
