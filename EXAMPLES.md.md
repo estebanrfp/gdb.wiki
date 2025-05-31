@@ -69,6 +69,11 @@ Experimental RBAC Chat with WebAuthn Security.
 ### [RBAC WebAuthn Example](https://estebanrfp.github.io/gdb/examples/WebAuthn.html)
 Experimental RBAC Simple WebAuthn Security.
 
+### [RBAC Encryption Example](https://estebanrfp.github.io/gdb/examples/Encryption.html)
+Experimental RBAC Encryption & Decryption Demo
+
+Encryption
+
 ---
 
 ## Awesome Projects & Showcases
