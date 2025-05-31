@@ -66,6 +66,9 @@ Experimental Role-Based Access Control (RBAC) API + WebAuthn Security.
 ### [RBAC Chat (WebAuthn Example)](https://estebanrfp.github.io/gdb/examples/chatrbac.html)
 Experimental RBAC Chat with WebAuthn Security.
 
+### [RBAC WebAuthn Example](https://estebanrfp.github.io/gdb/examples/WebAuthn.html)
+Experimental RBAC Simple WebAuthn Security.
+
 ---
 
 ## Awesome Projects & Showcases
