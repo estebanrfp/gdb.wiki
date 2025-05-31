@@ -110,6 +110,10 @@ Distributed Pixel Painting Application with GraphDB and Vanilla Javascript
 
 _By: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)_
 
+### [OVGrid - Open Virtual Grid](https://ovgrid.com/)
+WebXR Educational Virtual World - Real-time shared experiences. ~ By [estebanrfp](https://github.com/estebanrfp)
+Project progress videos - [@ovgrid](https://odysee.com/@ovgrid:d)
+
 ---
 **Contributing to Awesome Projects:**
 If you have a project using GraphDB that you'd like to showcase, please [open an issue](https://github.com/estebanrfp/gdb/issues) with the details, or submit a pull request to this page!
