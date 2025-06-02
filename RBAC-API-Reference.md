@@ -61,7 +61,6 @@ const db = new GraphDB("myAppDB")
 const SUPERADMIN_ADDRESSES = ["0xYourSuperAdminEthAddress1"]
 
 async function initializeApp() {
-  await db.ready // Ensure GDB is ready before setting up RBAC
   await rbac.createSecurityContext(db, SUPERADMIN_ADDRESSES)
   console.log("RBAC Security Context Initialized for GDB.")
   // UI can now be updated based on rbac.isSecurityActive(), rbac.getActiveEthAddress(), etc.
