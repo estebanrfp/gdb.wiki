@@ -54,10 +54,11 @@ Initializes the RBAC security layer for a given GDB instance. This is the **prim
 #### Example
 
 ```javascript
-import { GraphDB } from "gdb-p2p" // Assuming GDB is a named export
-import * as rbac from "gdb-p2p/dist/rbac.min.js" // Adjust path
+import { GraphDB } from "gdb-p2p"
+import * as rbac from "gdb-p2p/dist/rbac.min.js"
 
 const db = new GraphDB("myAppDB")
+
 const SUPERADMIN_ADDRESSES = ["0xYourSuperAdminEthAddress1"]
 
 async function initializeApp() {
@@ -111,9 +112,7 @@ rbac.setSecurityStateChangeCallback((securityState) => {
   if (securityState.isActive) {
     statusDisplay.textContent = `Logged in as: ${securityState.activeAddress}`
   } else {
-    statusDisplay.textContent =
-      "Logged out. WebAuthn available: " +
-      securityState.hasWebAuthnHardwareRegistration
+    statusDisplay.textContent = "Logged out. WebAuthn available: " + securityState.hasWebAuthnHardwareRegistration
   }
 })
 ```
@@ -146,76 +145,7 @@ try {
   console.error("Failed to generate new identity:", error)
 }
 ```
-
-¡Excelente! Ahora que hemos llegado a una implementación sólida para `rbac.put` y `rbac.get` que utiliza un prefijo de ID para el aislamiento y maneja la encriptación/desencriptación implícita, podemos actualizar tu documentación para reflejar esto.
-
-**Cambios Clave en la Documentación:**
-
-1.  **Actualizar la Sección "Overview & Core Concepts":**
-    *   En el punto 4, "Local Data Encryption", cambiarlo a "Secure Data Storage (Implicit Encryption)" o similar.
-    *   Añadir una breve mención de que `rbac.put` y `rbac.get` manejan esto automáticamente para los datos gestionados por RBAC.
-
-2.  **Eliminar la Sección "Data Encryption (for Current User)":**
-    *   Las funciones `encryptDataForCurrentUser` y `decryptDataForCurrentUser` ya no son parte de la API pública de RBAC si toda la encriptación es implícita a través de `rbac.put`/`get`. (Si las mantienes como utilidades internas o exportadas por alguna otra razón, entonces esta sección podría permanecer, pero debería aclararse su propósito). Por ahora, asumiré que la encriptación es completamente implícita.
-
-3.  **Añadir Nueva Sección para `rbac.put` y `rbac.get`:**
-    *   Esta será la sección principal para la manipulación de datos seguros.
-    *   Debe explicar que estas funciones son análogas a `db.put` y `db.get` pero con seguridad (encriptación y protección de propiedad) incorporada.
-    *   Mencionar el uso del prefijo de ID internamente para aislar los datos RBAC.
-    *   Explicar la estructura del objeto devuelto por `rbac.get` (incluyendo la propiedad `decrypted`).
-
-4.  **Ajustar Ejemplos:**
-    *   Los ejemplos de `assignRole` y `executeWithPermission` necesitan cambiar el parámetro `db` a `userEthAddress` (para `verifyUserPermissionLocal` y `isActiveUserSuperAdminByConfig`) y `operationName` si esas funciones internas ahora usan `gdbInstance` del módulo.
-        *   **Importante:** Las funciones `assignRole` y `executeWithPermission` en tu código de `rbac.js` aún toman `db` como parámetro. Si quieres que usen el `gdbInstance` interno del módulo RBAC (como `rbac.put` y `rbac.get` ahora lo hacen), necesitarás refactorizarlas en `rbac.js` para eliminar el parámetro `db`. Por ahora, mantendré la firma con `db` en la documentación para que coincida con el código que me pasaste más recientemente para esas funciones. *Si las refactorizas, la documentación también debe cambiar.*
-
-5.  **Notas Adicionales:** Aclarar que los nodos de usuario/rol (creados por `assignRole` o `_initializeAndActivateSecurity`) usan `gdbInstance.put` directamente y no se encriptan por `rbac.put` para que el SSM pueda leerlos.
-
 ---
-
-**DOCUMENTACIÓN ACTUALIZADA PROPUESTA:**
-
----
-
-# 🔐 RBAC API Reference (for GDB)
-
-> Provides Role-Based Access Control (RBAC), identity management (WebAuthn, Mnemonic), and secure data storage features for GDB instances. This system enables fine-grained permission control and automatic data encryption in a distributed P2P environment.
-
-## 📥 Import
-
-```javascript
-// Assuming rbac.js is built into a file like rbac.min.js or similar
-import * as rbac from "gdb-p2p/dist/rbac.min.js" // Adjust path as needed
-// Or, if you export individual functions you might use:
-// import { createSecurityContext, put, get, assignRole, ... } from 'gdb-p2p/dist/rbac.min.js';
-// from CDN 
-// import * as rbac from 'https://cdn.jsdelivr.net/npm/gdb-p2p/dist/rbac.min.js/+esm';
-```
-
----
-
-## 📖 Overview & Core Concepts
-
-The RBAC module for GDB integrates several key security aspects:
-
-1.  **Identity Management**: Users are identified by Ethereum addresses. The system supports:
-    *   **WebAuthn**: Secure, passwordless authentication using biometrics or hardware keys to protect/unseal a user's Ethereum private key.
-    *   **Mnemonic Phrases**: Traditional BIP39 phrases for account creation and recovery.
-2.  **Role-Based Access Control (RBAC)**:
-    *   A configurable hierarchy of roles (e.g., `guest`, `user`, `admin`) defines what actions users can perform.
-    *   Permissions are granular (e.g., `read`, `write`, `assignRole`).
-    *   Role assignments are stored as standard, unencrypted nodes within GDB itself (using direct `gdb.put`), making them part of the synchronized state and readable by the security system.
-3.  **P2P Operation Security**:
-    *   Outgoing database operations (from GDB core, after RBAC processing) are cryptographically signed by the active user.
-    *   Incoming operations from peers are verified by GDB's `SoftwareSecurityManager` for signature validity and sender permissions before being applied.
-4.  **Secure Data Storage (Implicit Encryption)**:
-    *   When using `rbac.put()`, data is automatically compressed and then encrypted using a key derived from the active user's Ethereum identity. Only this user can decrypt the data.
-    *   `rbac.get()` automatically attempts to decrypt data previously stored with `rbac.put()` by the current user.
-    *   This system uses an internal ID prefixing mechanism (e.g., `rbacSecure$...`) to ensure that data managed by `rbac.put`/`get` is stored separately from data managed by direct `gdb.put`/`get` calls, preventing accidental overwrites and clearly delineating secure data.
-
-The **`SoftwareWalletManager`** handles identity material (private keys, mnemonics) and WebAuthn interactions. The **`SoftwareSecurityManager`** (configured on the GDB instance by this RBAC module) enforces P2P security (signing/verifying GDB operations) and provides the cryptographic functions for data encryption/decryption used by `rbac.put`/`get`.
-
----
-
 ## 🚀 Core Setup & Lifecycle
 
 ### `createSecurityContext(db, superAdminsArray?)`
