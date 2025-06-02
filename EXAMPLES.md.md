@@ -72,7 +72,8 @@ Experimental RBAC Simple WebAuthn Security.
 ### [RBAC Encryption Example](https://estebanrfp.github.io/gdb/examples/Encryption.html)
 Experimental RBAC Encryption & Decryption Demo
 
-Encryption
+### [RBAC P2P Secure Notes Demo](https://estebanrfp.github.io/gdb/examples/rbac-p2p-notes-demo.html)
+A single-page HTML application demonstrating secure, real-time, peer-to-peer note sharing. It utilizes GraphDB and its RBAC module for identity management, implicit client-side encryption of notes, and secure P2P data synchronization.
 
 ---
 
