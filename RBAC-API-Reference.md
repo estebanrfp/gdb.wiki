@@ -146,49 +146,6 @@ try {
 }
 ```
 ---
-## 🚀 Core Setup & Lifecycle
-
-### `createSecurityContext(db, superAdminsArray?)`
-
-Initializes the RBAC security layer for a given GDB instance. This is the **primary entry point**. It stores the GDB instance internally for use by other RBAC functions, configures GDB to use a `SoftwareSecurityManager` (initially in a verifier-only mode if no user is logged in), attempts silent WebAuthn login if applicable, and prepares the system for secure operations.
-
-- **Parameters**:
-  - `db` `{GraphDB}` – An initialized instance of `GraphDB`. This instance will be used internally by RBAC functions like `rbac.put`, `rbac.get`, `rbac.assignRole`, etc.
-  - `superAdminsArray` `{Array<string>}` _(optional)_ – An array of Ethereum addresses (strings) that should be considered super administrators. These addresses will have the `superadmin` role by default if their user node doesn't exist or has no role.
-- **Returns**: `{Promise<void>}`
-
-#### Example
-
-```javascript
-import { GraphDB } from "gdb-p2p" // Assuming GDB is a named export
-import * as rbac from "gdb-p2p/dist/rbac.min.js" // Adjust path
-
-const db = new GraphDB("myAppDB");
-const SUPERADMIN_ADDRESSES = ["0xYourSuperAdminEthAddress1"];
-
-async function initializeApp() {
-  await db.ready; // Ensure GDB is ready before setting up RBAC
-  await rbac.createSecurityContext(db, SUPERADMIN_ADDRESSES);
-  console.log("RBAC Security Context Initialized for GDB.");
-  // UI can now be updated based on rbac.isSecurityActive(), rbac.getActiveEthAddress(), etc.
-  // Now you can use rbac.put(), rbac.get(), etc.
-}
-
-initializeApp();
-```
-
----
-
-### `clearSecurity()`
-_(Sin cambios en la descripción)_
-
----
-
-### `setSecurityStateChangeCallback(callback)`
-_(Sin cambios en la descripción)_
-
----
-
 ## 🆔 Identity Management
 _(Esta sección permanece igual: `startNewUserRegistration`, `protectCurrentIdentityWithWebAuthn`, `loginCurrentUserWithWebAuthn`, `loginOrRecoverUserWithMnemonic`)_
 
