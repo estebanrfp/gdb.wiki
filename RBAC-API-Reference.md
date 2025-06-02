@@ -1,5 +1,3 @@
-🔐 This document provides a technical reference for the Role-Based Access Control (RBAC) API in `gdb-p2p`.
-
 > Provides Role-Based Access Control (RBAC), identity management (WebAuthn, Mnemonic), and security features for GDB instances. This system enables fine-grained permission control over data operations in a distributed P2P environment.
 
 ## 📥 Import
@@ -143,6 +141,241 @@ try {
 }
 ```
 
+¡Excelente! Ahora que hemos llegado a una implementación sólida para `rbac.put` y `rbac.get` que utiliza un prefijo de ID para el aislamiento y maneja la encriptación/desencriptación implícita, podemos actualizar tu documentación para reflejar esto.
+
+**Cambios Clave en la Documentación:**
+
+1.  **Actualizar la Sección "Overview & Core Concepts":**
+    *   En el punto 4, "Local Data Encryption", cambiarlo a "Secure Data Storage (Implicit Encryption)" o similar.
+    *   Añadir una breve mención de que `rbac.put` y `rbac.get` manejan esto automáticamente para los datos gestionados por RBAC.
+
+2.  **Eliminar la Sección "Data Encryption (for Current User)":**
+    *   Las funciones `encryptDataForCurrentUser` y `decryptDataForCurrentUser` ya no son parte de la API pública de RBAC si toda la encriptación es implícita a través de `rbac.put`/`get`. (Si las mantienes como utilidades internas o exportadas por alguna otra razón, entonces esta sección podría permanecer, pero debería aclararse su propósito). Por ahora, asumiré que la encriptación es completamente implícita.
+
+3.  **Añadir Nueva Sección para `rbac.put` y `rbac.get`:**
+    *   Esta será la sección principal para la manipulación de datos seguros.
+    *   Debe explicar que estas funciones son análogas a `db.put` y `db.get` pero con seguridad (encriptación y protección de propiedad) incorporada.
+    *   Mencionar el uso del prefijo de ID internamente para aislar los datos RBAC.
+    *   Explicar la estructura del objeto devuelto por `rbac.get` (incluyendo la propiedad `decrypted`).
+
+4.  **Ajustar Ejemplos:**
+    *   Los ejemplos de `assignRole` y `executeWithPermission` necesitan cambiar el parámetro `db` a `userEthAddress` (para `verifyUserPermissionLocal` y `isActiveUserSuperAdminByConfig`) y `operationName` si esas funciones internas ahora usan `gdbInstance` del módulo.
+        *   **Importante:** Las funciones `assignRole` y `executeWithPermission` en tu código de `rbac.js` aún toman `db` como parámetro. Si quieres que usen el `gdbInstance` interno del módulo RBAC (como `rbac.put` y `rbac.get` ahora lo hacen), necesitarás refactorizarlas en `rbac.js` para eliminar el parámetro `db`. Por ahora, mantendré la firma con `db` en la documentación para que coincida con el código que me pasaste más recientemente para esas funciones. *Si las refactorizas, la documentación también debe cambiar.*
+
+5.  **Notas Adicionales:** Aclarar que los nodos de usuario/rol (creados por `assignRole` o `_initializeAndActivateSecurity`) usan `gdbInstance.put` directamente y no se encriptan por `rbac.put` para que el SSM pueda leerlos.
+
+---
+
+**DOCUMENTACIÓN ACTUALIZADA PROPUESTA:**
+
+---
+
+# 🔐 RBAC API Reference (for GDB)
+
+> Provides Role-Based Access Control (RBAC), identity management (WebAuthn, Mnemonic), and secure data storage features for GDB instances. This system enables fine-grained permission control and automatic data encryption in a distributed P2P environment.
+
+## 📥 Import
+
+```javascript
+// Assuming rbac.js is built into a file like rbac.min.js or similar
+import * as rbac from "gdb-p2p/dist/rbac.min.js" // Adjust path as needed
+// Or, if you export individual functions you might use:
+// import { createSecurityContext, put, get, assignRole, ... } from 'gdb-p2p/dist/rbac.min.js';
+// from CDN 
+// import * as rbac from 'https://cdn.jsdelivr.net/npm/gdb-p2p/dist/rbac.min.js/+esm';
+```
+
+---
+
+## 📖 Overview & Core Concepts
+
+The RBAC module for GDB integrates several key security aspects:
+
+1.  **Identity Management**: Users are identified by Ethereum addresses. The system supports:
+    *   **WebAuthn**: Secure, passwordless authentication using biometrics or hardware keys to protect/unseal a user's Ethereum private key.
+    *   **Mnemonic Phrases**: Traditional BIP39 phrases for account creation and recovery.
+2.  **Role-Based Access Control (RBAC)**:
+    *   A configurable hierarchy of roles (e.g., `guest`, `user`, `admin`) defines what actions users can perform.
+    *   Permissions are granular (e.g., `read`, `write`, `assignRole`).
+    *   Role assignments are stored as standard, unencrypted nodes within GDB itself (using direct `gdb.put`), making them part of the synchronized state and readable by the security system.
+3.  **P2P Operation Security**:
+    *   Outgoing database operations (from GDB core, after RBAC processing) are cryptographically signed by the active user.
+    *   Incoming operations from peers are verified by GDB's `SoftwareSecurityManager` for signature validity and sender permissions before being applied.
+4.  **Secure Data Storage (Implicit Encryption)**:
+    *   When using `rbac.put()`, data is automatically compressed and then encrypted using a key derived from the active user's Ethereum identity. Only this user can decrypt the data.
+    *   `rbac.get()` automatically attempts to decrypt data previously stored with `rbac.put()` by the current user.
+    *   This system uses an internal ID prefixing mechanism (e.g., `rbacSecure$...`) to ensure that data managed by `rbac.put`/`get` is stored separately from data managed by direct `gdb.put`/`get` calls, preventing accidental overwrites and clearly delineating secure data.
+
+The **`SoftwareWalletManager`** handles identity material (private keys, mnemonics) and WebAuthn interactions. The **`SoftwareSecurityManager`** (configured on the GDB instance by this RBAC module) enforces P2P security (signing/verifying GDB operations) and provides the cryptographic functions for data encryption/decryption used by `rbac.put`/`get`.
+
+---
+
+## 🚀 Core Setup & Lifecycle
+
+### `createSecurityContext(db, superAdminsArray?)`
+
+Initializes the RBAC security layer for a given GDB instance. This is the **primary entry point**. It stores the GDB instance internally for use by other RBAC functions, configures GDB to use a `SoftwareSecurityManager` (initially in a verifier-only mode if no user is logged in), attempts silent WebAuthn login if applicable, and prepares the system for secure operations.
+
+- **Parameters**:
+  - `db` `{GraphDB}` – An initialized instance of `GraphDB`. This instance will be used internally by RBAC functions like `rbac.put`, `rbac.get`, `rbac.assignRole`, etc.
+  - `superAdminsArray` `{Array<string>}` _(optional)_ – An array of Ethereum addresses (strings) that should be considered super administrators. These addresses will have the `superadmin` role by default if their user node doesn't exist or has no role.
+- **Returns**: `{Promise<void>}`
+
+#### Example
+
+```javascript
+import { GraphDB } from "gdb-p2p" // Assuming GDB is a named export
+import * as rbac from "gdb-p2p/dist/rbac.min.js" // Adjust path
+
+const db = new GraphDB("myAppDB");
+const SUPERADMIN_ADDRESSES = ["0xYourSuperAdminEthAddress1"];
+
+async function initializeApp() {
+  await db.ready; // Ensure GDB is ready before setting up RBAC
+  await rbac.createSecurityContext(db, SUPERADMIN_ADDRESSES);
+  console.log("RBAC Security Context Initialized for GDB.");
+  // UI can now be updated based on rbac.isSecurityActive(), rbac.getActiveEthAddress(), etc.
+  // Now you can use rbac.put(), rbac.get(), etc.
+}
+
+initializeApp();
+```
+
+---
+
+### `clearSecurity()`
+_(Sin cambios en la descripción)_
+
+---
+
+### `setSecurityStateChangeCallback(callback)`
+_(Sin cambios en la descripción)_
+
+---
+
+## 🆔 Identity Management
+_(Esta sección permanece igual: `startNewUserRegistration`, `protectCurrentIdentityWithWebAuthn`, `loginCurrentUserWithWebAuthn`, `loginOrRecoverUserWithMnemonic`)_
+
+---
+
+## 🔒 Secure Data Storage with RBAC
+
+These functions provide a simple API, similar to GDB's core `put` and `get`, but with automatic, implicit data compression and encryption tied to the active user's identity. They use an internal ID prefixing scheme to store data in a separate "namespace" within the GDB instance, preventing clashes with data written by direct `gdb.put` calls.
+
+It's important to note that while these functions handle data encryption, the actual P2P operations generated (and subsequently signed by the `SoftwareSecurityManager`) will contain the encrypted payload.
+
+### `rbac.put(originalValue, userProvidedId?)`
+
+-   **Signature**: `(originalValue: any, userProvidedId?: string): Promise<string>`
+
+Stores data securely in the GDB instance. The `originalValue` is first compressed, then encrypted using a key derived from the active user's Ethereum identity.
+-   If a `userProvidedId` (a string) is given, RBAC will internally prefix this ID (e.g., `rbacSecure$<userProvidedId>`) to determine the actual storage key in GDB.
+-   If `userProvidedId` is `undefined`, RBAC will generate a unique key for the user (which becomes the user-facing ID), prefix it, and use that as the storage key in GDB.
+
+-   **Parameters**:
+    -   `originalValue` `{any}` – The data to store. It must be JSON-serializable.
+    -   `userProvidedId` `{string}` _(optional)_ – The user-facing ID for this piece of data. If not provided, a new ID will be generated by RBAC and returned.
+-   **Returns**: `{Promise<string>}` – The `userProvidedId` (or the RBAC-generated ID if none was provided) that can be used with `rbac.get()` to retrieve the data.
+
+#### Example
+
+```javascript
+// Assuming RBAC is initialized and a user is logged in.
+const mySecretData = { task: "Buy milk", details: "Organic, full fat" };
+const myNoteId = "shoppingListApril"; // User-friendly ID
+
+try {
+  const returnedId = await rbac.put(mySecretData, myNoteId);
+  console.log(`Secure data saved with user ID: ${returnedId}`); // Logs: "shoppingListApril"
+  // Internally, it's stored in GDB under an ID like "rbacSecure$shoppingListApril"
+} catch (error) {
+  console.error("Failed to save secure data:", error.message);
+}
+
+// Example with RBAC generating the ID
+try {
+  const generatedId = await rbac.put({ anotherSecret: "meeting notes" });
+  console.log(`Secure data saved with RBAC-generated ID: ${generatedId}`);
+} catch (error) {
+  console.error("Failed to save secure data:", error.message);
+}
+```
+
+### `rbac.get(userProvidedId, callback?)`
+
+-   **Signature**: `(userProvidedId: string, callback?: Function): Promise<{ result: object | null, unsubscribe?: Function }>`
+
+Retrieves and automatically attempts to decrypt data that was previously stored using `rbac.put()` by the **current active user**.
+-   It uses the `userProvidedId` to construct the internal storage ID (e.g., `rbacSecure$<userProvidedId>`) and fetches the data from GDB.
+-   If the fetched data is an RBAC-managed encrypted payload and belongs to the current user, it's decrypted and decompressed.
+-   The `callback`, if provided, enables real-time updates. The callback will receive a node object where `value` is the processed data.
+
+-   **Parameters**:
+    -   `userProvidedId` `{string}` – The user-facing ID of the data to retrieve (this is the ID you used with or got back from `rbac.put`).
+    -   `callback` `{Function}` _(optional)_ – A function to call with updates. It receives a node object: `{ id: string, value: any, edges: Array, timestamp: object, decrypted: boolean }`.
+-   **Returns**: `{Promise<object>}` – An object containing:
+    -   `result` `{object | null}`: The processed node object or `null` if not found. The node object structure is:
+        -   `id` `{string}`: The `userProvidedId`.
+        -   `value` `{any}`:
+            -   If decryption was successful: The original, decrypted (and decompressed) data.
+            -   If decryption failed or was not possible (e.g., not owner, no session): The raw encrypted ciphertext (hex string) that was stored.
+            -   If the node retrieved from GDB was not an RBAC-encrypted payload (e.g., public data stored under a prefixed ID by mistake): The original value from GDB.
+        -   `edges` `{Array}`: Edges of the node (typically empty for simple data).
+        -   `timestamp` `{object}`: The GDB timestamp of the node.
+        -   `decrypted` `{boolean}`: `true` if the data was successfully decrypted by RBAC in this call, `false` otherwise.
+    -   `unsubscribe` `{Function}` _(optional)_: If a `callback` was provided, this function stops the real-time listener.
+
+#### Example: Getting Secure Data
+
+```javascript
+// Assuming RBAC is initialized and a user is logged in.
+const noteIdToRetrieve = "shoppingListApril";
+
+try {
+  const { result: node } = await rbac.get(noteIdToRetrieve);
+
+  if (node) {
+    console.log("Node ID:", node.id); // "shoppingListApril"
+    console.log("Was Decrypted by RBAC:", node.decrypted);
+    
+    if (node.decrypted) {
+      console.log("Decrypted Content:", node.value); // Should be { task: "Buy milk", ... }
+    } else {
+      console.warn("Could not decrypt or data was not an RBAC secure payload. Value received:", node.value);
+      // node.value here would be the ciphertext or original public data if a non-RBAC node was fetched by mistake
+    }
+  } else {
+    console.log("Node not found with rbac.get using ID:", noteIdToRetrieve);
+  }
+} catch (error) {
+  console.error("Error getting secure data:", error.message);
+}
+```
+
+#### Example: Real-time Secure Data
+
+```javascript
+// Assuming RBAC is initialized and a user is logged in.
+const noteIdToWatch = "sharedSecretProjectPlan";
+
+const { unsubscribe } = await rbac.get(noteIdToWatch, (node) => {
+  if (node) {
+    if (node.decrypted) {
+      console.log("Real-time Decrypted Update:", node.id, node.value);
+      // Update UI with node.value
+    } else {
+      console.warn("Real-time Update (Not Decrypted or Not RBAC Payload):", node.id, "Value:", node.value);
+      // Update UI to show placeholder or indicate data is ciphertext / public
+    }
+  } else {
+    console.log("Real-time: Node", noteIdToWatch, "was removed or not found.");
+    // Update UI to reflect removal
+  }
+});
+
+// Later, to stop listening:
+// if (unsubscribe) unsubscribe();
+```
 ---
 
 ### `protectCurrentIdentityWithWebAuthn(ethPrivateKeyForProtection?)`
@@ -338,66 +571,6 @@ try {
 } catch (error) {
   console.error(`Operation to delete node ${nodeIdToDelete} failed: ${error.message}`);
   // Example error: "RBAC: User 0x123... (role viewer) does not have permission for 'delete'."
-}
-```
-
----
-
-## 🔒 Data Encryption (for Current User)
-
-These functions leverage GDB's `SoftwareSecurityManager` (which must have an active `signer` from the current user's session) to encrypt and decrypt data. The encryption is tied to the user's Ethereum identity, ensuring only they can decrypt it.
-
-### `encryptDataForCurrentUser(data)`
-
-Encrypts the provided data using a symmetric key (AES-GCM) derived from the current active user's Ethereum private key.
-
-- **Parameters**:
-  - `data` `{any}` – The data to encrypt. It must be JSON-serializable.
-- **Returns**: `{Promise<string>}` – A JSON string containing the encrypted payload, typically including an initialization vector (IV) and the ciphertext, ready for storage.
-
-#### Example
-
-```javascript
-const mySensitiveInfo = {
-  secretKey: "a_very_secret_api_key",
-  accessLevel: "confidential",
-}
-try {
-  const encryptedPayloadString = await rbac.encryptDataForCurrentUser(
-    mySensitiveInfo
-  )
-  console.log("Encrypted Payload:", encryptedPayloadString)
-  // This encryptedPayloadString can now be safely stored, e.g., in a GDB node.
-} catch (error) {
-  console.error("Encryption failed (ensure user is logged in):", error.message)
-}
-```
-
----
-
-### `decryptDataForCurrentUser(encryptedString)`
-
-Decrypts a string that was previously encrypted using `encryptDataForCurrentUser` by the current active user.
-
-- **Parameters**:
-  - `encryptedString` `{string}` – The JSON string containing the encrypted payload (IV, ciphertext, type) obtained from `encryptDataForCurrentUser`.
-- **Returns**: `{Promise<any>}` – The original, decrypted data.
-
-#### Example
-
-```javascript
-// Assuming 'storedEncryptedPayload' holds the string from a previous encryption
-try {
-  const originalData = await rbac.decryptDataForCurrentUser(
-    storedEncryptedPayload
-  )
-  console.log("Decrypted Data:", originalData)
-  // Now you can use originalData.secretKey, originalData.accessLevel, etc.
-} catch (error) {
-  console.error(
-    "Decryption failed (ensure correct user is logged in or data is not corrupt):",
-    error.message
-  )
 }
 ```
 
