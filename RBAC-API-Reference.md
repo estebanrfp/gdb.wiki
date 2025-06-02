@@ -2,13 +2,20 @@
 
 ## 📥 Import
 
+### 1. Via NPM
+
 ```javascript
-// Assuming rbac.js is built into a file like rbac.min.js or similar
-import * as rbac from "gdb-p2p/dist/rbac.min.js" // Adjust path as needed
-// Or, if you export individual functions you might use:
+import * as rbac from "gdb-p2p/dist/rbac.min.js"
 // import { createSecurityContext, assignRole, ... } from 'gdb-p2p/dist/rbac.min.js';
-// from CDN 
-// import * as rbac from 'https://cdn.jsdelivr.net/npm/gdb-p2p/dist/rbac.min.js/+esm';
+
+```
+
+### 2. Direct use in browser from a CDN
+
+```html
+<script type="module">
+  import * as rbac from 'https://cdn.jsdelivr.net/npm/gdb-p2p/dist/rbac.min.js/+esm';
+</script>
 ```
 
 ---
