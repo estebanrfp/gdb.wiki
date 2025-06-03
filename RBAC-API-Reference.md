@@ -399,13 +399,12 @@ This allows for granular control over permissions and role inheritance, tailored
 
 ---
 
-### `assignRole(db, targetUserEthAddress, role, expiresAt?)`
+### `assignRole(targetUserEthAddress, role, expiresAt?)`
 
 Assigns a specified role to a target user's Ethereum address. **Important:** This function itself does *not* perform an RBAC check on the caller; it's assumed that the caller's permission to assign roles (typically the `'assignRole'` permission) has already been verified, for example, by using `executeWithPermission('assignRole', ...)` before calling this function. Role assignments are stored as nodes within the GDB instance.
 
-- **Signature**: `(db: GraphDB, targetUserEthAddress: string, role: string, expiresAt?: string | Date | number): Promise<void>`
+- **Signature**: `(targetUserEthAddress: string, role: string, expiresAt?: string | Date | number): Promise<void>`
 - **Parameters**:
-  - `db` `{GraphDB}` – The GDB instance where user role nodes are stored and managed.
   - `targetUserEthAddress` `{string}` – The Ethereum address of the user to whom the role will be assigned.
   - `role` `{string}` – The name of the role to assign (e.g., `'user'`, `'manager'`). Must be a role defined in the active role configuration.
   - `expiresAt` `{string | Date | number}` _(optional)_ – An ISO date string, JavaScript Date object, or a timestamp in milliseconds indicating when this role assignment should expire. If `null` or omitted, the role assignment does not expire.
@@ -421,11 +420,11 @@ const thirtyDaysFromNow = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000); // Ex
 
 try {
   // First, verify the current user has permission to assign roles
-  const assignerAddress = await rbac.executeWithPermission(db, 'assignRole');
+  const assignerAddress = await rbac.executeWithPermission('assignRole');
   console.log(`User ${assignerAddress} has 'assignRole' permission. Proceeding to assign role.`);
 
   // If permission is granted, then call assignRole
-  await rbac.assignRole(db, targetUser, newRole, thirtyDaysFromNow);
+  await rbac.assignRole(targetUser, newRole, thirtyDaysFromNow);
   console.log(
     `Role '${newRole}' assignment for ${targetUser} (expiring ${thirtyDaysFromNow.toISOString()}) written to GDB.`
   );
@@ -437,13 +436,12 @@ try {
 
 ---
 
-### `executeWithPermission(db, operationName)`
+### `executeWithPermission(operationName)`
 
 Verifies if the currently authenticated user has the specified `operationName` permission based on their role stored in GDB and their current authentication method (WebAuthn or a mnemonic-based session). This function should be called *before* attempting a potentially restricted GDB operation or other sensitive actions.
 
-- **Signature**: `(db: GraphDB, operationName: string): Promise<string>`
+- **Signature**: `(operationName: string): Promise<string>`
 - **Parameters**:
-  - `db` `{GraphDB}` – The GDB instance, used for retrieving the current user's role for permission checking.
   - `operationName` `{string}` – The name of the permission/action to check against the user's role (e.g., `'write'`, `'delete'`, `'assignRole'`).
 - **Returns**: `{Promise<string>}` – A promise that resolves with the Ethereum address of the currently authenticated user if permission is granted. It rejects with an error if permission is denied, if no user is authenticated with signing capability, or if other issues occur during the permission check.
 
@@ -454,7 +452,7 @@ Verifies if the currently authenticated user has the specified `operationName` p
 const nodeIdToDelete = "some_node_id";
 try {
   // Verify permission first
-  const currentUserAddress = await rbac.executeWithPermission(db, "delete");
+  const currentUserAddress = await rbac.executeWithPermission("delete");
   
   // If executeWithPermission resolved, the user has permission.
   console.log(`User ${currentUserAddress} has 'delete' permission. Proceeding to delete node ${nodeIdToDelete}.`);
