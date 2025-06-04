@@ -3,155 +3,159 @@
 ![image](https://github.com/user-attachments/assets/0586162e-1800-4056-896b-865d89ae4df5)
 
 #### Overview
-The conflict resolution system in this distributed graph database is designed to handle concurrent updates across multiple nodes in a peer-to-peer (P2P) network. It ensures data consistency and integrity by resolving conflicts based on timestamps, using a **Last-Write-Wins (LWW)** strategy. This approach is simple, deterministic, and efficient, making it suitable for real-time synchronization in distributed systems.
+
+The conflict resolution system in this distributed graph database is engineered to robustly handle concurrent updates across multiple nodes in a peer-to-peer (P2P) network. It ensures data consistency and integrity by employing a **Hybrid Logical Clock (HLC)** mecanismo for precise event ordering and a **Last-Write-Wins (LWW)** strategy based on these advanced timestamps. This approach provides determinism, efficiency, and enhanced reliability suitable for real-time synchronization in distributed systems.
 
 ---
 
-#### Current Implementation: Last-Write-Wins (LWW)
-The core of the conflict resolution mechanism is implemented in the `resolveConflict` method. This method compares the timestamps of the current node (`currentNode`) and the incoming change (`incomingChange`) to determine which value should prevail.
+#### Core Implementation: Hybrid Logical Clock (HLC) Based Resolution
+
+The heart of the conflict resolution mechanism leverages Hybrid Logical Clocks to assign a unique, causally-ordered timestamp to every data change. This allows for a sophisticated Last-Write-Wins (LWW) strategy where "last" is determined with high precision. The primary logic is encapsulated within the `resolveConflict` method, which interfaces with the `HybridClock` class.
 
 ##### Key Features:
-1. **Automatic Conflict Resolution**:
-   - If the current node does not exist, the incoming change is applied automatically.
-   - If the incoming change has a more recent timestamp than the current node, the incoming value is applied.
-   - If the current node's timestamp is equal to or newer than the incoming change, the current node remains unchanged.
 
-2. **Timestamp-Based Merging**:
-   - The system relies on physical timestamps (`Date.now()`) to determine the order of changes.
-   - This ensures that the most recent update always prevails, maintaining a consistent state across all nodes.
+1.  **Advanced Timestamping with Hybrid Logical Clocks (HLCs)**:
+    *   Each data operation is timestamped using an HLC, which combines a `physical` component (approximating wall-clock time from `Date.now()`) and a `logical` component (a counter for events within the same physical tick).
+    *   The `HybridClock` class manages the generation (`now()`) and updating (`update()`) of these HLC timestamps upon receiving remote data, ensuring local clocks advance monotonically and respect causality.
 
-3. **Integration with Change Handlers**:
-   - The `resolveConflict` method is integrated into the `receiveChanges` function, which processes incoming changes from the P2P network.
-   - It is specifically applied to `update` operations, where conflicts are most likely to occur.
+2.  **Precise Conflict Resolution (`resolveConflict` method)**:
+    *   **Initial State Handling**: If a node does not currently exist, an incoming change is applied.
+    *   **HLC-Based Comparison**: Conflicts are resolved by comparing HLC timestamps. The `HybridClock.compare()` method is used, which prioritizes:
+        1.  The `physical` component: The timestamp with a greater physical time is considered more recent.
+        2.  The `logical` component: If physical times are identical, the timestamp with a greater logical counter prevails.
+    *   This ensures that the operation deemed most recent by the HLC system is the one that is persisted.
 
-4. **Extensibility**:
-   - The system supports custom conflict resolution hooks, allowing developers to implement more sophisticated strategies if needed.
+3.  **Proactive Management of Incoming Timestamps for Temporal Cohesion (Future-Proofing):**
+    *   To maintain system-wide temporal cohesion and protect data integrity, the `resolveConflict` method includes intelligent management of incoming change timestamps.
+    *   A maximum allowable future drift threshold (`MAX_FUTURE_DRIFT_MS`, e.g., 2 hours) is established relative to the current system time.
+    *   If an incoming HLC timestamp's `physical` component exceeds this predefined threshold, the system harmoniously adjusts its `physical` value to this acceptable upper bound for the purpose of conflict resolution and local clock updates. The original `logical` component is preserved.
+    *   This feature prevents temporal ordering distortion by anomalous timestamps and ensures the local HLC remains stable.
+
+4.  **Seamless Integration with Change Handling**:
+    *   The `resolveConflict` method is integral to the `receiveChanges` function, which processes incoming data modifications from the P2P network, particularly for `update` operations where conflicts are most prevalent.
+
+5.  **Extensibility**:
+    *   The system architecture supports the future integration of custom conflict resolution hooks, allowing for more specialized strategies if application-specific needs arise.
 
 ![image](https://github.com/user-attachments/assets/25d04bc4-18bd-4275-b0fa-b6fa37b2b174)
 
-##### Code Example:
+##### Conceptual Code Snippets:
+
+**HybridClock Class (`HybridClock.js`):**
 ```javascript
-resolveConflict = (currentNode, incomingChange) => {
-  // Apply the change if no current node exists
+// (Illustrative - actual implementation may vary slightly)
+export class HybridClock {
+  constructor() {
+    this.physical = Date.now();
+    this.logical = 0;
+  }
+
+  now() {
+    const currentPhysical = Date.now();
+    this.physical = Math.max(this.physical, currentPhysical);
+    this.logical++; // Simplified for illustration; actual increments might be more nuanced
+    return { physical: this.physical, logical: this.logical };
+  }
+
+  update(remoteTimestamp) {
+    // Validates remoteTimestamp
+    // this.physical = Math.max(this.physical, remoteTimestamp.physical, Date.now());
+    // Adjusts this.logical based on physical comparison, e.g.:
+    // if (newPhysical === remoteTimestamp.physical) this.logical = Math.max(this.logical, remoteTimestamp.logical) + 1;
+    // else if (newPhysical === this.physical_before_update) this.logical++; else this.logical = 0;
+    // The actual 'update' logic is more robust in the implementation.
+    // For brevity, the implemented version is referenced.
+    // This example highlights the core idea of advancing physical and logical parts.
+    if (
+      !remoteTimestamp ||
+      typeof remoteTimestamp.physical !== 'number' ||
+      typeof remoteTimestamp.logical !== 'number'
+    ) return;
+
+    this.physical = Math.max(this.physical, remoteTimestamp.physical);
+    this.logical = Math.max(this.logical, remoteTimestamp.logical) + 1;
+  }
+
+  compare(ts1, ts2) {
+    // Handles nulls
+    // Compares ts1.physical vs ts2.physical first
+    // Then ts1.logical vs ts2.logical if physicals are equal
+    if (!ts1 && !ts2) return 0;
+    if (!ts1) return -1;
+    if (!ts2) return 1;
+    if (ts1.physical > ts2.physical) return 1;
+    if (ts1.physical < ts2.physical) return -1;
+    if (ts1.logical > ts2.logical) return 1;
+    if (ts1.logical < ts2.logical) return -1;
+    return 0;
+  }
+}
+```
+
+**Conflict Resolution Logic (`resolveConflict.js`):**
+```javascript
+// (Illustrative - actual implementation may vary slightly)
+const MAX_FUTURE_DRIFT_MS = 7200000; // Example: 2 hours
+
+export const resolveConflict = (currentNode, incomingChange, hybridClock) => {
+  let incomingTimestampToUse = incomingChange.timestamp;
+  if (incomingChange.timestamp && typeof incomingChange.timestamp.physical === 'number') {
+    const limit = Date.now() + MAX_FUTURE_DRIFT_MS;
+    if (incomingChange.timestamp.physical > limit) {
+      incomingTimestampToUse = {
+        physical: limit,
+        logical: incomingChange.timestamp.logical
+      };
+    }
+  }
+
   if (!currentNode || !currentNode.timestamp) {
-    return { resolved: true, value: incomingChange.newValue, timestamp: incomingChange.timestamp };
+    return { resolved: true, value: incomingChange.value, timestamp: incomingTimestampToUse };
   }
-  // Apply the change if the incoming timestamp is more recent
-  if (currentNode.timestamp < incomingChange.timestamp) {
-    return { resolved: true, value: incomingChange.newValue, timestamp: incomingChange.timestamp };
+
+  const currentTimestamp = currentNode.timestamp;
+  const comparison = hybridClock.compare(currentTimestamp, incomingTimestampToUse);
+
+  if (comparison < 0) { // incomingTimestampToUse is more recent
+    return { resolved: true, value: incomingChange.value, timestamp: incomingTimestampToUse };
   }
-  // Retain the current node if it is more recent or equal
-  return { resolved: false };
+
+  return { resolved: false }; // currentNode is more recent or identical
 };
+```
+
+**Timestamp Propagation:**
+```javascript
+// const clock = new HybridClock(); // Instance per node/process
+// const change = {
+//   type: "update",
+//   id: "node123",
+//   value: "newValue",
+//   timestamp: clock.now() // HLC timestamp attached to every change
+// };
 ```
 
 ---
 
-#### Future Implementation: Hybrid Logical Clock (HLC)
-To address potential issues with physical clock desynchronization and improve the precision of conflict resolution, the system will integrate a **Hybrid Logical Clock (HLC)**. The HLC combines physical timestamps with logical counters to provide a more robust and reliable ordering of events.
+#### Advantages of the HLC-Based System:
 
-##### How HLC Works:
-1. **Physical Component**:
-   - Represents the real-world time, typically obtained from `Date.now()`.
-   - Ensures that events are ordered based on their actual occurrence.
+1.  **Enhanced Reliability & Precision**:
+    *   Minimizes incorrect conflict resolutions often associated with simple physical clock desynchronization by combining physical time with a logical ordering component.
 
-2. **Logical Component**:
-   - A counter that increments for events occurring within the same physical timestamp.
-   - Ensures causality and distinguishes between events that happen in the same millisecond.
+2.  **Improved Causal Consistency**:
+    *   More accurately reflects the "happens-before" relationship between events, crucial in distributed environments, even for events occurring in rapid succession.
 
-3. **Timestamp Generation**:
-   - Each event generates a hybrid timestamp consisting of:
-     - `physical`: The current physical time.
-     - `logical`: A counter incremented for events within the same millisecond.
+3.  **Robustness Against Anomalous Timestamps**:
+    *   The future drift protection mechanism safeguards against data corruption or system instability from maliciously or erroneously future-dated timestamps.
 
-##### Advantages of HLC:
+4.  **Scalability & Suitability for Distributed Systems**:
+    *   Well-suited for large-scale distributed systems where precise and reliable event ordering is critical for data consistency.
 
-1. **Improved Precision**:
-   - Combines physical time with logical ordering, reducing the risk of errors caused by clock drift or desynchronization.
-
-2. **Causal Consistency**:
-   - Ensures that events are ordered based on their causal relationships, even if they occur in the same millisecond.
-
-3. **Uniqueness**:
-   - Each timestamp is guaranteed to be unique, as the logical counter ensures differentiation within the same physical time.
-
-4. **Backward Compatibility**:
-   - HLC can be seamlessly integrated into existing systems without requiring significant changes to the architecture.
-
-5. **Scalability**:
-   - Suitable for large-scale distributed systems where precise event ordering is critical.
-
-##### Implementation Plan:
-1. **HLC Class**:
-   - Introduce the `HybridClock` class, which generates hybrid timestamps.
-   - Example:
-     ```javascript
-     class HybridClock {
-       constructor() {
-         this.lastPhysical = 0;
-         this.logical = 0;
-       }
-
-       now() {
-         const physical = Date.now();
-         if (physical > this.lastPhysical) {
-           this.lastPhysical = physical;
-           this.logical = 0;
-         } else {
-           this.logical++;
-         }
-         return { physical: this.lastPhysical, logical: this.logical };
-       }
-     }
-     ```
-
-2. **Integration with Conflict Resolution**:
-   - Modify the `resolveConflict` method to compare hybrid timestamps instead of physical timestamps.
-   - Example:
-     ```javascript
-     resolveConflict = (currentNode, incomingChange) => {
-       const currentTimestamp = currentNode.timestamp || { physical: 0, logical: 0 };
-       const incomingTimestamp = incomingChange.timestamp;
-
-       if (incomingTimestamp.physical > currentTimestamp.physical) {
-         return { resolved: true, value: incomingChange.value, timestamp: incomingTimestamp };
-       }
-       if (incomingTimestamp.physical === currentTimestamp.physical && incomingTimestamp.logical > currentTimestamp.logical) {
-         return { resolved: true, value: incomingChange.value, timestamp: incomingTimestamp };
-       }
-       return { resolved: false };
-     };
-     ```
-
-3. **Timestamp Propagation**:
-   - Ensure that all changes include a hybrid timestamp generated by the local `HybridClock` instance.
-   - Example:
-     ```javascript
-     const clock = new HybridClock();
-     const change = {
-       type: "update",
-       id: "node123",
-       value: "newValue",
-       timestamp: clock.now()
-     };
-     ```
-
----
-
-#### Benefits of Upgrading to HLC
-1. **Enhanced Reliability**:
-   - Reduces the likelihood of incorrect conflict resolution due to clock desynchronization.
-
-2. **Better Support for Distributed Systems**:
-   - Provides a more accurate representation of event ordering in environments with multiple nodes.
-
-3. **Future-Proofing**:
-   - Prepares the system for more advanced conflict resolution strategies, such as vector clocks or CRDT-based merging.
-
-4. **Improved Debugging**:
-   - Hybrid timestamps make it easier to trace the sequence of events during debugging and auditing.
+5.  **Foundation for Future Enhancements**:
+    *   The HLC mechanism provides a solid base for potentially more advanced CRDT-based merging strategies or other consistency models if needed.
 
 ---
 
 #### Conclusion
-The current conflict resolution system is effective for basic use cases, but integrating a Hybrid Logical Clock will significantly enhance its robustness and reliability. By combining physical and logical components, HLC ensures precise event ordering and causal consistency, making it an ideal choice for distributed graph databases. This upgrade will not only address existing limitations but also lay the foundation for future enhancements in the system.
+
+The current conflict resolution system, built upon Hybrid Logical Clocks and a protective future-drift mechanism, offers a significant advancement in ensuring data integrity and consistency for the distributed graph database. By intelligently combining physical time with logical sequencing and proactively managing timestamp validity, the system provides a robust, reliable, and precise method for ordering events and resolving concurrent updates. This design not only addresses the complexities of distributed environments but also establishes a resilient foundation for future system evolution.
