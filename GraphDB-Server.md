@@ -2,7 +2,7 @@ Runs a real-time graph database server using GraphDB Server.
 
 <!-- You can deploy it to **DigitalOcean App Platform** in one click.
 
-## 🚀 One-Click Deploy
+🚀 One-Click Deploy
 
 
 Click the button below to deploy this project instantly to your own DigitalOcean account:
