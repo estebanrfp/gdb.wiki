@@ -50,13 +50,13 @@ import { withAI } from "../dist/AIModule.js";
 ## **Usage**
 
 ### **1. Extending GenosDB with AI Capabilities**
-To enable AI processing in your `GenosDB` instance, wrap it with the `withAI` function:
+To enable AI processing in your `GDB` instance, wrap it with the `withAI` function:
 
 ```javascript
-import { GenosDB } from "../dist/index.js";
+import { GDB } from "../dist/index.js";
 import { withAI } from "../dist/AIModule.min.js";
 
-const db = new GenosDB('posts-db');
+const db = new GDB('posts-db');
 withAI(db);
 ```
 
@@ -196,7 +196,7 @@ This ensures that the AI always returns the expected format.
 ## **API Reference**
 
 ### **1. `withAI(GenosDB)`**
-Extends a `GenosDB` instance with AI capabilities.
+Extends a `GDB` instance with AI capabilities.
 
 - **Parameters**:
   - `GDB`: An instance of `GenosDB`.
