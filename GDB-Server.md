@@ -1,4 +1,4 @@
-Runs a real-time graph database server using GraphDB Server.  
+Runs a real-time graph database server using GenosDB Server.  
 
 <!-- You can deploy it to **DigitalOcean App Platform** in one click.
 
