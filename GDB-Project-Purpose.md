@@ -28,7 +28,7 @@ The architecture is based on the following technologies and patterns:
   - `serialize():` Serializes the graph for storage or transmission.
   - `deserialize(data):` Reconstructs the graph from serialized data.
 
-#### **GraphDB Class**
+#### **GDB Class**
 This is the main class that encapsulates the functionality of the graph database. Its features include:
 
 ##### **Initialization**
