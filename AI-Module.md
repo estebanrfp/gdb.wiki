@@ -6,9 +6,9 @@
 # **AI Module Documentation**
 
 ## **Overview**
-The `AIModule.js` is a powerful extension for the `GraphDB` library that integrates artificial intelligence (AI) capabilities into your graph database operations. It allows you to process and transform data using AI models, such as summarizing text, translating content, or performing sentiment analysis, directly within your database queries.
+The `AIModule.js` is a powerful extension for the `GenosDB` library that integrates artificial intelligence (AI) capabilities into your graph database operations. It allows you to process and transform data using AI models, such as summarizing text, translating content, or performing sentiment analysis, directly within your database queries.
 
-This module extends the functionality of `GraphDB` by enabling AI-powered transformations on the `value` field of nodes in the graph. It ensures that the processed data maintains the same structure as the original objects, making it seamless to integrate with existing workflows.
+This module extends the functionality of `GenosDB` by enabling AI-powered transformations on the `value` field of nodes in the graph. It ensures that the processed data maintains the same structure as the original objects, making it seamless to integrate with existing workflows.
 
 ---
 
@@ -17,7 +17,7 @@ This module extends the functionality of `GraphDB` by enabling AI-powered transf
    - Perform tasks like summarization, translation, sentiment analysis, and more on the `value` field of graph nodes.
    
 2. **Seamless Integration**:
-   - Automatically integrates with `GraphDB`'s `map` function, allowing you to apply AI transformations alongside standard database queries.
+   - Automatically integrates with `GenosDB`'s `map` function, allowing you to apply AI transformations alongside standard database queries.
 
 3. **Consistent Object Structure**:
    - Ensures that the modified objects retain their original structure, avoiding unexpected changes to the data format.
@@ -33,8 +33,8 @@ This module extends the functionality of `GraphDB` by enabling AI-powered transf
 ## **Installation**
 To use the `AIModule.js`, ensure that you have the following dependencies installed:
 
-1. **GraphDB**:
-   - The `AIModule.js` is designed to extend the `GraphDB` library. Make sure you have `GraphDB` properly set up in your project.
+1. **GenosDB**:
+   - The `AIModule.js` is designed to extend the `GenosDB` library. Make sure you have `GenosDB` properly set up in your project.
 
 2. **AI API**:
    - The module currently uses the Pollinations API (`https://text.pollinations.ai/`) for AI processing. Ensure that the API is accessible and configured correctly.
@@ -49,18 +49,18 @@ import { withAI } from "../dist/AIModule.js";
 
 ## **Usage**
 
-### **1. Extending GraphDB with AI Capabilities**
-To enable AI processing in your `GraphDB` instance, wrap it with the `withAI` function:
+### **1. Extending GenosDB with AI Capabilities**
+To enable AI processing in your `GenosDB` instance, wrap it with the `withAI` function:
 
 ```javascript
-import { GraphDB } from "../dist/index.js";
+import { GenosDB } from "../dist/index.js";
 import { withAI } from "../dist/AIModule.min.js";
 
-const db = new GraphDB('posts-db');
+const db = new GenosDB('posts-db');
 withAI(db);
 ```
 
-This step enhances the `map` function of `GraphDB` to support AI-powered transformations.
+This step enhances the `map` function of `GenosDB` to support AI-powered transformations.
 
 ---
 
@@ -195,14 +195,14 @@ This ensures that the AI always returns the expected format.
 
 ## **API Reference**
 
-### **1. `withAI(graphDB)`**
-Extends a `GraphDB` instance with AI capabilities.
+### **1. `withAI(GenosDB)`**
+Extends a `GenosDB` instance with AI capabilities.
 
 - **Parameters**:
-  - `graphDB`: An instance of `GraphDB`.
+  - `GDB`: An instance of `GenosDB`.
 
 - **Returns**:
-  - A modified `GraphDB` instance with AI-powered `map` functionality.
+  - A modified `GDB` instance with AI-powered `map` functionality.
 
 ---
 
@@ -248,6 +248,6 @@ Sends a request to the AI API and retrieves the processed data.
 [Sandbox de Ejemplo](https://estebanrfp.github.io/gdb/examples/sandbox-posts.html?spm=a2ty_o01.29997173.0.0.3c56c921GplWTC)
 
 ## **Conclusion**
-The `AIModule.js` provides a seamless way to integrate AI capabilities into your `GraphDB` workflows. By leveraging this module, you can perform advanced data transformations with minimal effort, while maintaining the integrity of your graph database structure.
+The `AIModule.js` provides a seamless way to integrate AI capabilities into your `GenosDB` workflows. By leveraging this module, you can perform advanced data transformations with minimal effort, while maintaining the integrity of your graph database structure.
 
 For further assistance or customization, refer to the source code or contact the maintainers. Happy coding! 🚀
