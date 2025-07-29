@@ -6,14 +6,14 @@ This implementation provides a robust and efficient solution for managing a **Ra
 ---
 ### **Install**
 ```javascript
-// Import the GraphDB class from your file
-import { GraphDB } from "gdb";
-import { withRadixIndex } from "gdb/radixIndex.min.js";
+// Import the GenosDB class from your file
+import { GDB } from "gdb-p2p";
+import { withRadixIndex } from "gdb-p2p/radixIndex.min.js";
 
-// Create an instance of GraphDB
-const db = new GraphDB("myDatabase");
+// Create an instance of GenosDB
+const db = new GDB("myDatabase");
 
-// Extend GraphDB with Radix
+// Extend GenosDB with Radix
 withRadixIndex(db);
 
 ```
