@@ -47,17 +47,17 @@ The **`SoftwareWalletManager`** handles identity material (private keys, mnemoni
 Initializes the RBAC security layer for a given GDB instance. This is the **primary entry point** for using the RBAC module. It configures GDB to use a `SoftwareSecurityManager` (initially in a verifier-only mode if no user is logged in), attempts silent WebAuthn login if applicable, and prepares the system for secure operations.
 
 - **Parameters**:
-  - `db` `{GraphDB}` – An initialized instance of `GraphDB`.
+  - `db` `{ GDB }` – An initialized instance of `GenosDB`.
   - `superAdminsArray` `{Array<string>}` _(optional)_ – An array of Ethereum addresses (strings) that should be considered super administrators. These addresses will have the `superadmin` role by default if their user node doesn't exist or has no role.
 - **Returns**: `{Promise<void>}`
 
 #### Example
 
 ```javascript
-import { GraphDB } from "gdb-p2p"
+import { GDB } from "gdb-p2p"
 import * as rbac from "gdb-p2p/dist/rbac.min.js"
 
-const db = new GraphDB("myAppDB")
+const db = new GDB("myAppDB")
 
 const SUPERADMIN_ADDRESSES = ["0xYourSuperAdminEthAddress1"]
 
