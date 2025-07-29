@@ -18,3 +18,21 @@
 
 ### Fixed
 - Fixed data deletion bug causing synchronization corruption with OPFS.
+
+## [0.2.0] - 2025-07-30
+
+### ⚠️ Breaking Change
+
+- The database class has been renamed:
+  - **Before**:
+    ```js
+    import { GraphDB } from "gdb-p2p"
+    const db = new GraphDB("todoList")
+    ```
+  - **Now**:
+    ```js
+    import { GDB } from "gdb-p2p"
+    const db = new GDB("todoList")
+    ```
+
+  Update your code accordingly to continue using the library.
