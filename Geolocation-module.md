@@ -1,7 +1,7 @@
-# Geolocation Operators in GraphDB
+# Geolocation Operators in GenosDB
 ![image](https://github.com/user-attachments/assets/1bdc3856-c780-47e2-8b15-7dcb66946ad9)
 
-This document explains the purpose of geolocation operators (`$near` and `$bbox`) in `GraphDB` and provides examples of how to use them effectively. These operators are designed to simplify queries involving geographic data, such as finding nodes near a specific location or within a defined area.
+This document explains the purpose of geolocation operators (`$near` and `$bbox`) in `GenosDB` and provides examples of how to use them effectively. These operators are designed to simplify queries involving geographic data, such as finding nodes near a specific location or within a defined area.
 
 ---
 
@@ -19,13 +19,13 @@ Geolocation operators allow you to filter nodes based on their geographic coordi
 ## Installl
 
 ```javascript
-import { GraphDB } from "gdb";
-import { withGeolocationOperators } from "gdb/GeolocationOperators.js";
+import { GDB } from "gdb-p2p";
+import { withGeolocationOperators } from "gdb-p2p/GeolocationOperators.js";
 
-// Create an instance of GraphDB
-const graphDB = new GraphDB("myDatabase");
+// Create an instance of GenosDB
+const db = new GDB("myDatabase");
 
-// Extend GraphDB with geolocation operators
+// Extend GenosDB with geolocation operators
 withGeolocationOperators(db);
 ```
 
@@ -235,11 +235,11 @@ for (const center of clusterCenters) {
 
 ---
 
-Visit the following link to see the geolocation example: [Geolocation with GraphDB](https://estebanrfp.github.io/gdb/examples/geo.html)
+Visit the following link to see the geolocation example: [Geolocation with GenosDB](https://estebanrfp.github.io/gdb/examples/geo.html)
 
 ## **Conclusion**
 
-The geolocation operators (`$near` and `$bbox`) provide powerful tools for querying spatial data in `GraphDB`. They enable you to:
+The geolocation operators (`$near` and `$bbox`) provide powerful tools for querying spatial data in `GenosDB`. They enable you to:
 - Find nodes near a specific location.
 - Filter nodes within a defined area.
 - Combine geolocation queries with other filters for more precise results.
