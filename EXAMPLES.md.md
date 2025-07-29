@@ -1,15 +1,15 @@
 [![image](https://i.imgur.com/orglGSe.png)](https://i.imgur.com/orglGSe.png)
-# GraphDB Examples and Community Projects
+# GenosDB Examples and Community Projects
 
-This page showcases various examples demonstrating GraphDB's capabilities. It's divided into:
+This page showcases various examples demonstrating GenosDB's capabilities. It's divided into:
 1.  **Basic Examples:** Simple, self-contained examples illustrating specific features.
-2.  **Awesome Projects & Showcases:** More complex projects, applications, or tools that utilize GraphDB, created by us or the community.
+2.  **Awesome Projects & Showcases:** More complex projects, applications, or tools that utilize GenosDB, created by us or the community.
 
 ---
 
 ## GDB Basic Examples
 
-These are simple, typically single-file demonstrations designed to illustrate core GraphDB functionalities. They are usually hosted directly from this repository's [examples](https://github.com/estebanrfp/gdb/tree/main/examples) directory.
+These are simple, typically single-file demonstrations designed to illustrate core GenosDB functionalities. They are usually hosted directly from this repository's [examples](https://github.com/estebanrfp/gdb/tree/main/examples) directory.
 
 ### [To-Do List](https://estebanrfp.github.io/gdb/examples/todolist.html)
 A simple app to manage pending tasks in realtime.
@@ -51,10 +51,10 @@ A testing environment to experiment with GDB direct prompt and IA.
 A tool to verify and validate the functionality of hyperlinks within the application.
 
 ### [Real-Time Paste](https://estebanrfp.github.io/gdb/examples/paste.html)
-A textarea that syncs content in real-time with GraphDB.
+A textarea that syncs content in real-time with GenosDB.
 
 ### [Tic Tac Toe Game](https://estebanrfp.github.io/gdb/examples/tictactoc.html)
-A Tic Tac Toe game using GraphDB for real-time player synchronization.
+A Tic Tac Toe game using GenosDB for real-time player synchronization.
 
 ---
 
@@ -72,50 +72,50 @@ Experimental RBAC Simple WebAuthn Security.
 ### [RBAC Encryption Example](https://estebanrfp.github.io/gdb/examples/Encryption.html)
 Experimental RBAC Encryption & Decryption Demo
 
-### [GraphDB Security Audit (v2)](https://estebanrfp.github.io/gdb/examples/audit.html)
+### [GenosDB Security Audit (v2)](https://estebanrfp.github.io/gdb/examples/audit.html)
 Experimental RBAC Security Audit Demo v2
 
 ### [RBAC P2P Secure Notes Demo](https://estebanrfp.github.io/gdb/examples/rbac-p2p-notes-demo.html)
-A single-page HTML application demonstrating secure, real-time, peer-to-peer note sharing. It utilizes GraphDB and its RBAC module for identity management, implicit client-side encryption of notes, and secure P2P data synchronization.
+A single-page HTML application demonstrating secure, real-time, peer-to-peer note sharing. It utilizes GenosDB and its RBAC module for identity management, implicit client-side encryption of notes, and secure P2P data synchronization.
 
 ---
 
 ## Awesome Projects & Showcases
 
-A curated list of more complex or notable projects, applications, or tools built with or for GraphDB. Contributions are welcome!
+A curated list of more complex or notable projects, applications, or tools built with or for GenosDB. Contributions are welcome!
 
 *(Please replace the placeholder examples below with your actual projects and projects from third parties. Ensure you have permission or it's an open-source project if listing third-party work prominently.)*
 
 ---
 
 ### [To-Do-List](https://github.com/estebanrfp/To-Do-List)
-Distributed To-Do List Application with GraphDB and Vanilla Javascript
+Distributed To-Do List Application with GenosDB and Vanilla Javascript
 
 _By: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)_
 
 
 ### [dChat](https://github.com/estebanrfp/dChat)
-Distributed Chat Application with GraphDB and Vanilla Javascript.
+Distributed Chat Application with GenosDB and Vanilla Javascript.
 
 _By: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)_
 
 ### [dGroup](https://github.com/estebanrfp/dGroup)
-Distributed Group Chat Application with GraphDB and Vanilla JavaScript
+Distributed Group Chat Application with GenosDB and Vanilla JavaScript
 
 _By: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)_
 
 ### [dCMS](https://github.com/estebanrfp/dCMS)
-Distributed CMS Application with GraphDB and Vanilla JavaScript
+Distributed CMS Application with GenosDB and Vanilla JavaScript
 
 _By: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)_
 
 ### [dVoting](https://github.com/estebanrfp/dVoting)
-Distributed Voting Application with GraphDB and Vanilla Javascript
+Distributed Voting Application with GenosDB and Vanilla Javascript
 
 _By: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)_
 
 ### [Pixel-Painting](https://github.com/estebanrfp/Pixel-Painting)
-Distributed Pixel Painting Application with GraphDB and Vanilla Javascript
+Distributed Pixel Painting Application with GenosDB and Vanilla Javascript
 
 _By: [Esteban Fuster Pozzi (estebanrfp)](https://github.com/estebanrfp)_
 
@@ -125,4 +125,4 @@ Project progress videos - [@ovgrid](https://odysee.com/@ovgrid:d)
 
 ---
 **Contributing to Awesome Projects:**
-If you have a project using GraphDB that you'd like to showcase, please [open an issue](https://github.com/estebanrfp/gdb/issues) with the details, or submit a pull request to this page!
+If you have a project using GenosDB that you'd like to showcase, please [open an issue](https://github.com/estebanrfp/gdb/issues) with the details, or submit a pull request to this page!
