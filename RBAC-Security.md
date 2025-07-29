@@ -53,5 +53,5 @@ Security in GDB is multi-layered, combining the robustness of public-key cryptog
 **Live Demo / Testbed:**
 
 You can see GDB with its security features in action at our live testbed environment:
-[GraphDB - RBAC + Security (WebAuthn Example)](https://estebanrfp.github.io/gdb/examples/rbac.html)
+[GenosDB - RBAC + Security (WebAuthn Example)](https://estebanrfp.github.io/gdb/examples/rbac.html)
 *(Please note: WebAuthn features require HTTPS or localhost/127.0.0.1 for testing).*
