@@ -60,7 +60,7 @@ RBAC Module (Role-Based Access Control):
 - Data writing (write)
 - Data reading (read)
 
-This RBAC system adds a robust layer of security and access control to GraphDB, enabling granular permission management and decentralized authentication through Metamask.
+This RBAC system adds a robust layer of security and access control to GenosDB, enabling granular permission management and decentralized authentication through Metamask.
 
 Technical Implementation Details:
 
