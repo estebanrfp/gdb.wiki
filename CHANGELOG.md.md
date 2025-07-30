@@ -36,3 +36,11 @@
     ```
 
   Update your code accordingly to continue using the library.
+
+- Package name update for upcoming release:
+  - **From:** `gdb‑p2p@0.2.3`
+  - **To:** `genosdb@0.2.4`
+- Update your imports accordingly:
+  ```diff
+  - import { GDB } from "gdb‑p2p"
+  + import { GDB } from "genosdb"
