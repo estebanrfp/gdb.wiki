@@ -3,17 +3,17 @@
 ### 1. Via NPM
 
 ```bash
-npm install gdb-p2p
+npm install genosdb
 ```
 
 ```javascript
-import { GDB } from "gdb-p2p"
+import { GDB } from "genosdb"
 ```
 
 ### 2. Direct use in browser from a CDN
 
 ```html
 <script type="module">
-  import { GDB } from "https://cdn.jsdelivr.net/npm/gdb-p2p/+esm"
+  import { GDB } from "https://cdn.jsdelivr.net/npm/genosdb/+esm"
 </script>
 ```
