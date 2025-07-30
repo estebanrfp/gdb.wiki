@@ -5,8 +5,8 @@
 ### 1. Via NPM
 
 ```javascript
-import * as rbac from "gdb-p2p/dist/rbac.min.js"
-// import { createSecurityContext, assignRole, ... } from 'gdb-p2p/dist/rbac.min.js';
+import * as rbac from "genosdb/dist/rbac.min.js"
+// import { createSecurityContext, assignRole, ... } from 'genosdb/dist/rbac.min.js';
 
 ```
 
@@ -14,7 +14,7 @@ import * as rbac from "gdb-p2p/dist/rbac.min.js"
 
 ```html
 <script type="module">
-  import * as rbac from 'https://cdn.jsdelivr.net/npm/gdb-p2p/dist/rbac.min.js/+esm';
+  import * as rbac from 'https://cdn.jsdelivr.net/npm/genosdb/dist/rbac.min.js/+esm';
 </script>
 ```
 
@@ -54,8 +54,8 @@ Initializes the RBAC security layer for a given GDB instance. This is the **prim
 #### Example
 
 ```javascript
-import { GDB } from "gdb-p2p"
-import * as rbac from "gdb-p2p/dist/rbac.min.js"
+import { GDB } from "genosdb"
+import * as rbac from "genosdb/dist/rbac.min.js"
 
 const db = new GDB("myAppDB")
 
@@ -382,7 +382,7 @@ _Note: `customRoles` expects an object structured like `{ roleName: { can: ['per
 #### Custom Roles Configuration Example
 
 ```javascript
-// import { setCustomRoles } from "gdb-p2p/dist/rbac.min.js"; // Example import path
+// import { setCustomRoles } from "genosdb/dist/rbac.min.js"; // Example import path
 
 const myAppRoles = {
   superadmin: { can: ["assignRole", "deleteAny"], inherits: ["admin"] },
