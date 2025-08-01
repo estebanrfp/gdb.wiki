@@ -60,7 +60,7 @@ RBAC Module (Role-Based Access Control):
 - Data writing (write)
 - Data reading (read)
 
-This RBAC system adds a robust layer of security and access control to GenosDB, enabling granular permission management and decentralized authentication through Metamask.
+This RBAC system adds a robust layer of security and access control to GenosDB, enabling granular permission management and WebAuthn authentication, a web standard that enables users to authenticate on websites using methods more secure than traditional passwords—such as biometric data (fingerprints, facial recognition) or physical security keys.
 
 Technical Implementation Details:
 
