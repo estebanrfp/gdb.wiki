@@ -48,7 +48,7 @@ To mitigate the risk of invalid state propagation during full graph synchronizat
 
 **Conclusion:**
 
-Security in GDB is multi-layered, combining the robustness of public-key cryptography and WebAuthn for user authentication with a flexible RBAC system for action authorization. Digital signatures ensure the authenticity and integrity of operations on the P2P network. Permission validations are applied to individual operations and, 최대한 (as much as possible/to the extent possible), to full state synchronization, aiming for a balance between security, performance, and the characteristics of a distributed, eventually consistent system.
+Security in GDB is multi-layered, combining the robustness of public-key cryptography and WebAuthn for user authentication with a flexible RBAC system for action authorization. Digital signatures ensure the authenticity and integrity of operations on the P2P network. Permission validations are applied to individual operations and, (as much as possible/to the extent possible), to full state synchronization, aiming for a balance between security, performance, and the characteristics of a distributed, eventually consistent system.
 
 **Live Demo / Testbed:**
 
