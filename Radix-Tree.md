@@ -7,8 +7,8 @@ This implementation provides a robust and efficient solution for managing a **Ra
 ### **Install**
 ```javascript
 // Import the GenosDB class from your file
-import { GDB } from "gdb-p2p";
-import { withRadixIndex } from "gdb-p2p/radixIndex.min.js";
+import { GDB } from "genosdb";
+import { withRadixIndex } from "genosdb/radixIndex.min.js";
 
 // Create an instance of GenosDB
 const db = new GDB("myDatabase");
