@@ -19,8 +19,8 @@ Geolocation operators allow you to filter nodes based on their geographic coordi
 ## Installl
 
 ```javascript
-import { GDB } from "gdb-p2p";
-import { withGeolocationOperators } from "gdb-p2p/GeolocationOperators.js";
+import { GDB } from "genosdb";
+import { withGeolocationOperators } from "genosdb/GeolocationOperators.js";
 
 // Create an instance of GenosDB
 const db = new GDB("myDatabase");
