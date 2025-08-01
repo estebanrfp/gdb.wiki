@@ -6,7 +6,7 @@
 2. Data Structure:
 - Graph-oriented database implementation
 - Nodes with unique IDs storing values and edges
-- Inverted index for efficient value-based search
+- Inverted index module for efficient value-based search
 
 3. Main Functionalities:
 - CRUD operations (put, get, remove)
