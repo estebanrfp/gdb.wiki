@@ -59,6 +59,10 @@ A textarea that syncs content in real-time with GenosDB.
 ### [Tic Tac Toe Game](https://estebanrfp.github.io/gdb/examples/tictactoc.html)
 A Tic Tac Toe game using GenosDB for real-time player synchronization.
 
+
+### [Real-Time Video Room](https://estebanrfp.github.io/gdb/examples/videoStreaming.html)
+A real-time peer-to-peer video streaming app using GenosDB’s room feature. Supports webcam broadcasting, automatic peer discovery, and live video playback between multiple users in the same session.
+
 ---
 
 ## RBAC Security Examples
