@@ -11,8 +11,11 @@ This page showcases various examples demonstrating GenosDB's capabilities. It's 
 
 These are simple, typically single-file demonstrations designed to illustrate core GenosDB functionalities. They are usually hosted directly from this repository's [examples](https://github.com/estebanrfp/gdb/tree/main/examples) directory.
 
-### [To-Do List](https://estebanrfp.github.io/gdb/examples/todolist.html)
-A simple app to manage pending tasks in realtime.
+### [To-Do List (Basic)](https://estebanrfp.github.io/gdb/examples/todolist.html)
+A simple real-time app to manage pending tasks. Ideal as a minimal example.
+
+### [To-Do List (Advanced)](https://estebanrfp.github.io/gdb/examples/todolist-advanced.html)
+A complete task management app, featuring real-time syncing, task filtering (all/active/completed), inline editing, persistent storage, and a clean responsive UI. Ideal for showcasing reactive CRUD operations.
 
 ### [Status List](https://estebanrfp.github.io/gdb/examples/status-lists.html)
 This example demonstrates running Multiple, query-filtered db.map() listeners in real-time.
