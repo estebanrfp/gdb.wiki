@@ -14,7 +14,7 @@ These are simple, typically single-file demonstrations designed to illustrate co
 ### [Basic To-Do List](https://estebanrfp.github.io/gdb/examples/todolist.html)
 A simple real-time app to manage pending tasks. Ideal as a minimal example.
 
-### [Advanced To-Do List](https://estebanrfp.github.io/gdb/examples/todolist-advanced.html)
+### [Advanced To-Do List](https://estebanrfp.github.io/gdb/examples/advanced-todolist.html)
 A complete task management app, featuring real-time syncing, task filtering (all/active/completed), inline editing, persistent storage, and a clean responsive UI. Ideal for showcasing reactive CRUD operations.
 
 ### [Status List](https://estebanrfp.github.io/gdb/examples/status-lists.html)
