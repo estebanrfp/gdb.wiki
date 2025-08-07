@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.3] - 2025‑08‑08
+
+### 🚀 Features & Enhancements
+
+* **Added `relayUrls` option to `GDB` constructor** — Enables users to specify a custom list of secure WebSocket relay URLs (Nostr). When provided, these relays fully override GenosDB’s default relay configuration and disable relay redundancy.
+
 ## [0.4.2] - 2025-08-08
 
 ### 🐛 Bug Fixes & Security Improvements
