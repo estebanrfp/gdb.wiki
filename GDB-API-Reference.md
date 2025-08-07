@@ -50,6 +50,15 @@ const db = new GDB("my-db")
 const secureDb = new GDB("secure-db", { password: "secret" })
 ```
 
+#### `relayUrls` (opcional)
+
+To specify custom relays for Nostr when initializing the database:
+
+```javascript
+const db = new GDB("my-db", {
+  relayUrls: ["wss://relay1.example.com", "wss://relay2.example.com"]
+});
+
 ---
 
 ## 🧩 Core Methods
