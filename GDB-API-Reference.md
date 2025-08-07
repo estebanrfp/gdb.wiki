@@ -36,6 +36,8 @@ Initializes a new database instance.
   - `name` `{string}` – Database name (used for local storage or sync).
   - `options` `{Object}` _(optional)_:
     - `password` `{string}` – Optional encryption key.
+    - `relayUrls {string[]}` - Optional – Custom list of secure WebSocket relay URLs (for Nostr). When provided, this replaces the default relay list and overrides relayRedundancy.
+
 - **Returns**: `GDB` instance.
 
 #### Initialize without a password
