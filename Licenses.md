@@ -4,7 +4,15 @@ This project includes third-party dependencies with the following licenses:
 
 ---
 
-### 1. @msgpack/msgpack
+### 1. @noble/curves
+
+- **License**: [MIT License](https://opensource.org/licenses/MIT)
+- **Source**: [GitHub Repository](https://github.com/paulmillr/noble-curves)
+- **Full text**: [licenses/noble-curves-license.txt](licenses/noble-curves-license.txt)
+
+---
+
+### 2. @msgpack/msgpack
 
 - **License**: [BSD 3-Clause](https://opensource.org/licenses/BSD-3-Clause)
 - **Source**: [GitHub Repository](https://github.com/msgpack/msgpack-javascript)
@@ -12,7 +20,7 @@ This project includes third-party dependencies with the following licenses:
 
 ---
 
-### 2. pako
+### 3. pako
 
 - **License**: [MIT License](https://opensource.org/licenses/MIT)
 - **Source**: [GitHub Repository](https://github.com/nodeca/pako)
@@ -20,11 +28,11 @@ This project includes third-party dependencies with the following licenses:
 
 ---
 
-### 3. trystero
+### 4. ethers
 
 - **License**: [MIT License](https://opensource.org/licenses/MIT)
-- **Source**: [GitHub Repository](https://github.com/trystero/trystero)
-- **Full text**: [licenses/trystero-license.txt](licenses/trystero-license.txt)
+- **Source**: [GitHub Repository](https://github.com/ethers-io/ethers.js)
+- **Full text**: [licenses/ethers-license.txt](licenses/ethers-license.txt)
 
 ---
 
