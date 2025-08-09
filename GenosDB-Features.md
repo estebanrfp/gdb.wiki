@@ -1,6 +1,6 @@
 1. Storage and Synchronization:
 - Uses OPFS (Origin Private File System) for local storage
-- Real-time P2P synchronization using Trystero
+- Real-time P2P synchronization using GenosRTC internal module
 - Offline support with automatic sync when back online
 
 2. Data Structure:
@@ -70,7 +70,7 @@ Technical Implementation Details:
 - SHA-256 hash generation for unique IDs
 
 2. Synchronization:
-- P2P synchronization using Trystero
+- P2P synchronization using GenosRTC internal module
 - OPFS storage integration
 - Conflict resolution mechanism
 - Real-time change propagation
