@@ -142,7 +142,7 @@ The order of these arguments does not matter.
 - **Arguments (`...args`)**:
 
   - `options` `{Object}` _(optional)_ – Configuration for the query. If an object is passed, its properties will be merged with the default query options.
-    - `query` `{Object}` – MongoDB-style filter. Defaults to {} (all nodes). Supports advanced operators, including the recursive $edge operator for graph traversal.
+    - `query` `{Object}` – MongoDB-style filter. Defaults to `{}` (all nodes). Supports advanced operators, including the recursive `$edge` operator for graph traversal.
     - `field` `{string}` _(optional)_ – Sort field.
     - `order` `{string}` _(optional)_ – `'asc'` | `'desc'`. Defaults to `'asc'`.
     - `$limit` `{number}` _(optional)_ – Limit the number of results.
@@ -172,6 +172,30 @@ The order of these arguments does not matter.
   - `results`: `Array<Object>` – An array of nodes that match the query at the time of the call. Each node object includes `id`, `value`, `edges`, and `timestamp`.
 
   - `unsubscribe`: `Function` _(optional)_ – If real-time mode is active, this function is provided to stop listening for updates. Calling it will remove the real-time listener.
+
+---
+
+#### Recursive Graph Traversal Queries with the `$edge` Operator
+
+This is one of the most powerful features of GenosDB, enabling you to query nodes based on their relationships to other nodes. The `$edge` operator allows you to perform complex, multi-hop graph traversals within a single, declarative query.
+
+##### Basic Syntax
+
+The operator filters source nodes by checking if they have a link to a `target` node that matches a sub-query.
+
+```javascript
+// Find all 'Post' nodes that are linked to a 'User' with the status "banned"
+const { results } = await db.map({
+  query: {
+    type: 'Post',
+    $edge: {
+      target: {
+        type: 'User',
+        status: 'banned'
+      }
+    }
+  }
+});
 
 ```js
 // --- Static Query ---
