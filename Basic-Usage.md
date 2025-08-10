@@ -183,7 +183,7 @@ console.log(results); // Array of filtered and sorted nodes
 
 ---
 
-#### ** Query with Graph Traversal ($edge)**
+#### **7 Query with Graph Traversal ($edge)**
 
 This is one of the most powerful features of the query engine. The $edge operator transforms a query into a Recursive Graph Traversal. It uses the initial matching nodes as starting points to explore their entire descendant tree, returning all descendant nodes that match a specific sub-query.
 
