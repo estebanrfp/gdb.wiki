@@ -142,7 +142,7 @@ The order of these arguments does not matter.
 - **Arguments (`...args`)**:
 
   - `options` `{Object}` _(optional)_ – Configuration for the query. If an object is passed, its properties will be merged with the default query options.
-    - `query` `{Object}` – MongoDB-style filter. Defaults to `{}` (all nodes).
+    - `query` `{Object}` – MongoDB-style filter. Defaults to {} (all nodes). Supports advanced operators, including the recursive $edge operator for graph traversal.
     - `field` `{string}` _(optional)_ – Sort field.
     - `order` `{string}` _(optional)_ – `'asc'` | `'desc'`. Defaults to `'asc'`.
     - `$limit` `{number}` _(optional)_ – Limit the number of results.
