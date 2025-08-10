@@ -11,12 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🚀 Features & Major Enhancements
 
-*   **Introduced Deep Relational Queries (`$edge` operator):** A powerful, recursive `$edge` operator has been added to the query engine, enabling complex, multi-hop graph traversals. Users can now filter nodes based on the properties of other nodes, regardless of their relational distance, all within a single, declarative query.
-*   **Moved Graph Traversal Logic to the Engine:** This fundamentally enhances querying capabilities by moving complex traversal logic from the client-side application into the database engine itself. This simplifies application code, reduces the potential for errors, and improves data retrieval efficiency for relational lookups.
+*   **Introduced Recursive Graph Traversal Queries:** The query engine has been fundamentally enhanced with the new, recursive `$edge` operator. This powerful feature allows you to use an initial query to find starting points, then explore the entire descendant graph to return a complete list of all connected nodes that match a powerful sub-query. It resolves complex, multi-hop traversal logic within a single, declarative statement, eliminating the need for manual, client-side lookups.
 
 ### Changed
 
-*   **Internal Query Engine Architecture:** The core query processor has been refactored to support recursive filter contexts. This architectural change allows operators to access the full graph state during evaluation, which is the foundation for executing deep relational queries.
+*   **Internal Query Engine Architecture:** The core query processor has been re-architected to natively support recursive graph traversal. This architectural enhancement allows the query engine to evaluate and follow relational paths, making the new `$edge` operator possible within the `.map()` method.
 
 ## [0.4.3] - 2025‑08‑09
 
