@@ -182,28 +182,34 @@ console.log(results); // Array of filtered and sorted nodes
 ```
 
 ---
----
 
-#### **7. Query with Graph Traversal (`$edge`)**
+#### ** Query with Graph Traversal ($edge)**
 
-This is one of the most powerful features of the query engine, allowing you to perform **Recursive Graph Traversal Queries**. You can filter nodes based on the properties of the nodes they are connected to, all within a single query.
+This is one of the most powerful features of the query engine. The $edge operator transforms a query into a Recursive Graph Traversal. It uses the initial matching nodes as starting points to explore their entire descendant tree, returning all descendant nodes that match a specific sub-query.
 
 ```javascript
-// Find all 'Post' nodes that are linked to a 'User' with the status "banned"
+// From the "Perez" family node, find all descendants (children, grandchildren, etc.)
+// who are of type "Person" and older than 18.
 const { results } = await db.map({
   query: {
-    type: 'Post',
+    // 1. Find the starting point
+    type: 'Family',
+    name: 'Perez',
+
+    // 2. Start the traversal and filter descendants
     $edge: {
-      target: {
-        type: 'User',
-        status: 'banned'
-      }
+      type: 'Person',
+      age: { $gt: 18 }
     }
   }
 });
 
-// The result will only contain the posts written by banned users.
-console.log(results); 
+// `results` will be an array of all descendants matching the $edge sub-query.
+console.log(results);
+```
+
+How it works: The query first finds the "Perez" family node. Then, the $edge operator initiates a traversal from it, exploring all connected nodes and their connections. It returns a final list of every node encountered during the traversal that matches { type: 'Person', age: { $gt: 18 } }.
+For more details on nested queries and advanced usage, see the full [.map() Method Documentation](https://www.google.com/url?sa=E&q=%23link-to-your-full-map-docs).
 
 ----
 
