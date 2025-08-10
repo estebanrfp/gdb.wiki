@@ -209,7 +209,7 @@ console.log(results);
 ```
 
 How it works: The query first finds the "Perez" family node. Then, the $edge operator initiates a traversal from it, exploring all connected nodes and their connections. It returns a final list of every node encountered during the traversal that matches { type: 'Person', age: { $gt: 18 } }.
-For more details on nested queries and advanced usage, see the full [.map() Method Documentation](https://www.google.com/url?sa=E&q=%23link-to-your-full-map-docs).
+For more details on nested queries and advanced usage, see the full [.map() Method Documentation](https://github.com/estebanrfp/gdb/wiki/.map()).
 
 ----
 
