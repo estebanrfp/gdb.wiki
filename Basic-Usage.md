@@ -182,8 +182,32 @@ console.log(results); // Array of filtered and sorted nodes
 ```
 
 ---
+---
 
-#### **7. Query with Pagination**
+#### **7. Query with Graph Traversal (`$edge`)**
+
+This is one of the most powerful features of the query engine, allowing you to perform **Recursive Graph Traversal Queries**. You can filter nodes based on the properties of the nodes they are connected to, all within a single query.
+
+```javascript
+// Find all 'Post' nodes that are linked to a 'User' with the status "banned"
+const { results } = await db.map({
+  query: {
+    type: 'Post',
+    $edge: {
+      target: {
+        type: 'User',
+        status: 'banned'
+      }
+    }
+  }
+});
+
+// The result will only contain the posts written by banned users.
+console.log(results); 
+
+----
+
+#### **8. Query with Pagination**
 
 Use `$after` or `$before` for paginated results.
 
