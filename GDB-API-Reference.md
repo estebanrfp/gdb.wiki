@@ -175,27 +175,53 @@ The order of these arguments does not matter.
 
 ---
 
-#### Recursive Graph Traversal Queries with the `$edge` Operator
+### Recursive Graph Traversal Queries with the `$edge` Operator
 
-This is one of the most powerful features of GenosDB, enabling you to query nodes based on their relationships to other nodes. The `$edge` operator allows you to perform complex, multi-hop graph traversals within a single, declarative query.
+This is one of the most powerful features of GenosDB. The `$edge` operator transforms a standard query into a **graph exploration tool**. It uses the initial matching nodes as starting points to traverse their entire descendant tree (children, grandchildren, and so on), returning a final, flat list of all descendant nodes that match the specified criteria.
 
-##### Basic Syntax
+This allows you to perform complex, multi-hop graph traversals within a single, declarative query.
 
-The operator filters source nodes by checking if they have a link to a `target` node that matches a sub-query.
+##### How It Works
+
+A query with `$edge` has two logical parts:
+
+1.  **The Starting Point Query:** The main part of the query object (`type`, `name`, etc.) is used to find the node(s) from which the traversal will begin.
+2.  **The Descendant Filter:** The object provided as the value for `$edge` is a sub-query that will be applied to **every single node** found during the exploration of the descendant tree.
+
+The final result of `db.map()` will be an array of the descendant nodes that matched the `$edge` sub-query, not the starting nodes.
+
+##### Syntax and Example
 
 ```javascript
-// Find all 'Post' nodes that are linked to a 'User' with the status "banned"
+// From a 'Folder' node named 'Documents', find all descendant 'File' nodes
+// that are either images or have a size greater than 1024 bytes.
+
 const { results } = await db.map({
   query: {
-    type: 'Post',
+    // 1. This part finds the starting point(s) for the traversal.
+    type: 'Folder',
+    name: 'Documents',
+
+    // 2. This operator starts the exploration from the found folder(s).
     $edge: {
-      target: {
-        type: 'User',
-        status: 'banned'
-      }
+      // 3. This sub-query is applied to EVERY descendant.
+      // It can use any operator, including logical ones.
+      type: 'File',
+      $or: [
+        { extension: 'jpg' },
+        { size: { $gt: 1024 } }
+      ]
     }
   }
 });
+
+// `results` will be an array containing only the File nodes that matched the
+// $or condition, regardless of their depth in the folder structure.
+console.log(results);
+```
+
+This approach gives you complete control to pinpoint specific nodes within complex, nested structures, making it an essential tool for any graph-based application.
+
 
 ```js
 // --- Static Query ---
