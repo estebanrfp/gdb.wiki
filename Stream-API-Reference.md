@@ -1,6 +1,6 @@
-### `joinRoom`
+### `join`
 
-Adds the local user to a room, allowing other peers in the same namespace to open communication channels and send events. Calling `joinRoom()` multiple times with the same namespace will return the same room instance.
+Adds the local user to a room, allowing other peers in the same namespace to open communication channels and send events. Calling `join()` multiple times with the same namespace will return the same room instance.
 
 ---
 
