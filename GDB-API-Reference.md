@@ -355,7 +355,7 @@ db.room.on('stream:add', (stream, peerId) => {
 });
 ```
 
-> For more details and advanced options, please refer to the complete **GenosRTC API Reference** documentation.
+> For more details and advanced options, please refer to the complete **[GenosRTC API Reference](https://github.com/estebanrfp/gdb/wiki/GenosRTC-API-Reference)** documentation.
 
 ---
 
