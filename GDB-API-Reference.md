@@ -324,7 +324,7 @@ Create a named channel to send and receive data like chat messages or game state
 const cursorChannel = db.room.channel('cursor-positions');
 
 // Listen for data from other peers
-cursorChannel.on('complete', (position, peerId) => {
+cursorChannel.on('message', (position, peerId) => {
   console.log(`Peer ${peerId} moved their cursor to:`, position);
   // Example: update cursor position in the UI
 });
