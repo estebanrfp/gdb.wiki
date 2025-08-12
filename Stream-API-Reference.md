@@ -1,305 +1,149 @@
-### `join`
+# GenosRTC API Reference
 
-Adds the local user to a room, allowing other peers in the same namespace to open communication channels and send events. Calling `join()` multiple times with the same namespace will return the same room instance.
-
----
-
-## Parameters
-
-### 1. **`config`** *(Configuration Object)*
-Contains the following keys:
-
-- **`appId`** *(required)*  
-  A unique string identifying your app.  
-
-- **`password`** *(optional)*  
-  A string to encrypt session descriptions via AES-GCM as they pass through the peering medium.  
-  - If not set, session descriptions will be encrypted with a key derived from the `appId` and room name.  
-  - A custom password must match between all peers in the room for them to connect.
-
-- **`relayUrls`** *(Nostr)*  
-  Custom list of URLs to bootstrap P2P connections:  
-  - For Nostr: relays.  
-  > These must support secure WebSocket connections.
-
-- **`relayRedundancy`** *(Nostr)*  
-  An integer specifying how many torrent trackers to connect to simultaneously in case some fail.  
-  > Passing a `relayUrls` option will cause this option to be ignored.
-
-- **`rtcConfig`** *(optional)*  
-  Specifies a custom `RTCConfiguration` for all peer connections.
-
-- **`turnConfig`** *(optional)*  
-  Specifies a custom list of TURN servers to use (see Connection Issues section). Each item in the list should correspond to an ICE server config object.  
-  > When passing a TURN config like this, GDB default STUN servers will also be used. To override this and use both custom STUN and TURN servers, pass the config via the `rtcConfig.iceServers` option instead.
-
-### 2. **`roomId`** *(string)*  
-A string to namespace peers and events within a room.
-
-### 3. **`onError(details)`** *(optional)*  
-A callback function that will be called if the room cannot be joined due to an incorrect password.  
-- `details` is an object containing `appId`, `roomId`, `peerId`, and `error` describing the error.
-
-Returns an object with the following methods:
-
-# Room Management and Peer Communication
-
-## `leave()`
-Remove local user from room and unsubscribe from room events.
+Every `GDB` instance includes a powerful internal P2P module called **GenosRTC**. This module is exposed via the `db.room` object and provides a high-level API for real-time peer-to-peer (P2P) communication using WebRTC. It is designed for sending data streams, audio, and video directly between users' browsers in a decentralized manner.
 
 ---
 
-## `getPeers()`
-Returns a map of `RTCPeerConnections` for the peers present in the room (excluding the local user). The keys of this object are the respective peers' IDs.
+## Getting Started
 
----
-
-## `addStream(stream, [targetPeers], [metadata])`
-Broadcasts a media stream to other peers.
-
-- **`stream`**  
-  A `MediaStream` containing audio and/or video to send to peers in the room.
-
-- **`targetPeers`** *(optional)*  
-  If specified, the stream is sent only to the target peer ID (string) or list of peer IDs (array).
-
-- **`metadata`** *(optional)*  
-  Additional metadata (any serializable type) to be sent with the stream. Useful when sending multiple streams so recipients can distinguish between them (e.g., webcam vs. screen capture).  
-  > To broadcast a stream to all peers with metadata, pass `null` as the second argument.
-
----
-
-## `removeStream(stream, [targetPeers])`
-Stops sending a previously sent media stream to other peers.
-
-- **`stream`**  
-  A previously sent `MediaStream` to stop sending.
-
-- **`targetPeers`** *(optional)*  
-  If specified, the stream is removed only from the target peer ID (string) or list of peer IDs (array).
-
----
-
-## `addTrack(track, stream, [targetPeers], [metadata])`
-Adds a new media track to an existing stream.
-
-- **`track`**  
-  A `MediaStreamTrack` to add to an existing stream.
-
-- **`stream`**  
-  The target `MediaStream` to attach the new track to.
-
-- **`targetPeers`** *(optional)*  
-  If specified, the track is sent only to the target peer ID (string) or list of peer IDs (array).
-
-- **`metadata`** *(optional)*  
-  Additional metadata (any serializable type) to be sent with the track. See `addStream()` metadata notes for more details.
-
----
-
-## `removeTrack(track, stream, [targetPeers])`
-Removes a media track from a stream.
-
-- **`track`**  
-  The `MediaStreamTrack` to remove.
-
-- **`stream`**  
-  The `MediaStream` the track is attached to.
-
-- **`targetPeers`** *(optional)*  
-  If specified, the track is removed only from the target peer ID (string) or list of peer IDs (array).
-
----
-
-## `replaceTrack(oldTrack, newTrack, stream, [targetPeers])`
-Replaces a media track with a new one.
-
-- **`oldTrack`**  
-  The `MediaStreamTrack` to remove.
-
-- **`newTrack`**  
-  A `MediaStreamTrack` to attach.
-
-- **`stream`**  
-  The `MediaStream` the `oldTrack` is attached to.
-
-- **`targetPeers`** *(optional)*  
-  If specified, the track is replaced only for the target peer ID (string) or list of peer IDs (array).
-
----
-
-## `onPeerJoin(callback)`
-Registers a callback function that will be called when a peer joins the room. If called more than once, only the latest callback registered is ever called.
-
-- **`callback(peerId)`**  
-  Function to run whenever a peer joins, called with the peer's ID.
-
-**Example:**
-```javascript
-db.room.onPeerJoin((peerId) => {
-  console.log(`Peer joined: ${peerId}`);
-});
-```
-
-## `onPeerLeave(callback)`
-Registers a callback function that will be called when a peer leaves the room. If called more than once, only the latest callback registered will be executed.
-
-- **`callback(peerId)`**  
-  Function to run whenever a peer leaves, called with the peer's ID.
-
-**Example:**
-```javascript
-db.room.onPeerLeave((peerId) => {
-  console.log(`${peerId} left`);
-});
-```
-## `onPeerStream(callback)`
-Registers a callback function that will be called when a peer sends a media stream. If called more than once, only the latest callback registered will be executed.
-
-- **`callback(stream, peerId, metadata)`**  
-  Function to run whenever a peer sends a media stream. It is called with the peer's `stream`, `peerId`, and optional `metadata` (see `addStream()` above for details).
-
-**Example:**
-```javascript
-db.room.onPeerStream((stream, peerId) => {
-  console.log(`Got stream from ${peerId}`, stream);
-});
-```
-## `onPeerTrack(callback)`
-Registers a callback function that will be called when a peer sends a media track. If called more than once, only the latest callback registered will be executed.
-
-- **`callback(track, stream, peerId, metadata)`**  
-  Function to run whenever a peer sends a media track. It is called with the peer's `track`, attached `stream`, `peerId`, and optional `metadata` (see `addTrack()` above for details).
-
-**Example:**
-```javascript
-db.room.onPeerTrack((track, stream, peerId) => {
-  console.log(`Got track from ${peerId}`, track);
-});
-```
-
-# `makeAction(actionId)`
-
-Listen for and send custom data actions.
-
-- **`actionId`**  
-  A string to register this action consistently among all peers.  
-
-Returns an array of three functions:  
-
----
-
-## 1. **Sender**
-Sends data to peers and returns a promise that resolves when all target peers are finished receiving the data.
-
-### Parameters:
-- **`data`**  
-  Any value to send (primitive, object, binary). Serialization and chunking are handled automatically. Binary data (e.g., `Blob`, `TypedArray`) is received by other peers as an `ArrayBuffer`.
-
-- **`targetPeers`** *(optional)*  
-  - A peer ID (string),  
-  - An array of peer IDs, or  
-  - `null` (indicating sending to all peers in the room).
-
-- **`metadata`** *(optional)*  
-  If the data is binary, you can send an optional metadata object describing it (see **Binary metadata**).
-
-- **`onProgress`** *(optional)*  
-  A callback function called as every chunk for every peer is transmitted. The function is called with:  
-  - A value between `0` and `1` (progress percentage).  
-  - A `peerId`.  
-  > See **Progress updates** for an example.
-
----
-
-## 2. **Receiver**
-Registers a callback function that runs when data for this action is received from other peers.
-
-### Parameters:
-- **`data`**  
-  The value transmitted by the sending peer. Deserialization is handled automatically (e.g., a number will be received as a number, an object as an object, etc.).
-
-- **`peerId`**  
-  The ID string of the sending peer.
-
-- **`metadata`** *(optional)*  
-  Optional metadata object supplied by the sender if the data is binary (e.g., a filename).
-
----
-
-## 3. **Progress Handler**
-Registers a callback function that runs when partial data is received from peers. Useful for tracking large binary transfers.
-
-### Parameters:
-- **`percent`**  
-  A number between `0` and `1` indicating the percentage complete of the transfer.
-
-- **`peerId`**  
-  The ID string of the sending peer.
-
-- **`metadata`** *(optional)*  
-  Optional metadata object supplied by the sender.
-
----
-
-## Example:
+To use the P2P functionalities, simply import and instantiate `GDB`. The GenosRTC API is automatically available via the `db.room` object on your database instance.
 
 ```javascript
-const [sendCursor, getCursor] = db.room.makeAction('cursormove');
+// 1. Import GDB
+import { GDB } from './dist/index.js'; // Adjust the path according to your project
 
-// Send cursor position on mouse move
-window.addEventListener('mousemove', (e) => {
-  sendCursor([e.clientX, e.clientY]);
+// 2. Create a GDB instance
+// The database name also serves as the room ID.
+const db = new GDB('my-chat-room', {
+  // Configuration options for the P2P network (optional)
+  password: 'secret-key', // Encrypts signaling data
+  relayUrls: ['wss://relay.example.com'] // Nostr relays for peer discovery
 });
 
-// Update peer cursor positions
-getCursor(([x, y], peerId) => {
-  const peerCursor = cursorMap[peerId];
-  peerCursor.style.left = x + 'px';
-  peerCursor.style.top = y + 'px';
-});
+// 3. Access the room object
+const room = db.room;
+
+console.log('GenosRTC is ready for P2P communication!');
 ```
-# `ping(peerId)`
-
-Measures the latency to a specific peer by calculating the round-trip time.
-
-- **`peerId`**  
-  The ID string of the target peer.
-
-Returns a promise that resolves to the round-trip time in milliseconds.
 
 ---
 
-## Example:
+## The `db.room` API
 
+The `db.room` object is your main interface for all P2P interactions powered by GenosRTC.
+
+### Event Handling
+
+Listen to room events to know when peers join or leave, and when they send media streams.
+
+#### `db.room.on(eventName, callback)`
+
+Registers a callback function for a specific event.
+
+- **`eventName`** `{string}`: The name of the event (`'peer:join'`, `'peer:leave'`, `'stream:add'`).
+- **`callback`** `{Function}`: The function to execute.
+
+**Available Events:**
+
+- **`peer:join`**: Fires when a new peer joins the room.
+  - **Callback:** `(peerId: string) => void`
+  ```javascript
+  db.room.on('peer:join', (peerId) => {
+    console.log(`Peer ${peerId} has joined.`);
+  });
+  ```
+
+- **`peer:leave`**: Fires when a peer disconnects.
+  - **Callback:** `(peerId: string) => void`
+  ```javascript
+  db.room.on('peer:leave', (peerId) => {
+    console.log(`Peer ${peerId} has left.`);
+  });
+  ```
+
+- **`stream:add`**: Fires when a peer sends a `MediaStream` (audio/video).
+  - **Callback:** `(stream: MediaStream, peerId: string, metadata?: any) => void`
+  ```javascript
+  db.room.on('stream:add', (stream, peerId) => {
+    console.log(`Receiving stream from ${peerId}.`);
+    // Logic to display the video/audio in the UI
+  });
+  ```
+
+---
+
+### Data Channels
+
+Data channels are perfect for sending messages, coordinates, game states, or any kind of custom information.
+
+#### `db.room.channel(type)`
+
+Creates or connects to a named data channel. This is the recommended way to send structured data.
+
+- **`type`** `{string}`: A unique identifier for the channel.
+- **Returns**: A `channel` object.
+
+#### `channel.send(data, targets?)`
+
+Sends data through the channel.
+
+- **`data`**: Any serializable data (JSON, string, binary).
+- **`targets`** `{string | string[]}`: *(Optional)* A single peer ID or an array of peer IDs. If omitted, sends to all.
+
+#### `channel.on('complete', callback)`
+
+Registers a callback to receive complete messages.
+
+- **Callback:** `(data, peerId) => void`
+
+**Data Channel Example (Chat):**
 ```javascript
-// Log round-trip time every 2 seconds
-db.room.onPeerJoin((peerId) => {
-  setInterval(async () => {
-    console.log(`Took ${await db.room.ping(peerId)}ms`);
-  }, 2000);
+const chatChannel = db.room.channel('chat-messages');
+
+// Listen for incoming messages
+chatChannel.on('complete', (message, peerId) => {
+  console.log(`${peerId} says: ${message.text}`);
 });
+
+// Send a message to everyone
+chatChannel.send({ text: 'Hello, everyone!' });
 ```
-# `selfId`
-
-A unique ID string that other peers will use to identify the local user globally across rooms.
 
 ---
 
-# `getRelaySockets()`
+### Media Streams (Audio/Video)
 
-*(Nostr)*  
-Returns an object where relay URLs are mapped to their corresponding WebSocket connections. This can be useful for checking the state of the user's connection to the relays and handling any connection failures.
+Methods for managing the sending of `MediaStream` objects.
 
----
+- **`db.room.addStream(stream, targets?, meta?)`**: Sends your `MediaStream` (e.g., from a webcam) to peers.
+- **`db.room.removeStream(stream, targets?)`**: Stops sending a stream.
+- **`db.room.replaceTrack(oldTrack, newTrack, stream, targets?)`**: Replaces a track in a stream (e.g., to switch cameras or mute/unmute).
 
-## Example:
-
+**Video Streaming Example:**
 ```javascript
-console.log(.getRelaySockets());
-// => {
-//  "wss://tracker.webtorrent.dev": WebSocket,
-//  "wss://tracker.openwebtorrent.com": WebSocket
-// }
+async function startWebcam() {
+  try {
+    const localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    
+    // Display your local video (optional)
+    // const selfVideo = document.getElementById('self-video');
+    // selfVideo.srcObject = localStream;
+
+    // Send your stream to everyone in the room
+    db.room.addStream(localStream);
+
+  } catch (err) {
+    console.error('Error accessing webcam:', err);
+  }
+}
+
+startWebcam();
 ```
 
+---
+
+### Room & Peer Management
+
+- **`db.room.leave()`**: Disconnects the local user from the room and all peers.
+- **`db.room.getPeers()`**: Returns a `Map` of the active `RTCPeerConnection` objects, keyed by `peerId`.
+- **`db.room.ping(peerId)`**: Measures the latency (in ms) to a specific peer. Returns a promise that resolves with the round-trip time.
