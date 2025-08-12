@@ -282,33 +282,80 @@ await db.clear()
 
 ---
 
-### Listen for events example
+### GenosRTC API Reference
 
-```js
-const [sendCursor, getCursor] = room.makeAction('cursormove')
+Every `GDB` instance includes a `db.room` object, powered by the internal **GenosRTC** module, for real-time peer-to-peer communication.
 
-window.addEventListener('mousemove', e => sendCursor([e.clientX, e.clientY]))
+The `db.room` object allows you to handle peer connections, send data, and stream audio/video directly between users.
 
-getCursor(([x, y], peerId) => {
-  const peerCursor = cursorMap[peerId]
-  peerCursor.style.left = x + 'px'
-  peerCursor.style.top = y + 'px'
-})
+#### Key Concepts
+
+- **Joining a Room**: A room is automatically created and joined when you instantiate `GDB`. The database name serves as the room identifier.
+- **Events**: Use `db.room.on(eventName, callback)` to react to events.
+- **Data Channels**: Use `db.room.channel(type)` to send and receive any kind of data.
+- **Media Streams**: Use `db.room.addStream(stream)` to send audio or video.
+
+---
+
+#### Handling Peer Connections
+
+Listen for peers joining or leaving the room.
+
+```javascript
+// A peer joins the room
+db.room.on('peer:join', (peerId) => {
+  console.log(`Peer ${peerId} has joined.`);
+});
+
+// A peer leaves the room
+db.room.on('peer:leave', (peerId) => {
+  console.log(`Peer ${peerId} has left.`);
+});
 ```
 
-#### Listen for peers joining the room:
-```js
-db.room.onPeerJoin(peerId => console.log(`${peerId} joined`));
-```
-#### Listen for peers leaving the room:
-```js
-db.room.onPeerLeave(peerId => console.log(`${peerId} left`))
-```
-#### Listen for peers sending their audio/video streams:
+---
 
-```js
-db.room.onPeerStream((stream, peerId) => (peerElements[peerId].video.srcObject = stream))
+#### Sending & Receiving Data
+
+Create a named channel to send and receive data like chat messages or game states.
+
+```javascript
+// Create a channel for cursor positions
+const cursorChannel = db.room.channel('cursor-positions');
+
+// Listen for data from other peers
+cursorChannel.on('complete', (position, peerId) => {
+  console.log(`Peer ${peerId} moved their cursor to:`, position);
+  // Example: update cursor position in the UI
+});
+
+// Send your data to all peers
+window.addEventListener('mousemove', (e) => {
+  cursorChannel.send({ x: e.clientX, y: e.clientY });
+});
 ```
+
+---
+
+#### Streaming Audio & Video
+
+Capture the user's webcam and stream it to other peers in the room.
+
+```javascript
+// Get user's camera and microphone
+const localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+
+// Send the stream to everyone in the room
+db.room.addStream(localStream);
+
+// Listen for streams from other peers
+db.room.on('stream:add', (stream, peerId) => {
+  console.log(`Receiving a video stream from ${peerId}.`);
+  // Example: create a <video> element and attach the stream
+});
+```
+
+> For more details and advanced options, please refer to the complete **GenosRTC API Reference** documentation.
 
 ---
 
