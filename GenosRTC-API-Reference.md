@@ -1,3 +1,5 @@
+# GenosRTC API Reference
+
 Every `GDB` instance includes a powerful internal P2P module called **GenosRTC**. This module is exposed via the `db.room` object and provides a high-level API for real-time peer-to-peer (P2P) communication using WebRTC. It is designed for sending data streams, audio, and video directly between users' browsers in a decentralized manner.
 
 ---
@@ -88,9 +90,9 @@ Sends data through the channel.
 - **`data`**: Any serializable data (JSON, string, binary).
 - **`targets`** `{string | string[]}`: *(Optional)* A single peer ID or an array of peer IDs. If omitted, sends to all.
 
-#### `channel.on('complete', callback)`
+#### `channel.on('message', callback)`
 
-Registers a callback to receive complete messages.
+Registers a callback to fire when a full message is received.
 
 - **Callback:** `(data, peerId) => void`
 
@@ -99,7 +101,7 @@ Registers a callback to receive complete messages.
 const chatChannel = db.room.channel('chat-messages');
 
 // Listen for incoming messages
-chatChannel.on('complete', (message, peerId) => {
+chatChannel.on('message', (message, peerId) => {
   console.log(`${peerId} says: ${message.text}`);
 });
 
