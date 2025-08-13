@@ -362,6 +362,6 @@ db.room.on('stream:add', (stream, peerId) => {
 ## ⚠️ API Stability
 
 > This API is under active development. **Breaking changes may occur** in future versions.  
-> Check the [CHANGELOG](./CHANGELOG.md) for updates. Use at your own risk in production environments.
+> Check the [CHANGELOG](https://github.com/estebanrfp/gdb/blob/main/CHANGELOG.md) for updates. Use at your own risk in production environments.
 
 ---
