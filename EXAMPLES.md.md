@@ -35,23 +35,8 @@ A basic kanban with real-time updates.
 ### [Custom Cursor](https://estebanrfp.github.io/gdb/examples/cursor.html)
 Move your mouse cursor in realtime.
 
-### [Data Relationships](https://estebanrfp.github.io/gdb/examples/relations.html)
-Visualization of graph relations in realtime.
-
 ### [Instant Search](https://estebanrfp.github.io/gdb/examples/search.html)
 Implementation of a quick search for GDB Operator testing.
-
-### [Sandbox for Operators](https://estebanrfp.github.io/gdb/examples/sandbox.html)
-A testing environment to experiment with GDB Operators.
-
-### [Sandbox for IA Prompts inside query](https://estebanrfp.github.io/gdb/examples/sandbox-posts.html)
-A testing environment to experiment with GDB Operators and IA.
-
-### [Sandbox for IA Prompts](https://estebanrfp.github.io/gdb/examples/AIQuery.html)
-A testing environment to experiment with GDB direct prompt and IA.
-
-### [Test Links](https://estebanrfp.github.io/gdb/examples/testlinks.html)
-A tool to verify and validate the functionality of hyperlinks within the application.
 
 ### [Real-Time Paste](https://estebanrfp.github.io/gdb/examples/paste.html)
 A textarea that syncs content in real-time with GenosDB.
@@ -89,6 +74,19 @@ Experimental RBAC Security Audit Demo v2
 
 ### [RBAC P2P Secure Notes Demo](https://estebanrfp.github.io/gdb/examples/rbac-p2p-notes-demo.html)
 A single-page HTML application demonstrating secure, real-time, peer-to-peer note sharing. It utilizes GenosDB and its RBAC module for identity management, implicit client-side encryption of notes, and secure P2P data synchronization.
+
+---
+
+## GDB Tools & Testbeds
+
+### [GenosDB - Query Playground](https://estebanrfp.github.io/gdb/examples/sandbox.html)
+A testing environment to experiment with GDB Operators and IA examples
+
+### [Data Relationships](https://estebanrfp.github.io/gdb/examples/relations.html)
+Visualization of graph relations in realtime.
+
+### [Test Links](https://estebanrfp.github.io/gdb/examples/testlinks.html)
+A tool to verify and validate the functionality of hyperlinks within the application.
 
 ---
 
