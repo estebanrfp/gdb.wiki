@@ -515,7 +515,7 @@ These are utility functions primarily intended for querying the current RBAC and
 ## ⚠️ API Stability
 
 > This RBAC API is under active development alongside GDB. **Breaking changes may occur** in future versions.
-> Always consult the project's `CHANGELOG` or release notes for updates before upgrading. Use with consideration in production environments.
+> Always consult the project's [CHANGELOG](https://github.com/estebanrfp/gdb/blob/main/CHANGELOG.md) or release notes for updates before upgrading. Use with consideration in production environments.
 
 ## Usage Examples
 
