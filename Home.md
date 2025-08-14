@@ -8,7 +8,7 @@ Welcome, developers! This Wiki serves as the central hub for all documentation r
 
 ## About the Project
 
-**GDB** is a decentralized graph database designed to provide secure, efficient, and scalable data storage with role-based access control (RBAC) and peer-to-peer synchronization. It leverages technologies like **Nostr** for decentralized communication and **Metamask** for cryptographic authentication.
+**GDB** is a decentralized graph database designed to provide secure, efficient, and scalable data storage with role-based access control (RBAC) and peer-to-peer synchronization. It leverages technologies like **Nostr** for decentralized communication and **WebAuthn** for authentication.
 
 Key Features:
 - **Decentralized Storage**: Data is distributed across nodes without relying on centralized servers.
