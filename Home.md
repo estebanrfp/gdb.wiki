@@ -45,20 +45,6 @@ Additionally, if you have questions or want to discuss ideas before contributing
 
 ---
 
-## Documentation Overview
-
-Below is a list of available documentation pages:
-
-| Section                     | Description                                                                 |
-| --------------------------- | --------------------------------------------------------------------------- |
-| [Basic Usage](https://github.com/estebanrfp/gdb/wiki/Basic-Usage)            | Examples and explanations for common use cases.                            |
-| [RBAC API Reference](https://github.com/estebanrfp/gdb/wiki/RBAC-API-Reference) | Detailed reference for the Role-Based Access Control API.                 |
-| [Examples](https://github.com/estebanrfp/gdb/wiki/EXAMPLES.md)             | Practical examples contributed by the community.                          |
-| [Contributing](https://github.com/estebanrfp/gdb/blob/main/CONTRIBUTING.md)          | Guidelines for contributing to the project.                                |
-| [Licenses](https://github.com/estebanrfp/gdb/wiki/Licenses)                  | Information about third-party licenses used in the project.               |
-
----
-
 ## Questions or Feedback?
 
 If you have any questions, feedback, or need clarification, feel free to:
