@@ -33,6 +33,7 @@ import { GDB } from "genosdb"
 Initializes a new database instance.
 
 - **Parameters**:
+
   - `name` `{string}` – Database name (used for local storage or sync).
   - `options` `{Object}` _(optional)_:
     - `password` `{string}` – Optional encryption key.
@@ -58,8 +59,26 @@ To specify custom relays for Nostr when initializing the database:
 
 ```javascript
 const db = new GDB("my-db", {
-  relayUrls: ["wss://relay1.example.com", "wss://relay2.example.com"]
-});
+  relayUrls: ["wss://relay1.example.com", "wss://relay2.example.com"],
+})
+```
+
+#### `turnConfig` (opcional)
+
+Once you have a TURN server, configure GenosDB with it like this:
+
+```javascript
+const turnConfig = [
+  {
+    // single string or list of strings of URLs to access TURN server
+    urls: ["turn:your-turn-server.ok:1979"],
+    username: "username",
+    credential: "password",
+  },
+]
+
+const db = new GDB("my-db", { turnConfig })
+```
 
 ---
 
@@ -150,10 +169,13 @@ The order of these arguments does not matter.
     - `$before` `{string}` _(optional)_ – Paginate before a specific node ID.
     - `realtime` `{boolean}` _(optional)_ – Explicitly enable or disable real-time mode. If a `callback` is provided and `realtime` is not explicitly set to `false` in options, real-time mode is automatically enabled. Defaults to `false`.
   - `callback` `{Function}` _(optional)_ – If provided, enables real-time mode (unless `realtime: false` is in options). This function is invoked with an event object for:
+
     1.  Each node initially matching the query (`action: 'initial'`).
     2.  Any subsequent changes (additions, updates, removals) to nodes that match the query.
+
     - The callback receives a single event object argument. **It's common and recommended to destructure the properties you need directly in the function's signature. The most frequent and often sufficient signature is `({ id, value, action })`**.
     - This full event object contains:
+
       - `id` `{string}` – The ID of the node.
       - `value` `{Object}` – The content of the node. For the `'removed'` action, `value` will be `null`.
       - `edges` `{Array}` – An array of edges connected to the node. The developer can choose to use this data based on application needs.
@@ -164,11 +186,13 @@ The order of these arguments does not matter.
         - `'added'`: When a new node matching the query is inserted.
         - `'updated'`: When an existing node matching the query is modified.
         - `'removed'`: When a node matching the query is deleted.
+
     - **If you also need `edges` or `timestamp`, you can easily include them in the destructuring: `({ id, value, action, edges, timestamp })`.**
 
 ---
 
 - **Returns**: `Promise<Object>` – A Promise that resolves to an object containing:
+
   - `results`: `Array<Object>` – An array of nodes that match the query at the time of the call. Each node object includes `id`, `value`, `edges`, and `timestamp`.
 
   - `unsubscribe`: `Function` _(optional)_ – If real-time mode is active, this function is provided to stop listening for updates. Calling it will remove the real-time listener.
@@ -199,29 +223,25 @@ The final result of `db.map()` will be an array of the descendant nodes that mat
 const { results } = await db.map({
   query: {
     // 1. This part finds the starting point(s) for the traversal.
-    type: 'Folder',
-    name: 'Documents',
+    type: "Folder",
+    name: "Documents",
 
     // 2. This operator starts the exploration from the found folder(s).
     $edge: {
       // 3. This sub-query is applied to EVERY descendant.
       // It can use any operator, including logical ones.
-      type: 'File',
-      $or: [
-        { extension: 'jpg' },
-        { size: { $gt: 1024 } }
-      ]
-    }
-  }
-});
+      type: "File",
+      $or: [{ extension: "jpg" }, { size: { $gt: 1024 } }],
+    },
+  },
+})
 
 // `results` will be an array containing only the File nodes that matched the
 // $or condition, regardless of their depth in the folder structure.
-console.log(results);
+console.log(results)
 ```
 
 This approach gives you complete control to pinpoint specific nodes within complex, nested structures, making it an essential tool for any graph-based application.
-
 
 ```js
 // --- Static Query ---
@@ -263,7 +283,6 @@ const { unsubscribe } = await db.map(({ id, value, action }) => {
 // Best practice: When using db.map() callback, prefer destructuring parameters like `({ id, value, action }) => { ... }`.
 // This approach improves readability by directly extracting properties from the event object,
 // making the code cleaner and easier to maintain.
-
 ```
 
 > **More examples**: See [.map()](<https://github.com/estebanrfp/gdb/wiki/.map()>) for logical operators and pagination.
@@ -303,14 +322,14 @@ Listen for peers joining or leaving the room.
 
 ```javascript
 // A peer joins the room
-db.room.on('peer:join', (peerId) => {
-  console.log(`Peer ${peerId} has joined.`);
-});
+db.room.on("peer:join", (peerId) => {
+  console.log(`Peer ${peerId} has joined.`)
+})
 
 // A peer leaves the room
-db.room.on('peer:leave', (peerId) => {
-  console.log(`Peer ${peerId} has left.`);
-});
+db.room.on("peer:leave", (peerId) => {
+  console.log(`Peer ${peerId} has left.`)
+})
 ```
 
 ---
@@ -321,18 +340,18 @@ Create a named channel to send and receive data like chat messages or game state
 
 ```javascript
 // Create a channel for cursor positions
-const cursorChannel = db.room.channel('cursor-positions');
+const cursorChannel = db.room.channel("cursor-positions")
 
 // Listen for data from other peers
-cursorChannel.on('message', (position, peerId) => {
-  console.log(`Peer ${peerId} moved their cursor to:`, position);
+cursorChannel.on("message", (position, peerId) => {
+  console.log(`Peer ${peerId} moved their cursor to:`, position)
   // Example: update cursor position in the UI
-});
+})
 
 // Send your data to all peers
-window.addEventListener('mousemove', (e) => {
-  cursorChannel.send({ x: e.clientX, y: e.clientY });
-});
+window.addEventListener("mousemove", (e) => {
+  cursorChannel.send({ x: e.clientX, y: e.clientY })
+})
 ```
 
 ---
@@ -343,16 +362,19 @@ Capture the user's webcam and stream it to other peers in the room.
 
 ```javascript
 // Get user's camera and microphone
-const localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+const localStream = await navigator.mediaDevices.getUserMedia({
+  video: true,
+  audio: true,
+})
 
 // Send the stream to everyone in the room
-db.room.addStream(localStream);
+db.room.addStream(localStream)
 
 // Listen for streams from other peers
-db.room.on('stream:add', (stream, peerId) => {
-  console.log(`Receiving a video stream from ${peerId}.`);
+db.room.on("stream:add", (stream, peerId) => {
+  console.log(`Receiving a video stream from ${peerId}.`)
   // Example: create a <video> element and attach the stream
-});
+})
 ```
 
 > For more details and advanced options, please refer to the complete **[GenosRTC API Reference](https://github.com/estebanrfp/gdb/wiki/GenosRTC-API-Reference)** documentation.
