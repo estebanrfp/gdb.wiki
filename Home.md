@@ -50,7 +50,7 @@ Additionally, if you have questions or want to discuss ideas before contributing
 If you have any questions, feedback, or need clarification, feel free to:
 - Open an issue on the [GitHub repository](https://github.com/estebanrfp/gdb/issues).
 - Start a discussion in the [Discussions tab](https://github.com/estebanrfp/gdb/discussions).
-- For quick, informal chats, join us on [Gitter](https://app.gitter.im/#/room/#graphdb:gitter.im).
+- For quick, informal chats, join us on [Gitter](https://app.gitter.im/#/room/#GDB:gitter.im).
 - Reach out directly to the maintainers (if contact information is available).
 
 ---
