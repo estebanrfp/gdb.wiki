@@ -51,7 +51,6 @@ Below is a list of available documentation pages:
 
 | Section                     | Description                                                                 |
 | --------------------------- | --------------------------------------------------------------------------- |
-| [Installation](https://github.com/estebanrfp/gdb/wiki/Installation)          | Step-by-step guide to install and configure the library.                   |
 | [Basic Usage](https://github.com/estebanrfp/gdb/wiki/Basic-Usage)            | Examples and explanations for common use cases.                            |
 | [RBAC API Reference](https://github.com/estebanrfp/gdb/wiki/RBAC-API-Reference) | Detailed reference for the Role-Based Access Control API.                 |
 | [Examples](https://github.com/estebanrfp/gdb/wiki/EXAMPLES.md)             | Practical examples contributed by the community.                          |
