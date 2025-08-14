@@ -33,11 +33,14 @@ import { GDB } from "genosdb"
 Initializes a new database instance.
 
 - **Parameters**:
-
   - `name` `{string}` – Database name (used for local storage or sync).
   - `options` `{Object}` _(optional)_:
     - `password` `{string}` – Optional encryption key.
-    - `relayUrls {string[]}` - Optional – Custom list of secure WebSocket relay URLs (for Nostr). When provided, this replaces the default relay list and overrides relayRedundancy.
+    - `relayUrls` `{string[]}` – Optional – Custom list of secure WebSocket relay URLs (for Nostr). When provided, this replaces the default relay list and overrides `relayRedundancy`.
+    - `turnConfig` `{Array<Object>}` – Optional – Configuration for TURN servers. Each object can include:
+      - `urls` `{string | string[]}` – Single URL or array of URLs to access the TURN server.
+      - `username` `{string}` – Username for TURN authentication.
+      - `credential` `{string}` – Password or token for TURN authentication.
 
 - **Returns**: `GDB` instance.
 
