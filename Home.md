@@ -23,7 +23,6 @@ Key Features:
 
 If you're new to the project, here are some resources to help you get started:
 
-- **[Installation](https://github.com/estebanrfp/gdb/wiki/Installation)**: Learn how to install and set up the library in your project.
 - **[Basic Usage](https://github.com/estebanrfp/gdb/wiki/Basic-Usage)**: Explore examples and step-by-step guides to start using GDB.
 - **[GDB API Reference](https://github.com/estebanrfp/gdb/wiki/GDB-API-Reference)**: Detailed documentation of the GenosDB API.
 - **[RBAC API Reference](https://github.com/estebanrfp/gdb/wiki/RBAC-API-Reference)**: Detailed documentation of the Role-Based Access Control API.
@@ -37,7 +36,7 @@ For interactive, AI-assisted GenosDB documentation, visit our [Devin Wiki](https
 
 We welcome contributions from the community! The best way to contribute right now is by creating **practical examples** that demonstrate how to use the library. These examples will be added to the [examples folder](https://github.com/estebanrfp/gdb/tree/main/examples) and help other developers learn.
 
-For more details, see our [Contribution Guidelines](https://github.com/estebanrfp/gdb/wiki/Contributing).
+For more details, see our [Contribution Guidelines](https://github.com/estebanrfp/gdb/blob/main/CONTRIBUTING.md).
 
 Additionally, if you have questions or want to discuss ideas before contributing:
 - Join our [GitHub Discussions](https://github.com/estebanrfp/gdb/discussions) for structured conversations.
@@ -54,7 +53,7 @@ Below is a list of available documentation pages:
 | [Basic Usage](https://github.com/estebanrfp/gdb/wiki/Basic-Usage)            | Examples and explanations for common use cases.                            |
 | [RBAC API Reference](https://github.com/estebanrfp/gdb/wiki/RBAC-API-Reference) | Detailed reference for the Role-Based Access Control API.                 |
 | [Examples](https://github.com/estebanrfp/gdb/wiki/EXAMPLES.md)             | Practical examples contributed by the community.                          |
-| [Contributing](https://github.com/estebanrfp/gdb/wiki/Contributing)          | Guidelines for contributing to the project.                                |
+| [Contributing](https://github.com/estebanrfp/gdb/blob/main/CONTRIBUTING.md)          | Guidelines for contributing to the project.                                |
 | [Licenses](https://github.com/estebanrfp/gdb/wiki/Licenses)                  | Information about third-party licenses used in the project.               |
 
 ---
