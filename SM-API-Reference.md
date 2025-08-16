@@ -1,4 +1,4 @@
-> Provides Role-Based Access Control (RBAC), identity management (WebAuthn, Mnemonic), and security features for GDB instances. This system enables fine-grained permission control over data operations in a distributed P2P environment.
+> SM (Security Manager) provides identity management (WebAuthn, Mnemonic) and advanced security features for GDB instances. It enables fine-grained permission control over data operations in a distributed P2P environment.
 
 ## 📥 Import
 
