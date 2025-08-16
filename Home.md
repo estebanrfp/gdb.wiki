@@ -25,7 +25,7 @@ If you're new to the project, here are some resources to help you get started:
 
 - **[Basic Usage](https://github.com/estebanrfp/gdb/wiki/Basic-Usage)**: Explore examples and step-by-step guides to start using GDB.
 - **[GDB API Reference](https://github.com/estebanrfp/gdb/wiki/GDB-API-Reference)**: Detailed documentation of the GenosDB API.
-- **[SM API Reference](https://github.com/estebanrfp/gdb/wiki/RBAC-API-Reference)**: Detailed documentation of the Security Manager API.
+- **[SM API Reference](https://github.com/estebanrfp/gdb/wiki/SM-API-Reference)**: Detailed documentation of the Security Manager API.
 - **[GenosRTC API Reference](https://github.com/estebanrfp/gdb/wiki/GenosRTC-API-Reference)**: Detailed documentation of the Genos RTC API.
 - **[Examples](https://github.com/estebanrfp/gdb/wiki/EXAMPLES.md)**: Check out practical examples contributed by the community.
 
