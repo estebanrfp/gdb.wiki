@@ -38,6 +38,7 @@ Initializes a new database GDB object.
     - `sm` `{boolean}` – If `true`, loads the Security Module.
     - `ai` `{boolean}` – If `true`, loads the AIQuery module.
     - `rx` `{boolean}` – If `true`, loads the Radix Index module.
+    - `ii` `{boolean}` – If `true`, loads the Inverted Index module.
     - `geo` `{boolean}` – If `true`, loads the Geo module.
     - `password` `{string}` – Optional encryption key.
     - `relayUrls` `{string[]}` – Optional – Custom list of secure WebSocket relay URLs (for Nostr). When provided, this replaces the default relay list and overrides `relayRedundancy`.
@@ -128,7 +129,7 @@ const { result } = await db.get(id)
 
 ---
 
-### `async link(sourceId, targetId, label?)`
+### `async link(sourceId, targetId)`
 
 Creates a directed relationship between two nodes.
 
