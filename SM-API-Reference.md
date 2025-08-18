@@ -45,7 +45,7 @@ The **`SoftwareWalletManager`** (an internal component) handles identity materia
 
 ### `db.sm.createSecurityContext(superAdminsArray?)`
 
-Initializes the security layer for the GDB instance. This is the **primary entry point** after enabling the `sm` module. It configures GDB's internal `SoftwareSecurityManager` (initially in a verifier-only mode if no user is logged in), attempts silent WebAuthn login if applicable, and prepares the system for secure operations.
+Initializes the security layer for the GDB object. This is the **primary entry point** after enabling the `sm` module. It configures GDB's internal `SoftwareSecurityManager` (initially in a verifier-only mode if no user is logged in), attempts silent WebAuthn login if applicable, and prepares the system for secure operations.
 
 - **Parameters**:
   - `superAdminsArray` `{Array<string>}` _(optional)_ – An array of Ethereum addresses (strings) that should be considered super administrators. These addresses will have the `superadmin` role by default if their user node doesn't exist or has no role.
@@ -334,7 +334,7 @@ console.log("Custom roles have been set.");
 
 ### `db.sm.assignRole(targetUserEthAddress, role, expiresAt?)`
 
-Assigns a specified role to a target user's Ethereum address. **Important:** This function itself does *not* perform an RBAC check on the caller; it's assumed that the caller's permission to assign roles (typically the `'assignRole'` permission) has already been verified. Role assignments are stored as nodes within the GDB instance.
+Assigns a specified role to a target user's Ethereum address. **Important:** This function itself does *not* perform an RBAC check on the caller; it's assumed that the caller's permission to assign roles (typically the `'assignRole'` permission) has already been verified. Role assignments are stored as nodes within GDB.
 
 - **Signature**: `(targetUserEthAddress: string, role: string, expiresAt?: string | Date | number): Promise<void>`
 - **Parameters**:
