@@ -10,20 +10,20 @@ To use the P2P functionalities, simply import and instantiate `GDB`. The GenosRT
 
 ```javascript
 // 1. Import GDB
-import { GDB } from './dist/index.js'; // Adjust the path according to your project
+import { gdb } from "./dist/index.js" // Adjust the path according to your project
 
 // 2. Create a GDB instance
 // The database name also serves as the room ID.
-const db = new GDB('my-chat-room', {
+const db = await gdb("my-chat-room", {
   // Configuration options for the P2P network (optional)
-  password: 'secret-key', // Encrypts signaling data
-  relayUrls: ['wss://relay.example.com'] // Nostr relays for peer discovery
-});
+  password: "secret-key", // Encrypts signaling data
+  relayUrls: ["wss://relay.example.com"], // Nostr relays for peer discovery
+})
 
 // 3. Access the room object
-const room = db.room;
+const room = db.room
 
-console.log('GenosRTC is ready for P2P communication!');
+console.log("GenosRTC is ready for P2P communication!")
 ```
 
 ---
@@ -46,28 +46,32 @@ Registers a callback function for a specific event.
 **Available Events:**
 
 - **`peer:join`**: Fires when a new peer joins the room.
+
   - **Callback:** `(peerId: string) => void`
+
   ```javascript
-  db.room.on('peer:join', (peerId) => {
-    console.log(`Peer ${peerId} has joined.`);
-  });
+  db.room.on("peer:join", (peerId) => {
+    console.log(`Peer ${peerId} has joined.`)
+  })
   ```
 
 - **`peer:leave`**: Fires when a peer disconnects.
+
   - **Callback:** `(peerId: string) => void`
+
   ```javascript
-  db.room.on('peer:leave', (peerId) => {
-    console.log(`Peer ${peerId} has left.`);
-  });
+  db.room.on("peer:leave", (peerId) => {
+    console.log(`Peer ${peerId} has left.`)
+  })
   ```
 
 - **`stream:add`**: Fires when a peer sends a `MediaStream` (audio/video).
   - **Callback:** `(stream: MediaStream, peerId: string, metadata?: any) => void`
   ```javascript
-  db.room.on('stream:add', (stream, peerId) => {
-    console.log(`Receiving stream from ${peerId}.`);
+  db.room.on("stream:add", (stream, peerId) => {
+    console.log(`Receiving stream from ${peerId}.`)
     // Logic to display the video/audio in the UI
-  });
+  })
   ```
 
 ---
@@ -88,7 +92,7 @@ Creates or connects to a named data channel. This is the recommended way to send
 Sends data through the channel.
 
 - **`data`**: Any serializable data (JSON, string, binary).
-- **`targets`** `{string | string[]}`: *(Optional)* A single peer ID or an array of peer IDs. If omitted, sends to all.
+- **`targets`** `{string | string[]}`: _(Optional)_ A single peer ID or an array of peer IDs. If omitted, sends to all.
 
 #### `channel.on('message', callback)`
 
@@ -97,16 +101,17 @@ Registers a callback to fire when a full message is received.
 - **Callback:** `(data, peerId) => void`
 
 **Data Channel Example (Chat):**
+
 ```javascript
-const chatChannel = db.room.channel('chat-messages');
+const chatChannel = db.room.channel("chat-messages")
 
 // Listen for incoming messages
-chatChannel.on('message', (message, peerId) => {
-  console.log(`${peerId} says: ${message.text}`);
-});
+chatChannel.on("message", (message, peerId) => {
+  console.log(`${peerId} says: ${message.text}`)
+})
 
 // Send a message to everyone
-chatChannel.send({ text: 'Hello, everyone!' });
+chatChannel.send({ text: "Hello, everyone!" })
 ```
 
 ---
@@ -120,24 +125,27 @@ Methods for managing the sending of `MediaStream` objects.
 - **`db.room.replaceTrack(oldTrack, newTrack, stream, targets?)`**: Replaces a track in a stream (e.g., to switch cameras or mute/unmute).
 
 **Video Streaming Example:**
+
 ```javascript
 async function startWebcam() {
   try {
-    const localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-    
+    const localStream = await navigator.mediaDevices.getUserMedia({
+      video: true,
+      audio: true,
+    })
+
     // Display your local video (optional)
     // const selfVideo = document.getElementById('self-video');
     // selfVideo.srcObject = localStream;
 
     // Send your stream to everyone in the room
-    db.room.addStream(localStream);
-
+    db.room.addStream(localStream)
   } catch (err) {
-    console.error('Error accessing webcam:', err);
+    console.error("Error accessing webcam:", err)
   }
 }
 
-startWebcam();
+startWebcam()
 ```
 
 ---
