@@ -13,14 +13,14 @@ npm install genosdb
 ### 1. Via NPM
 
 ```javascript
-import { GDB } from "genosdb"
+import { gdb } from "genosdb"
 ```
 
 ### 2. Direct use in browser from a CDN
 
 ```html
 <script type="module">
-  import { GDB } from "https://cdn.jsdelivr.net/npm/genosdb@latest/dist/index.min.js"
+  import { gdb } from "https://cdn.jsdelivr.net/npm/genosdb@latest/dist/index.min.js"
 </script>
 ```
 
@@ -28,7 +28,7 @@ import { GDB } from "genosdb"
 
 ## 📦 Constructor
 
-### `new GDB(name, options?)`
+### `await gdb(name, options?)`
 
 Initializes a new database instance.
 
@@ -42,18 +42,18 @@ Initializes a new database instance.
       - `username` `{string}` – Username for TURN authentication.
       - `credential` `{string}` – Password or token for TURN authentication.
 
-- **Returns**: `GDB` instance.
+- **Returns**: `gdb` instance.
 
 #### Initialize without a password
 
 ```js
-const db = new GDB("my-db")
+const db = await gdb("my-db")
 ```
 
 #### Initialize with a password (optional)
 
 ```js
-const secureDb = new GDB("secure-db", { password: "secret" })
+const secureDb = await gdb("secure-db", { password: "secret" })
 ```
 
 #### `relayUrls` (opcional)
@@ -61,7 +61,7 @@ const secureDb = new GDB("secure-db", { password: "secret" })
 To specify custom relays for Nostr when initializing the database:
 
 ```javascript
-const db = new GDB("my-db", {
+const db = await gdb("my-db", {
   relayUrls: ["wss://relay1.example.com", "wss://relay2.example.com"],
 })
 ```
@@ -80,7 +80,7 @@ const turnConfig = [
   },
 ]
 
-const db = new GDB("my-db", { turnConfig })
+const db = await gdb("my-db", { turnConfig })
 ```
 
 ---
