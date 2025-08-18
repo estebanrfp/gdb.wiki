@@ -26,15 +26,19 @@ import { gdb } from "genosdb"
 
 ---
 
-## 📦 Constructor
+## 🏭 Factory Function
 
 ### `await gdb(name, options?)`
 
-Initializes a new database instance.
+Initializes a new database GDB object.
 
 - **Parameters**:
   - `name` `{string}` – Database name (used for local storage or sync).
   - `options` `{Object}` _(optional)_:
+    - `sm` `{boolean}` – If `true`, loads the Security Module.
+    - `ai` `{boolean}` – If `true`, loads the AIQuery module.
+    - `rx` `{boolean}` – If `true`, loads the Radix Index module.
+    - `geo` `{boolean}` – If `true`, loads the Geo module.
     - `password` `{string}` – Optional encryption key.
     - `relayUrls` `{string[]}` – Optional – Custom list of secure WebSocket relay URLs (for Nostr). When provided, this replaces the default relay list and overrides `relayRedundancy`.
     - `turnConfig` `{Array<Object>}` – Optional – Configuration for TURN servers. Each object can include:
@@ -42,7 +46,7 @@ Initializes a new database instance.
       - `username` `{string}` – Username for TURN authentication.
       - `credential` `{string}` – Password or token for TURN authentication.
 
-- **Returns**: `gdb` instance.
+- **Returns**: `gdb` object.
 
 #### Initialize without a password
 
@@ -87,12 +91,12 @@ const db = await gdb("my-db", { turnConfig })
 
 ## 🧩 Core Methods
 
-### `put(data, id?)`
+### `async put(value, id?)`
 
 Inserts or updates a node.
 
 - **Parameters**:
-  - `data` `{Object}` – Node content (must be serializable).
+  - `value` `{Object}` – Node content (must be serializable).
   - `id` `{string}` _(optional)_ – If provided, updates the node.
 - **Returns**: `{Promise<string>}` – Node ID (hash or custom).
 
@@ -105,14 +109,16 @@ await db.put({ name: "Ana B" }, id)
 
 ---
 
-### `get(id)`
+### `async get(id, callback?)`
 
-Retrieves a node by its ID.
+Retrieves a node by its ID. If a `callback` is provided, it enters reactive mode, invoking the callback immediately with the node's state and on any subsequent changes.
 
 - **Parameters**:
   - `id` `{string}`
-- **Returns**: `{Promise<{ result: { id: string, value: Object, timestamp: Object } } | null>}`
-  - `result.timestamp`: The node's Hybrid Logical Clock (HLC) timestamp object (e.g., `{ physical: number, logical: number }`).
+  - `callback` `{Function}` _(optional)_ – The callback function, which receives the full node object (`{ id, value, edges, timestamp }`) or `null` if the node is deleted.
+- **Returns**: `{Promise<Object>}` – A promise resolving to an object with:
+  - `result`: The initial node state.
+  - `unsubscribe`: A function to stop listening for updates (if in reactive mode).
 
 ```js
 const { result } = await db.get(id)
@@ -122,7 +128,7 @@ const { result } = await db.get(id)
 
 ---
 
-### `link(sourceId, targetId, label?)`
+### `async link(sourceId, targetId, label?)`
 
 Creates a directed relationship between two nodes.
 
@@ -137,7 +143,7 @@ await db.link(sourceId, targetId)
 
 ---
 
-### `remove(id)`
+### `async remove(id)`
 
 Deletes a node and its references.
 
@@ -151,7 +157,7 @@ await db.remove(id)
 
 ---
 
-### `map(...args)`
+### `async map(...args)`
 
 Queries nodes and can listen for real-time updates.
 It flexibly accepts zero or more arguments. Typically, these are:
@@ -292,7 +298,7 @@ const { unsubscribe } = await db.map(({ id, value, action }) => {
 
 ---
 
-### `clear()`
+### `async clear()`
 
 Removes all nodes and indexes.
 
@@ -306,7 +312,7 @@ await db.clear()
 
 ### GenosRTC API Reference
 
-Every `GDB` instance includes a `db.room` object, powered by the internal **GenosRTC** module, for real-time peer-to-peer communication.
+Every `GDB` object includes a `db.room` object, powered by the internal **GenosRTC** module, for real-time peer-to-peer communication.
 
 The `db.room` object allows you to handle peer connections, send data, and stream audio/video directly between users.
 
