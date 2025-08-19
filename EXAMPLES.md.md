@@ -79,6 +79,11 @@ A single-page HTML application demonstrating secure, real-time, peer-to-peer not
 
 ## GDB Tools & Testbeds
 
+### [GenosDB - Perf & Stress Test](https://estebanrfp.github.io/gdb/examples/perf-stress-test.html)
+A dedicated environment for benchmarking GenosDB under high-load scenarios. 
+Allows you to test mass insertions, real-time P2P synchronization, and subscription performance. 
+Ideal for evaluating throughput, latency, and the stability of GDB in demanding use cases.
+
 ### [GenosDB - Query Playground](https://estebanrfp.github.io/gdb/examples/sandbox.html)
 A testing environment to experiment with GDB Operators and IA examples
 
