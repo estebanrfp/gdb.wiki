@@ -122,21 +122,12 @@ db.use(async (operations) => {
 
 ### `async put(value, id?)`
 
-```js
-const secureDb = await gdb("secure-db", { password: "secret" })
-```
+Inserts or updates a node.
 
-#### `relayUrls` (opcional)
-
-To specify custom relays for Nostr when initializing the database:
-
-```javascript
-const db = await gdb("my-db", {
-  relayUrls: ["wss://relay1.example.com", "wss://relay2.example.com"],
-})
-```
-
-#### `turnConfig` (opcional)
+- **Parameters**:
+  - `value` `{Object}` – Node content (must be serializable).
+  - `id` `{string}` _(optional)_ – If provided, updates the node.
+- **Returns**: `{Promise<string>}` – Node ID (hash or custom).
 
 Once you have a TURN server, configure GenosDB with it like this:
 
