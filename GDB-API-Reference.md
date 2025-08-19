@@ -30,7 +30,7 @@ import { gdb } from "genosdb"
 
 ### `await gdb(name, options?)`
 
-Initializes a new database GDB object.
+Creates and configures a database connection.
 
 - **Parameters**:
   - `name` `{string}` – Database name (used for local storage or sync).
@@ -116,32 +116,6 @@ db.use(async (operations) => {
   console.log(`Filtering out ${operations.length - filteredOps.length} 'remove' operations.`);
   return filteredOps;
 });
-```
-
----
-
-### `async put(value, id?)`
-
-Inserts or updates a node.
-
-- **Parameters**:
-  - `value` `{Object}` – Node content (must be serializable).
-  - `id` `{string}` _(optional)_ – If provided, updates the node.
-- **Returns**: `{Promise<string>}` – Node ID (hash or custom).
-
-Once you have a TURN server, configure GenosDB with it like this:
-
-```javascript
-const turnConfig = [
-  {
-    // single string or list of strings of URLs to access TURN server
-    urls: ["turn:your-turn-server.ok:1979"],
-    username: "username",
-    credential: "password",
-  },
-]
-
-const db = await gdb("my-db", { turnConfig })
 ```
 
 ---
