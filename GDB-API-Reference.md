@@ -26,7 +26,7 @@ import { gdb } from "genosdb"
 
 ---
 
-## 🏭 Factory Function
+## ⚙️ Async Factory Function (for top-level await)
 
 ### `await gdb(name, options?)`
 
