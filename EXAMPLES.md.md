@@ -72,7 +72,7 @@ Experimental RBAC Encryption & Decryption Demo
 ### [GenosDB Security Bed (v2)](https://estebanrfp.github.io/gdb/examples/audit.html)
 Experimental SM RBAC Security Audit Demo
 
-### [AI-powered Oplog Audit Module](https://estebanrfp.github.io/gdb/examples/audit-todolist.html)
+### [AI-powered Oplog Audit Module](https://estebanrfp.github.io/gdb/examples/todolist-audit.html)
 Provides real-time auditing of oplog entries using AI to detect patterns, prohibited content, and support data
 
 ### [SM RBAC P2P Secure Notes Demo](https://estebanrfp.github.io/gdb/examples/rbac-p2p-notes-demo.html)
