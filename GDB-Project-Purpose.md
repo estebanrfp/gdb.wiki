@@ -43,8 +43,6 @@ This is the main class that encapsulates the functionality of the graph database
 - **`remove(id):`** Deletes a node and cleans up references to it in other nodes.
 - **`link(sourceId, targetId):`** Creates a connection between two nodes.
 - **`clear():`** Deletes all graph data and removes the associated OPFS file.
-- **`saveGraphToOPFS():`** Saves the serialized graph to OPFS.
-- **`loadGraphFromOPFS():`** Loads the graph from OPFS when the application starts.
 
 ##### **Synchronization and Conflicts**
 - Implements automatic conflict resolution via `resolveConflict()`.
