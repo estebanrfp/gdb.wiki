@@ -72,11 +72,10 @@ Experimental RBAC Encryption & Decryption Demo
 ### [GenosDB Security Bed (v2)](https://estebanrfp.github.io/gdb/examples/audit.html)
 Experimental SM RBAC Security Audit Demo
 
-### [Audit Module (v2)](https://estebanrfp.github.io/gdb/examples/audit-todolist.html)
-Experimental AI-powered Oplog Audit Demo 
+### [AI-powered Oplog Audit Module](https://estebanrfp.github.io/gdb/examples/audit-todolist.html)
 Provides real-time auditing of oplog entries using AI to detect patterns, prohibited content, and support data
 
-### [RBAC P2P Secure Notes Demo](https://estebanrfp.github.io/gdb/examples/rbac-p2p-notes-demo.html)
+### [SM RBAC P2P Secure Notes Demo](https://estebanrfp.github.io/gdb/examples/rbac-p2p-notes-demo.html)
 A single-page HTML application demonstrating secure, real-time, peer-to-peer note sharing. It utilizes GenosDB and its RBAC module for identity management, implicit client-side encryption of notes, and secure P2P data synchronization.
 
 ---
