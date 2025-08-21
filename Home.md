@@ -1,4 +1,4 @@
-[![image](https://i.imgur.com/llWHG9z.jpg)](https://codepen.io/collection/ZQQeMB)
+[![image](https://i.imgur.com/llWHG9z.jpg)](https://github.com/estebanrfp/gdb)
 
 # Welcome to the **GDB Documentation**!
 
