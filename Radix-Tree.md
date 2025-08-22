@@ -1,114 +1,130 @@
-# Radix Index Implementation: Features and Capabilities
+# Radix Index (`rx`) Implementation: Features and Capabilities
 ![image](https://github.com/user-attachments/assets/fe84128e-ec7d-422e-9938-c78f0bcfb538)
 
-This implementation provides a robust and efficient solution for managing a **Radix tree (prefix tree)** index, designed to handle large datasets while maintaining fast prefix-based searches. Below is a comprehensive description of its key features, capabilities, and overall functionality.
+The Radix Index module provides high-performance, prefix-based search capabilities for `genosdb`. It is built on a **Radix tree (prefix tree)**, making it exceptionally fast for applications like autocomplete, real-time filtering of identifiers, and querying data with hierarchical or structured IDs.
+
+When enabled, the module automatically indexes the properties of every node you `put` into the database. This index is then used to accelerate queries that filter nodes by a starting prefix.
 
 ---
-### **Install**
+
+### **Enabling the Module**
+
+To use the Radix Index, simply enable it during database initialization by setting the `rx` option to `true`.
+
 ```javascript
-// Import the GenosDB class from your file
-import { GDB } from "genosdb";
-import { withRadixIndex } from "genosdb/radixIndex.min.js";
+import { gdb } from "genosdb";
 
-// Create an instance of GenosDB
-const db = new GDB("myDatabase");
-
-// Extend GenosDB with Radix
-withRadixIndex(db);
-
+// Enable the Radix Index module during initialization
+const db = await gdb("my-database", { rx: true });
 ```
 
-### **Core Features**
-
-1. **Prefix-Based Indexing**:
-   - The Radix tree organizes data using prefixes extracted from values, enabling efficient storage and retrieval of nodes based on shared prefixes.
-   - This structure is particularly well-suited for applications like autocomplete systems, prefix-based filtering, and graph node searches.
-
-2. **Dynamic Fragmentation**:
-   - To manage memory usage effectively, the implementation supports **dynamic fragmentation**. When the index exceeds a predefined size limit (`maxSize`), it splits into smaller fragments.
-   - Fragments can later be merged back into a single index, ensuring scalability without compromising performance.
-
-3. **Serialization and Compression**:
-   - The index is serialized using **MessagePack** (`@msgpack/msgpack`) for compact binary representation and compressed with **pako** (a zlib library) to reduce storage requirements.
-   - This approach ensures efficient persistence and retrieval of the index, even for large datasets.
-
-4. **Index Validation**:
-   - A built-in validation mechanism checks the integrity of the index, ensuring it adheres to size limits and maintains a valid structure.
-   - If corruption or excessive size is detected, the index is reset or flagged for corrective action.
-
-5. **Support for Complex Data Types**:
-   - The implementation extracts prefixes from various data types, including strings, numbers, and nested objects.
-   - For example:
-     - Strings generate all possible prefixes (e.g., "hello" → "h", "he", "hel", etc.).
-     - Objects are processed by extracting keys and their associated values as prefixes (e.g., `{ name: "John" }` → "name", "name:John").
-
-6. **Fast Prefix Searches**:
-   - Two search methods are provided:
-     - `searchByPrefix(prefix)`: Retrieves all nodes matching a specific prefix.
-     - `searchAllByPrefix(prefix)`: Finds all nodes whose keys start with the given prefix.
-   - These methods leverage the Radix tree's structure to deliver high-performance results.
-
-7. **Scalability and Memory Management**:
-   - The implementation is designed to handle large datasets efficiently, with mechanisms like fragmentation and compression ensuring that memory usage remains within acceptable limits.
+No further setup is required. The module will automatically build and maintain the index in the background.
 
 ---
 
-### **Capabilities**
+### **Features & Usage**
 
-1. **Efficient Search Operations**:
-   - The Radix tree's hierarchical structure enables rapid prefix-based searches, making it ideal for applications requiring real-time query responses.
-   - Searches are optimized for both speed and accuracy, even with expansive datasets.
+#### 1. Automatic Indexing
 
-2. **Persistent Storage Integration**:
-   - The index can be serialized and stored persistently, allowing it to be reloaded across sessions without losing data.
-   - This feature is particularly useful for applications running in environments like browsers, where persistent storage is critical.
+The module transparently hooks into `db.put()` and `db.remove()`. Whenever you add, update, or delete a node, the Radix index is updated automatically. You don't need to manage the index manually.
 
-3. **Automatic Index Maintenance**:
-   - The index dynamically adjusts to changes in the dataset, ensuring consistency and reliability.
-   - Operations like insertion, deletion, and validation are handled seamlessly, maintaining the integrity of the tree structure.
+```javascript
+// These operations will automatically update the Radix index
+const id1 = await db.put({ type: "user", username: "alice_123" });
+const id2 = await db.put({ type: "user", username: "alicia_789" });
+const id3 = await db.put({ type: "document", name: "alpha-report.pdf" });
 
-4. **Extensibility**:
-   - The implementation is highly extensible, allowing developers to integrate additional features such as secondary indexes, range queries, or advanced filtering mechanisms.
-   - Its modular design makes it easy to adapt to specific use cases or extend its functionality.
+await db.remove(id3); // The index is updated on removal as well
+```
 
-5. **Robust Error Handling**:
-   - Comprehensive error detection and recovery mechanisms ensure that the index remains functional even in edge cases, such as corrupted data or excessive size.
+#### 2. Querying with `db.map()` using `$startsWith`
 
----
+The primary way to use the index is through the `db.map()` method, which is extended to support a new `$startsWith` operator on the `id` field within a query. This allows you to efficiently retrieve all nodes whose IDs begin with a specific prefix.
 
-### **Strengths**
+```javascript
+// Find all nodes whose ID starts with a specific prefix
+const { results } = await db.map({
+  query: {
+    id: { $startsWith: "b4fae" }, // Assuming 'b4fae...' is the start of an ID hash
+  },
+});
 
-1. **Memory Optimization**:
-   - The combination of fragmentation and compression minimizes memory usage, making the implementation suitable for resource-constrained environments.
+console.log(results);
+```
 
-2. **Flexibility**:
-   - Support for diverse data types and complex structures ensures compatibility with a wide range of applications.
+This is significantly faster than fetching all nodes and filtering them in your application, especially with large datasets.
 
-3. **High Performance**:
-   - Insertion, deletion, and search operations are optimized for speed, leveraging the inherent advantages of the Radix tree structure.
+#### 3. Direct Search with `db.searchByPrefix()`
 
-4. **Reliability**:
-   - Built-in validation and error handling ensure that the index remains robust and resistant to failures.
+The module also adds a new convenience method, `db.searchByPrefix(prefix)`, directly to the `gdb` instance for cases where you only need to search by prefix.
 
----
+This method returns a promise that resolves to an array of full node objects matching the prefix.
 
-### **Areas for Improvement**
+```javascript
+// Use the dedicated method to search for a prefix
+const nodes = await db.searchByPrefix("user:a");
 
-1. **Collision Handling**:
-   - Currently, IDs associated with prefixes are stored in arrays. In scenarios with many collisions (e.g., identical prefixes), this could lead to performance bottlenecks.
-   - Switching to more efficient data structures (e.g., balanced trees or hash sets) could mitigate this issue.
-
-2. **Advanced Query Support**:
-   - While prefix-based searches are well-supported, extending the implementation to handle range queries, regular expressions, or fuzzy matching would enhance its versatility.
-
-3. **Granular Fragmentation**:
-   - The current fragmentation strategy splits the index into two equal parts. A more adaptive approach, adjusting fragment sizes dynamically based on usage patterns, could improve efficiency.
-
-4. **Performance Benchmarking**:
-   - Conducting extensive performance tests with large datasets would help identify potential bottlenecks and optimize the implementation further.
+// `nodes` would contain the node for "user:alice_123" and "user:alicia_789"
+console.log(nodes);
+```
 
 ---
 
-### **Conclusion**
+### **Technical Implementation Details**
 
-This Radix index implementation offers a powerful and flexible solution for managing prefix-based indexing in large-scale applications. Its combination of dynamic fragmentation, serialization, and efficient search operations ensures scalability, reliability, and high performance. With minor enhancements, such as improved collision handling and support for advanced queries, this implementation could become an even more versatile tool for modern data management needs.
+For those interested in the internal workings, here is a deeper look at how the Radix Index module is implemented.
+
+#### 1. Data Structure
+
+The core of the module is a **prefix tree** implemented using a simple but effective JavaScript `Object`.
+-   **Keys**: Each key in the object is a prefix extracted from the node data.
+-   **Values**: The value associated with each key is an array of node IDs (`string[]`) that share that prefix.
+
+```
+// Conceptual representation of the index
+{
+  "u": ["id_1", "id_2"],
+  "us": ["id_1", "id_2"],
+  "use": ["id_1", "id_2"],
+  "user": ["id_1", "id_2"],
+  "user:a": ["id_1", "id_2"],
+  "user:al": ["id_1", "id_2"],
+  // ... and so on
+}
+```
+
+#### 2. Prefix Extraction Strategy
+
+The index is built by extracting prefixes from the `value` of each node in a comprehensive manner:
+-   **Strings**: For any string value, *all possible starting substrings* are generated and indexed.
+    -   `"text"` → `"t"`, `"te"`, `"tex"`, `"text"`
+-   **Numbers**: Numbers are converted to their string representation and indexed.
+    -   `123` → `"123"`
+-   **Objects**: For objects, the indexer processes both keys and key-value pairs, providing deep search capabilities.
+    -   `{ type: "user", score: 95 }` →
+        -   `"type"` (the key)
+        -   `"type:user"` (the key-value pair)
+        -   `"score"` (the key)
+        -   `"score:95"` (the key-value pair)
+
+This multi-faceted approach allows for flexible prefix searches across different data shapes.
+
+#### 3. Persistence and Performance
+
+To ensure efficiency and durability, the module employs several optimizations:
+-   **Non-Blocking I/O**: The index is saved to and loaded from persistent storage (**OPFS** in the browser) using a **Web Worker**. This prevents file operations from blocking the main application thread.
+-   **Debounced Saves**: Write operations to storage are debounced (default delay: 200ms). This batches multiple rapid updates (e.g., during heavy writes) into a single save operation, significantly reducing disk I/O.
+-   **Efficient Serialization**: Before saving, the index is serialized into a compact binary format using **MessagePack** and then compressed with **pako (zlib)**. This drastically reduces the storage footprint and improves load times.
+
+#### 4. Memory Management: Dynamic Fragmentation
+
+To handle massive datasets without consuming excessive memory, the index implements a dynamic fragmentation strategy.
+-   If the in-memory index size exceeds a predefined limit (`maxSize`, default 1MB), the `splitIndex()` function is triggered.
+-   It divides the index object into two smaller fragments, moving them into a `fragmentedIndexes` store and clearing the main index to free up memory. This ensures the application remains responsive even with very large indexes. These fragments can be merged back if needed.
+
+#### 5. Query Integration (`$startsWith`)
+
+The module extends `db.map`'s functionality via "monkey-patching". When a query with `{ id: { $startsWith: "..." } }` is detected:
+1.  It first uses the Radix index (`radixIndexer.searchByPrefix()`) to get a small, pre-filtered list of candidate node IDs.
+2.  It then executes the original `db.map` query but filters its results to only include nodes whose IDs are in the candidate list.
+This **post-filtering** approach leverages the speed of the index to drastically reduce the number of nodes the final query needs to process.
