@@ -1,13 +1,8 @@
 [![image](https://i.imgur.com/QPxGQEF.png)](https://i.imgur.com/QPxGQEF.png)
-Of course. Here is the updated document, which integrates the concepts from your original text with the modern terminology and API structure of the Security Module (SM), as defined in the provided reference files.
 
-This new version accurately reflects that "RBAC" is a *feature within* the broader "Security Manager (SM)," which is enabled via the `sm` configuration object.
+### **Overview of the GDB Security Manager (SM)**
 
----
-
-### **Overview of the GDB Security Module (SM)**
-
-The security architecture of GDB is designed to provide robust authentication, data integrity, and access control within a distributed, peer-to-peer (P2P) graph database environment. It is managed through the integrated **Security Module (SM)**, which is activated during database initialization:
+The security architecture of GDB is designed to provide robust authentication, data integrity, and access control within a distributed, peer-to-peer (P2P) graph database environment. It is managed through the integrated **Security Manager (SM)**, which is activated during database initialization:
 
 ```javascript
 const db = await gdb("my-db", {
@@ -68,7 +63,7 @@ To mitigate the risk of invalid state propagation during a full graph synchroniz
 
 **Conclusion:**
 
-Security in GDB is multi-layered and integrated directly into the P2P fabric via the **Security Module (SM)**. It combines the cryptographic strength of WebAuthn and Ethereum identities for user authentication with a flexible, data-driven RBAC system for authorization. Digital signatures on every operation ensure authenticity and integrity across the network, creating a robust framework for building secure, decentralized applications.
+Security in GDB is multi-layered and integrated directly into the P2P fabric via the **Security Manager (SM)**. It combines the cryptographic strength of WebAuthn and Ethereum identities for user authentication with a flexible, data-driven RBAC system for authorization. Digital signatures on every operation ensure authenticity and integrity across the network, creating a robust framework for building secure, decentralized applications.
 
 **Live Demo / Testbed:**
 
