@@ -68,5 +68,5 @@ Security in GDB is multi-layered and integrated directly into the P2P fabric via
 **Live Demo / Testbed:**
 
 You can see GDB with its security features in action at our live testbed environment:
-[GenosDB - SM + RBAC (WebAuthn Example)](https://estebanrfp.github.io/gdb/examples/rbac.html)
+[GenosDB - SM + RBAC (WebAuthn Example)](https://estebanrfp.github.io/gdb/examples/sm-testbed.html)
 *(Please note: WebAuthn features require an HTTPS connection or localhost/127.0.0.1 for testing).*
