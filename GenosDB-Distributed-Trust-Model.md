@@ -1,5 +1,9 @@
 # Decentralized Trust: How GenosDB Secures a World Without Servers
-
+<div align="center">
+  <a href="https://www.youtube.com/watch?v=Lkw4hQpgt50">
+    <img src="https://img.youtube.com/vi/Lkw4hQpgt50/0.jpg" alt="GenosDB Presentation" width="100%" />
+  </a>
+</div>
 Have you ever wondered how a system with no central server, no single source of truth, can possibly be secure? It sounds like a paradox. In a network of equal peers where anyone can broadcast a message, how do you know what to believe? How can you prevent a malicious actor from tearing the system apart from the inside?
 
 This isn't a theoretical puzzle; it's the core challenge we solved while building the security layer for **GenosDB**, our distributed P2P graph database. The solution isn't a single magic bullet. It's a robust, layered architecture built on three core principles:
