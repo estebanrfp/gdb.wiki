@@ -1,3 +1,7 @@
+![image](https://github.com/user-attachments/assets/51cefef9-8d00-4416-bf42-3042ddfdd659)
+
+---
+
 # **Web Worker for File Operations: Features and Benefits**
 
 This document outlines the features and advantages of the implemented Web Worker designed for handling file operations. This worker is a crucial component in ensuring efficient, reliable, and scalable file management within modern web applications. Below, we explain its core characteristics and benefits.
