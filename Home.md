@@ -23,10 +23,10 @@ Key Features:
 
 If you're new to the project, here are some resources to help you get started:
 
-- **[GDB API Reference](https://github.com/estebanrfp/gdb/blob/main/docs/GDB-API-Reference.md)**: Detailed documentation of the GenosDB API.
-- **[SM API Reference](https://github.com/estebanrfp/gdb/blob/main/docs/SM-API-Reference.md)**: Detailed documentation of the Security Manager API.
-- **[GenosRTC API Reference](https://github.com/estebanrfp/gdb/blob/main/docs/GenosRTC-API-Reference.md)**: Detailed documentation of the Genos RTC API.
-- **[Examples](https://github.com/estebanrfp/gdb/blob/main/docs/EXAMPLES.md)**: Check out practical examples contributed by the community.
+- **[GDB API Reference](https://github.com/estebanrfp/gdb/blob/main/docs/gdb-api-reference.md)**: Detailed documentation of the GenosDB API.
+- **[SM API Reference](https://github.com/estebanrfp/gdb/blob/main/docs/sm-api-reference.md)**: Detailed documentation of the Security Manager API.
+- **[GenosRTC API Reference](https://github.com/estebanrfp/gdb/blob/main/docs/genosrtc-api-reference.md)**: Detailed documentation of the Genos RTC API.
+- **[Examples](https://github.com/estebanrfp/gdb/blob/main/docs/genosdb-examples.md)**: Check out practical examples contributed by the community.
 
 For interactive, AI-assisted GenosDB documentation, visit our [Devin Wiki](https://deepwiki.com/estebanrfp/gdb).
 
